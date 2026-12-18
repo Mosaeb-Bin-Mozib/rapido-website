@@ -303,6 +303,17 @@ footer .wrap.fg ul a:hover,footer .wrap.fg ul a:focus-visible{color:#f7a21b;tran
 footer .wrap.fg ul a:hover:before,footer .wrap.fg ul a:focus-visible:before{transform:rotate(45deg) scale(1);opacity:1}
 footer .wrap.fg ul a:hover:after,footer .wrap.fg ul a:focus-visible:after{transform:scaleX(1)}
 footer .wrap.fg .logo img{transition:transform .4s cubic-bezier(.2,.7,.2,1),filter .4s}footer .wrap.fg .logo:hover img{transform:scale(1.04);filter:drop-shadow(0 6px 18px rgba(242,101,34,.35))}
+
+footer .wrap.fg h4{position:relative;padding-bottom:12px}
+footer .wrap.fg h4:after{content:"";position:absolute;left:0;bottom:0;width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f7a21b,#f26522,#e8431f);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+footer .wrap.fg>div:hover h4:after{width:56px}
+footer .wrap.fg ul a{transition:color .3s,opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),filter .3s}
+footer .wrap.fg ul:hover a:not(:hover){opacity:.5}
+footer .wrap.fg ul a:hover,footer .wrap.fg ul a:focus-visible{color:transparent;background:linear-gradient(90deg,#ffc15a,#f7a21b 40%,#f26522);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px rgba(247,162,27,.45))}
+footer .wrap.fg ul a:hover:before{animation:fArr .9s ease-in-out infinite}
+@keyframes fArr{0%,100%{left:-14px}50%{left:-10px}}
+footer .base span{transition:color .3s}footer .base span:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){footer .wrap.fg ul a:hover:before{animation:none}}
 @media(prefers-reduced-motion:reduce){footer .wrap.fg ul a,footer .wrap.fg ul a:before,footer .wrap.fg ul a:after{transition:none}}
 @media(max-width:860px){.prom2,.intro2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
