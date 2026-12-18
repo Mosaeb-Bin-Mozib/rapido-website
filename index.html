@@ -314,6 +314,14 @@ footer .wrap.fg ul a:hover:before{animation:fArr .9s ease-in-out infinite}
 @keyframes fArr{0%,100%{left:-14px}50%{left:-10px}}
 footer .base span{transition:color .3s}footer .base span:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){footer .wrap.fg ul a:hover:before{animation:none}}
+
+/* footer hover, smooth version: colour sweeps in left-to-right instead of switching */
+footer .wrap.fg ul a{color:transparent;background:linear-gradient(90deg,#ffc15a 0%,#f7a21b 22%,#f26522 48%,#a9b4c6 52%,#a9b4c6 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;transition:background-position .7s cubic-bezier(.22,.61,.36,1),opacity .5s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1),filter .6s ease}
+footer .wrap.fg ul a:hover,footer .wrap.fg ul a:focus-visible{color:transparent;background:linear-gradient(90deg,#ffc15a 0%,#f7a21b 22%,#f26522 48%,#a9b4c6 52%,#a9b4c6 100%);background-size:220% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 8px rgba(247,162,27,.35));transform:translateX(14px)}
+footer .wrap.fg ul a:before{transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .45s ease}
+footer .wrap.fg ul a:after{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+footer .wrap.fg ul a:hover:before{animation:none}
+footer .wrap.fg h4:after{transition:width .7s cubic-bezier(.22,.61,.36,1)}
 @media(prefers-reduced-motion:reduce){footer .wrap.fg ul a,footer .wrap.fg ul a:before,footer .wrap.fg ul a:after{transition:none}}
 @media(max-width:860px){.prom2,.intro2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
