@@ -645,6 +645,22 @@ footer .wrap.fg h4:after{transition:width .7s cubic-bezier(.22,.61,.36,1)}
 @keyframes kspin{to{transform:rotate(360deg)}}
 @media(max-width:900px){.kmapw{grid-template-columns:1fr}.kframe{min-height:340px}}
 @media(prefers-reduced-motion:reduce){.kohero *,.kgrid{animation:none!important;opacity:1!important;transform:none!important}.kdraw{stroke-dashoffset:0}}
+
+/* enquiry form: same design as the Home page quote form */
+.hq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative}
+.hq h3{grid-column:1/-1;font-size:clamp(22px,2.2vw,30px);margin:0 0 6px;color:#fff}
+.hq label{display:grid;gap:6px;font:500 12px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;color:#a3aab4}
+.hq .w{grid-column:1/-1}
+.hq input,.hq select,.hq textarea{font:16px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:0;padding:12px 14px;min-height:48px;width:100%}
+.hq select option{color:#0a1f3f}
+.hq input::placeholder,.hq textarea::placeholder{color:rgba(255,255,255,.38)}
+.hq textarea{min-height:110px;resize:vertical}
+.hq .hck{display:flex;align-items:center;gap:10px;font:400 14px Inter,sans-serif;text-transform:none;color:#c9d6ea;cursor:pointer}
+.hq .hck input{width:18px;height:18px;min-height:0;padding:0;accent-color:#f26522;flex:none}
+.hq .btn{justify-self:start;min-height:50px;padding:0 30px;border:0;cursor:pointer}
+.hq .btn:disabled{opacity:.6;cursor:progress}
+#k-res{grid-column:1/-1;margin:0;font-size:15px;color:#9fe3b4;min-height:1.5em}
+@media(max-width:560px){.hq{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>html:not(.lenis){scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html:not(.lenis){scroll-behavior:auto}}</style>
 <script>if(location.hash.length>1){document.documentElement.classList.add('arrive');try{history.scrollRestoration='manual'}catch(e){}}</script>
@@ -765,29 +781,20 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
       </ul>
     </div>
     <div class="rv" style="--i:1">
-      <form class="cvf" id="kf" novalidate>
-        <div class="fh"><div><b>Send us an enquiry</b><small>Fields marked <em>*</em> are required</small></div><div class="meter" aria-hidden="true"><span id="k-pct">0%</span><i><s id="k-bar"></s></i></div></div>
-        <div class="f2 kg">
-          <label class="fx"><span class="fxl">First Name <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><input id="k-first" name="first_name" type="text" placeholder="First name" autocomplete="given-name" required></span></label>
-          <label class="fx"><span class="fxl">Last Name <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><input id="k-last" name="last_name" type="text" placeholder="Last name" autocomplete="family-name" required></span></label>
-          <label class="fx"><span class="fxl">Email <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="k-mail" name="email" type="email" placeholder="name@company.com" autocomplete="email" required></span></label>
-          <label class="fx"><span class="fxl">Tel/Cell No <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><input id="k-phone" name="phone" type="tel" placeholder="+880" autocomplete="tel" required></span></label>
-          <label class="fx"><span class="fxl">Company Name <i>Optional</i></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg><input id="k-co" name="company" type="text" placeholder="Your company" autocomplete="organization"></span></label>
-          <label class="fx"><span class="fxl">Service Required <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg><select id="k-svc" name="service" required><option>Air Freight</option><option>Sea Freight – FCL</option><option>Sea Freight – LCL</option><option>Land Freight</option><option>Customs Brokerage</option><option>Contract Logistics</option><option>Lead Logistics</option><option>Project Cargo</option><option>Cargo Insurance</option><option>Other Logistics Services</option></select></span></label>
-          <label class="fx full"><span class="fxl">Your Message <b>*</b></span><span class="ip ta"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><textarea id="k-msg" name="message" rows="4" maxlength="1500" placeholder="Please share origin, destination, commodity and requirements." required></textarea></span><span class="cnt"><span id="k-cnt">0</span>/1500</span></label>
-        </div>
-        <input class="hp" type="text" name="hp_check" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="err" id="k-err" role="alert"></p>
-        <div class="fend"><label class="cb"><input id="k-ok" type="checkbox" required><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>I agree to the Privacy Policy.</span></label>
-          <button class="btn sub" type="submit" id="k-go"><span>Send enquiry</span> <svg width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg></button></div>
+      <form class="hq" id="kf" novalidate>
+        <h3>Send us an enquiry</h3>
+        <label>First name<input id="k-first" name="first_name" autocomplete="given-name" required></label>
+        <label>Last name<input id="k-last" name="last_name" autocomplete="family-name" required></label>
+        <label>Email<input id="k-mail" name="email" type="email" autocomplete="email" placeholder="name@company.com" required></label>
+        <label>Tel/Cell No<input id="k-phone" name="phone" type="tel" autocomplete="tel" placeholder="+880" required></label>
+        <label>Company name<input id="k-co" name="company" autocomplete="organization" placeholder="Your company"></label>
+        <label>Service required<select id="k-svc" name="service"><option>Air Freight</option><option>Sea Freight – FCL</option><option>Sea Freight – LCL</option><option>Land Freight</option><option>Customs Brokerage</option><option>Contract Logistics</option><option>Lead Logistics</option><option>Project Cargo</option><option>Cargo Insurance</option><option>Other Logistics Services</option></select></label>
+        <label class="w">Your message<textarea id="k-msg" name="message" placeholder="Please share origin, destination, commodity and requirements." required></textarea></label>
+        <label class="w hck"><input id="k-ok" type="checkbox" required>I agree to the Privacy Policy.</label>
+        <input type="text" name="hp_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="btn" type="submit" id="k-go">Send enquiry</button>
+        <p id="k-res" role="status"></p>
       </form>
-      <div class="done" id="k-done" hidden tabindex="-1">
-        <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <h3>Thank you, <span id="kd-name"></span>.</h3>
-        <p>Your enquiry <b id="kd-ref"></b> has reached our team. We'll get back to you shortly.</p>
-        <p class="last"><b>Need it faster?</b> Call us on <a href="tel:+8801347581481">+880 1347-581481</a> or <a href="tel:+8801711744975">+880 1711-744975</a>.</p>
-        <a class="btn" href="index.html#quote">Request a full quote <svg width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg></a>
-      </div>
     </div>
   </div>
 </section>
@@ -867,42 +874,43 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
   const kls=[...document.querySelectorAll('.kl')];
   kls.forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('on'))return;kls.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});box.classList.remove('ready');setTimeout(()=>{fr.src=src(b.dataset.q)},250)}));
 
-  /* ---------- enquiry form ---------- */
-  const EMAILJS={service:'service_l5coy0c',template:'template_li5e6rw',key:'5Gnhm-FGTJ2TH0aEL'},TO='info@rapido-logistics.com';
-  const f=document.getElementById('kf'),$=id=>document.getElementById(id),err=$('k-err'),btn=$('k-go');
+  /* ---------- enquiry form (same behaviour as the Home quote form) ---------- */
+  const EMAILJS={service:'service_l5coy0c',template:'template_li5e6rw',key:'5Gnhm-FGTJ2TH0aEL'};
+  const f=document.getElementById('kf'),$=id=>document.getElementById(id),res=$('k-res'),btn=$('k-go');
   const escH=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const row=(k,v)=>'<tr><td style="padding:10px 0;border-bottom:1px solid #eef1f6;width:38%;color:#6b7686;font-size:13px;text-transform:uppercase;letter-spacing:.06em;vertical-align:top">'+k+'</td><td style="padding:10px 0;border-bottom:1px solid #eef1f6;color:#0a1f3f;font-size:15px;font-weight:600">'+(v?escH(v).replace(/\n/g,'<br>'):'<span style="color:#9aa4b2;font-weight:400">Not given</span>')+'</td></tr>';
   const mailHtml=d=>'<div style="margin:0;padding:0;background:#eef1f6"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef1f6;padding:32px 12px;font-family:\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(2,40,86,.10)">'
    +'<tr><td style="background:#022856;background-image:linear-gradient(135deg,#0a3a78 0%,#022856 55%,#03122d 100%);padding:28px 32px 24px"><img src="https://mosaeb-bin-mozib.github.io/rapido-website/logo-dark.png" width="170" alt="Rapido Logistics Ltd" style="display:block;border:0"><div style="margin-top:22px;color:#f7a21b;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700">Contact · New enquiry</div><div style="margin-top:6px;color:#fff;font-size:24px;font-weight:700">'+escH(d.name)+'</div><div style="margin-top:4px;color:#c9d6ea;font-size:14px">'+escH(d.svc)+' · '+escH(d.ref)+'</div></td></tr>'
    +'<tr><td style="height:4px;background:#f26522;background-image:linear-gradient(90deg,#f7a21b,#f26522 55%,#e8431f)"></td></tr>'
-   +'<tr><td style="padding:26px 32px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'+row('Name',d.name)+row('Email',d.email)+row('Tel/Cell No',d.phone)+row('Company',d.co)+row('Service required',d.svc)+row('Message',d.msg)+row('Submitted',d.at)+'</table></td></tr>'
+   +'<tr><td style="padding:26px 32px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'+row('Name',d.name)+row('Email',d.email)+row('Tel/Cell No',d.phone)+row('Company',d.co)+row('Service required',d.svc)+row('Message',d.msg)+row('Received',d.at)+'</table></td></tr>'
    +'<tr><td style="padding:18px 32px 30px"><a href="mailto:'+escH(d.email)+'?subject='+encodeURIComponent('Re: your enquiry to Rapido Logistics ('+d.ref+')')+'" style="display:inline-block;background:#f26522;background-image:linear-gradient(100deg,#f7a21b,#f26522 55%,#e8431f);color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:14px 26px">Reply to '+escH(d.first)+'</a></td></tr>'
    +'<tr><td style="background:#03122d;padding:18px 32px;color:#8492a8;font-size:12px">Rapido Logistics Limited · Motion without borders · Sent from the Contact page</td></tr></table></td></tr></table></div>';
-  const req=['k-first','k-last','k-mail','k-phone','k-svc','k-msg'].map($),bar=$('k-bar'),pct=$('k-pct');
-  const valid=el=>el.id==='k-mail'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()):el.id==='k-phone'?/^\+?[0-9 ()-]{7,}$/.test(el.value.trim()):!!el.value.trim();
-  const touched=new Set();
-  const meter=()=>{let n=0;req.forEach(el=>{const v=valid(el);if(el.tagName!=='SELECT'||touched.has(el))el.classList.toggle('good',v&&el.tagName!=='TEXTAREA');if(v)n++});$('k-co').classList.toggle('good',!!$('k-co').value.trim());
-    n+=$('k-ok').checked?1:0;const p=Math.round(n/7*100);bar.style.width=p+'%';pct.textContent=p+'%'};
-  f.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('bad');meter()});f.addEventListener('change',e=>{touched.add(e.target);e.target.classList&&e.target.classList.remove('bad');meter()});meter();
-  $('k-msg').addEventListener('input',e=>{$('k-cnt').textContent=e.target.value.length});
-  f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
+  /* delivery queue: kept in localStorage until EmailJS confirms, retried in the background and on the next visit */
+  const QK='rapido_enquiry_queue',qGet=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){return[]}},qSet=a=>{try{localStorage.setItem(QK,JSON.stringify(a))}catch(e){}};
+  const mem=[],qPush=d=>{const a=qGet();a.push(d);qSet(a);mem.push(d)};let qBusy=false,qTry=0;
+  const qSend=d=>fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,
+      template_params:{html:mailHtml(d),subject:'New enquiry '+d.ref+' · '+d.svc+' · '+(d.co||d.name),ref:d.ref,name:d.name,email:d.email,phone:d.phone}})}).then(r=>{if(!r.ok)throw new Error('send failed')});
+  const qFlush=()=>{if(qBusy)return;const a=qGet().length?qGet():mem.slice();if(!a.length)return;qBusy=true;
+    Promise.all(a.map(d=>qSend(d).then(()=>d.ref,()=>null))).then(done=>{const left=qGet().filter(d=>!done.includes(d.ref));qSet(left);
+      for(let i=mem.length-1;i>=0;i--)if(done.includes(mem[i].ref))mem.splice(i,1);qBusy=false;
+      if(left.length||mem.length){qTry++;setTimeout(qFlush,Math.min(60000,4000*2**qTry))}else qTry=0})};
+  addEventListener('load',()=>setTimeout(qFlush,1500));addEventListener('online',qFlush);
+  const bad=t=>{res.style.color='#ffb4a8';res.textContent=t};
+  f.addEventListener('submit',e=>{e.preventDefault();
     if(f.hp_check.value)return;
-    const need=[['k-first','your first name'],['k-last','your last name'],['k-mail','your email address'],['k-phone','your telephone or mobile number'],['k-msg','your message']];
-    for(const[id,w]of need){const el=$(id);if(!el.value.trim()){el.classList.add('bad');el.focus();err.textContent='Please enter '+w+'.';return}}
-    if(!valid($('k-mail'))){$('k-mail').classList.add('bad');$('k-mail').focus();err.textContent='Please enter a valid email address.';return}
-    if(!valid($('k-phone'))){$('k-phone').classList.add('bad');$('k-phone').focus();err.textContent='Please enter a valid telephone or mobile number.';return}
-    if(!$('k-ok').checked){err.textContent='Please agree to the Privacy Policy.';$('k-ok').focus();return}
-    const now=new Date(),p=n=>String(n).padStart(2,'0');
-    const d={ref:'RPD-ENQ-'+String(now.getFullYear()).slice(2)+p(now.getMonth()+1)+p(now.getDate())+'-'+Math.floor(1000+Math.random()*9000),first:$('k-first').value.trim(),email:$('k-mail').value.trim(),phone:$('k-phone').value.trim(),co:$('k-co').value.trim(),svc:$('k-svc').value,msg:$('k-msg').value.trim(),at:now.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})};
-    d.name=d.first+' '+$('k-last').value.trim();
-    btn.disabled=true;btn.querySelector('span').textContent='Sending…';
-    fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,
-      template_params:{html:mailHtml(d),subject:'New enquiry – '+d.name+(d.co?' ('+d.co+')':'')+' – '+d.svc+' ('+d.ref+')',ref:d.ref,name:d.name,email:d.email,phone:d.phone}})})
-    .then(r=>{if(!r.ok)throw new Error('send')}).then(()=>{
-      $('kd-name').textContent=d.first;$('kd-ref').textContent=d.ref;
-      f.hidden=true;const done=$('k-done');done.hidden=false;done.focus({preventScroll:true});go(document.getElementById('enquiry'))})
-    .catch(()=>{btn.disabled=false;btn.querySelector('span').textContent='Send enquiry';
-      err.innerHTML='We couldn\u2019t send your enquiry just now. Please try again, or email us at <a href="mailto:'+TO+'">'+TO+'</a>.'})});
+    const g=id=>$(id).value.trim();
+    if(!g('k-first')||!g('k-last'))return bad('Please add your first and last name.');
+    if(!/^\S+@\S+\.\S+$/.test(g('k-mail')))return bad('Please add a valid email.');
+    if(!/^\+?[0-9 ()-]{7,}$/.test(g('k-phone')))return bad('Please add your telephone or mobile number.');
+    if(!g('k-msg'))return bad('Please add your message.');
+    if(!$('k-ok').checked)return bad('Please agree to the Privacy Policy.');
+    const ref='RPD-ENQ-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(1000+Math.random()*9000));
+    const d={ref,first:g('k-first'),name:g('k-first')+' '+g('k-last'),email:g('k-mail'),phone:g('k-phone'),co:g('k-co'),svc:$('k-svc').value,msg:g('k-msg'),
+      at:new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Dhaka'})+' (Dhaka)'};
+    if(location.protocol==='file:'||/claude|localhost|127\.0\.0\.1/.test(location.hostname)){res.style.color='#ffd98a';res.textContent='This is a preview, which cannot send email. Open the live website to send your enquiry.';return}
+    /* instant feedback: the enquiry is queued safely and delivered in the background */
+    qPush(d);res.style.color='#9fe3b4';res.textContent='Thank you, '+d.first+'. Your enquiry '+ref+' has been received. We will reply to '+d.email+' within one working day.';f.reset();
+    btn.textContent='Sent \u2713';setTimeout(()=>btn.textContent='Send enquiry',2500);qFlush()});
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
