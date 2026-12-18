@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About Us · Rapido Logistics Limited</title>
 <meta name="description" content="Rapido Logistics Limited: freight forwarding and supply chain solutions from Bangladesh to the world. Who we are, our mission and vision, and the Rapido Promise.">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" as="script" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" as="script" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f1f4f8;--card:#fff;--ink:#0a1f3f;--grey:#8c97a8;--mute:#4f5b6d;--line:#d8dee7;--or:#f26522;
   --og:linear-gradient(100deg,#f7a21b 0%,#f26522 55%,#e8431f 100%);--nv:linear-gradient(160deg,#0a3a78 0%,#022856 45%,#03122d 100%)}
@@ -235,7 +239,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <body>
 <div id="prog"></div>
 <nav id="nav">
-  <a class="logo" href="index.html" aria-label="Rapido Logistics home"><img class="ld" src="logo-dark.png" alt="Rapido Logistics Ltd"><img class="ll" src="logo-light.png" alt="Rapido Logistics Ltd"></a>
+  <a class="logo" href="index.html" aria-label="Rapido Logistics home"><img class="ld" width="166" height="40" src="logo-dark.webp" alt="Rapido Logistics Ltd"><img class="ll" width="166" height="40" src="logo-light.webp" alt="Rapido Logistics Ltd"></a>
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html" aria-current="page">About</a></li>
@@ -404,7 +408,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="logo-dark.png" alt="Rapido Logistics Ltd" style="height:54px"></a>
+    <a class="logo" href="index.html"><img src="logo-dark.webp" alt="Rapido Logistics Ltd" style="height:54px"></a>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -416,7 +420,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin></script>
 <script>
 (()=>{
   const nav=document.getElementById('nav'),prog=document.getElementById('prog'),hero=document.querySelector('.hero');
@@ -447,7 +451,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();l.scrollTo(el,{offset:-128,duration:1.4})}}))}catch(e){}}
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin></script>
 <script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -464,8 +468,12 @@ try{
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,7.2);
   const world=new THREE.Group();scene.add(world);
   const ld=new THREE.TextureLoader();
-  const dayT=ld.load('img/earth-day.jpg',()=>document.documentElement.classList.add('gl')),nightT=ld.load('img/earth-night.jpg');
-  [dayT,nightT].forEach(t=>{t.anisotropy=renderer.capabilities.getMaxAnisotropy()});
+  /* a small Earth image shows first; the sharp one and the night lights follow once the page is idle */
+  const black=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1,THREE.RGBAFormat);black.needsUpdate=true;
+  const dayT=ld.load('img/earth-day-s.webp',()=>{document.documentElement.classList.add('gl');
+    (window.requestIdleCallback||setTimeout)(()=>{ld.load('img/earth-day.webp',t=>{t.anisotropy=renderer.capabilities.getMaxAnisotropy();earth.material.uniforms.dayT.value=t});
+      ld.load('img/earth-night.webp',t=>{earth.material.uniforms.nightT.value=t})},{timeout:1200})}),nightT=black;
+  dayT.anisotropy=renderer.capabilities.getMaxAnisotropy();
   const sun=new THREE.Vector3(-.6,.35,.75).normalize();
   const earth=new THREE.Mesh(new THREE.SphereGeometry(1.5,96,96),new THREE.ShaderMaterial({
     uniforms:{dayT:{value:dayT},nightT:{value:nightT},sun:{value:sun}},
@@ -571,7 +579,8 @@ if(matchMedia('(pointer:fine)').matches&&!RM)document.querySelectorAll('.btn').f
 
 /* ---------- 3D container ship at sea ---------- */
 (()=>{const cv=document.getElementById('sea'),sec=document.getElementById('voyage');if(!cv||!window.THREE)return;
-try{
+/* built only when the reader gets near it, so the page opens faster */
+const go=()=>{try{
 const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});const aqS=AQ(R,1.5);
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,9000);
@@ -719,8 +728,10 @@ let lt=performance.now();const loop=now=>{requestAnimationFrame(loop);const raw=
 (window.requestIdleCallback||setTimeout)(()=>{try{size();R.compile(S,cam);R.render(S,cam)}catch(e){}});
 requestAnimationFrame(loop);
 sec.classList.add('webgl');
-}catch(e){console.warn('sea off',e)}})();
+}catch(e){console.warn('sea off',e)}};
+const lo=new IntersectionObserver(e=>{if(e[0].isIntersecting){lo.disconnect();(window.requestIdleCallback||setTimeout)(go,{timeout:400})}},{rootMargin:'1400px 0px'});lo.observe(sec)})();
 })();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
