@@ -320,6 +320,15 @@ footer{background:#03122d;color:#a9b4c6;padding:44px max(5vw,18px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer ul{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0;padding:0;font:500 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}
 footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .wrap.fg{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:32px 40px;align-items:start;justify-content:stretch}
+footer .wrap.fg h4{margin:0 0 14px;font:600 13px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+footer .wrap.fg ul{display:grid;gap:9px;font:400 14.5px Inter,sans-serif;text-transform:none}
+footer .wrap.fg a:hover{color:#fff}
+footer .wrap.fg p{margin:14px 0 0;font-size:14.5px;max-width:30ch}
+footer .tagl{display:block;margin-top:12px;font:600 12px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.14em;color:#f7a21b}
+footer .base{max-width:1240px;margin:36px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px}
+@media(max-width:1000px){footer .wrap.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .wrap.fg{grid-template-columns:1fr}}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.val{opacity:1;transform:none}.hero h1 .ln>span{transform:none}.hero .intro,.hero .cta,.net{opacity:1}.quote .w{opacity:1}}
 </style>
@@ -524,17 +533,16 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
 </section>
 
 <footer>
-  <div class="wrap">
-    <a class="logo" href="index.html"><img src="logo-dark.webp" alt="Rapido Logistics Ltd" style="height:54px"></a>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="index.html#services">Products</a></li>
-      <li><a href="index.html#industries">Industries</a></li>
-      <li><a href="index.html#quote">Contact</a></li>
-    </ul>
-    <span>© 2026 Rapido Logistics Limited. Motion without borders.</span>
+  <div class="wrap fg">
+    <div><a class="logo" href="index.html"><img src="logo-dark.webp" alt="Rapido Logistics Limited" width="224" height="54" style="height:54px;width:auto"></a>
+      <p>Delivering reliable logistics solutions. Connecting businesses worldwide.</p><span class="tagl">MOTION WITHOUT BORDERS</span></div>
+    <div><h4>Products</h4><ul><li><a href="index.html#services">Air Freight</a></li><li><a href="index.html#services">Sea Freight</a></li><li><a href="index.html#services">Land Freight</a></li><li><a href="index.html#services">Customs Brokerage</a></li><li><a href="index.html#services">Contract Logistics</a></li><li><a href="index.html#services">Lead Logistics</a></li><li><a href="index.html#services">Project Cargo</a></li><li><a href="index.html#services">Cargo Insurance</a></li></ul></div>
+    <div><h4>Industry solutions</h4><ul><li><a href="index.html#industries">Automotive &amp; Agricultural</a></li><li><a href="index.html#industries">FMCG &amp; Consumer Goods</a></li><li><a href="index.html#industries">Fashion &amp; Lifestyle</a></li><li><a href="index.html#industries">Healthcare</a></li><li><a href="index.html#industries">Industrial</a></li><li><a href="index.html#industries">Perishables</a></li><li><a href="index.html#industries">Renewables</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="mailto:info@rapido-logistics.com?subject=Career%20at%20Rapido">Career</a></li><li><a href="#offices">Contact</a></li><li><a href="index.html#track">Track Your Shipment</a></li><li><a href="index.html#quote">Get a Quote</a></li></ul></div>
+    <div><h4>Our offices</h4><ul><li><a href="#offices">Head Office – Dhaka</a></li><li><a href="#offices">Port Office – Chattogram</a></li><li><a href="#offices">Port Office – Mongla</a></li>
+      <li><a href="mailto:info@rapido-logistics.com">info@rapido-logistics.com</a></li><li><a href="tel:+8801347581481">+880 1347-581481</a></li><li><a href="tel:+8801711744975">+880 1711-744975</a></li></ul></div>
   </div>
+  <div class="base"><span>© 2026 Rapido Logistics Limited. All Rights Reserved.</span><span>Motion without borders.</span></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin></script>
