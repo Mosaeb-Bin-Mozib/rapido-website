@@ -290,16 +290,6 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="band" id="clients">
-  <div class="wrap">
-    <h2 style="font-size:clamp(30px,3.8vw,58px)"><span>Trusted by</span>exporters and<br>importers</h2>
-    <div class="qs">
-      <div class="qt"><div><div class="ph">Client photo</div><b>Client name</b><small>Role, company</small></div><blockquote>Add a real quote from a Rapido client here. Two or three sentences about a shipment you handled works best.</blockquote></div>
-      <div class="qt"><div><div class="ph">Client photo</div><b>Client name</b><small>Role, company</small></div><blockquote>Add a second client quote here, ideally from a different industry or trade lane.</blockquote></div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="services">
   <div class="wrap">
     <div class="head">
@@ -310,10 +300,25 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="band mv2" id="mission">
+<section class="band" id="industries" style="background:var(--card)">
   <div class="wrap">
-    <article class="rv"><h3>Our mission</h3><blockquote>“To simplify global logistics by delivering smart, responsive, and dependable freight solutions that move cargo efficiently and build lasting customer trust.”</blockquote></article>
-    <article class="rv" style="--i:1"><h3>Our vision</h3><p>We envision a better, more connected and sustainable world where global logistics plays a vital role in facilitating international trade, protecting the environment, improving quality of life and creating opportunities for all.</p></article>
+    <div class="head">
+      <div><p class="kick">Industry solutions</p><h2><span>Tailored logistics</span>for every industry</h2></div>
+      <p>We know the paperwork, packing and timing each industry needs, from garments and food to machinery and medicine.</p>
+    </div>
+    <div class="inds" id="inds"></div>
+    <p class="kick" style="margin:44px 0 14px">Goods we move every week</p>
+    <div class="ind" id="ind"></div>
+  </div>
+</section>
+
+<section class="band" id="track">
+  <div class="wrap trk">
+    <div class="rv"><p class="kick">Track your shipment</p><h2 style="font-size:clamp(28px,3.4vw,50px)"><span>Where is</span>my cargo?</h2></div>
+    <div class="rv" style="--i:1">
+      <form id="tf" novalidate><input id="t-ref" placeholder="B/L, AWB, container or Rapido reference" aria-label="Shipment reference" required><button class="btn" type="submit">Track shipment</button></form>
+      <p id="t-ok" style="margin:12px 0 0;color:var(--mute);font-size:14.5px">Send your reference and our operations team will reply with the latest status and position of your cargo.</p>
+    </div>
   </div>
 </section>
 
@@ -350,15 +355,10 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="band" id="industries" style="background:var(--card)">
+<section class="band mv2" id="mission">
   <div class="wrap">
-    <div class="head">
-      <div><p class="kick">Industry solutions</p><h2><span>Tailored logistics</span>for every industry</h2></div>
-      <p>We know the paperwork, packing and timing each industry needs, from garments and food to machinery and medicine.</p>
-    </div>
-    <div class="inds" id="inds"></div>
-    <p class="kick" style="margin:44px 0 14px">Goods we move every week</p>
-    <div class="ind" id="ind"></div>
+    <article class="rv"><h3>Our mission</h3><blockquote>“To simplify global logistics by delivering smart, responsive, and dependable freight solutions that move cargo efficiently and build lasting customer trust.”</blockquote></article>
+    <article class="rv" style="--i:1"><h3>Our vision</h3><p>We envision a better, more connected and sustainable world where global logistics plays a vital role in facilitating international trade, protecting the environment, improving quality of life and creating opportunities for all.</p></article>
   </div>
 </section>
 
@@ -388,12 +388,12 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="band" id="track">
-  <div class="wrap trk">
-    <div class="rv"><p class="kick">Track your shipment</p><h2 style="font-size:clamp(28px,3.4vw,50px)"><span>Where is</span>my cargo?</h2></div>
-    <div class="rv" style="--i:1">
-      <form id="tf" novalidate><input id="t-ref" placeholder="B/L, AWB, container or Rapido reference" aria-label="Shipment reference" required><button class="btn" type="submit">Track shipment</button></form>
-      <p id="t-ok" style="margin:12px 0 0;color:var(--mute);font-size:14.5px">Send your reference and our operations team will reply with the latest status and position of your cargo.</p>
+<section class="band" id="clients">
+  <div class="wrap">
+    <h2 style="font-size:clamp(30px,3.8vw,58px)"><span>Trusted by</span>exporters and<br>importers</h2>
+    <div class="qs">
+      <div class="qt"><div><div class="ph">Client photo</div><b>Client name</b><small>Role, company</small></div><blockquote>Add a real quote from a Rapido client here. Two or three sentences about a shipment you handled works best.</blockquote></div>
+      <div class="qt"><div><div class="ph">Client photo</div><b>Client name</b><small>Role, company</small></div><blockquote>Add a second client quote here, ideally from a different industry or trade lane.</blockquote></div>
     </div>
   </div>
 </section>
