@@ -44,7 +44,6 @@ nav ul a:hover:after,nav ul a[aria-current]:after{transform:scaleX(1)}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--nv);color:#fff;overflow:hidden;padding:120px max(5vw,18px) 90px}
-.hero:before{content:"";position:absolute;inset:-20%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cpath d='M10 10h18l22 30-22 30H10l22-30z' fill='%23ffffff' fill-opacity='.035'/%3E%3C/svg%3E");animation:drift 40s linear infinite}
 @keyframes drift{to{transform:translate(240px,0)}}
 .hero .glow{position:absolute;width:60vw;height:60vw;right:-18vw;top:-20vw;background:radial-gradient(closest-side,rgba(242,101,34,.28),transparent 70%);filter:blur(10px);animation:pulse 8s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.12);opacity:.75}}
@@ -105,26 +104,25 @@ html.gl .globe .net{display:none}
 .tilt .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),rgba(247,162,27,.14),transparent 45%);opacity:0;transition:opacity .3s}
 .tilt:hover .shine{opacity:1}
 
-/* voyage */
-.voy{position:relative;height:clamp(440px,34vw,460px);overflow:hidden;background:linear-gradient(180deg,#f1f4f8 0%,#dfe8f3 52%,#0b3f78 52.2%,#022856 100%)}
-.voy .sun{position:absolute;left:12%;top:14%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#ffd9a0 0%,#f7a21b 45%,rgba(247,162,27,0) 70%);opacity:.85}
-.voy .cl{position:absolute;height:22px;border-radius:22px;background:#fff;opacity:.9;filter:blur(1px);animation:cl 60s linear infinite}
-.voy .cl:before,.voy .cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
-.voy .cl:before{width:40px;height:40px;left:18px;top:-20px}.voy .cl:after{width:28px;height:28px;left:48px;top:-12px}
-@keyframes cl{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
-.voy .city{position:absolute;left:0;right:0;top:calc(52% - 46px);height:46px;opacity:.28;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='46'%3E%3Cpath d='M0 46V30h14V18h10v12h8V8h12v22h10V22h16v24zM70 46V26h18v-8h6v8h14v20zM110 46V14h16v32zM130 46V30h22V20h10v26zM170 46V24h8V10h12v14h10v22zM205 46V34h40v12zM250 46V20h14V4h4v16h12v26zM288 46V28h18v18zM312 46V16h20v30zM338 46V30h26v16zM368 46V22h12v-8h10v32z' fill='%23022856'/%3E%3C/svg%3E") repeat-x bottom/400px 46px}
-.voy .crane{position:absolute;bottom:48%;width:120px;height:120px;opacity:.5}
-.voy svg.ship{position:absolute;left:0;bottom:calc(48% - clamp(28px,3.6vw,52px));width:clamp(420px,52vw,760px);height:auto;will-change:transform;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
-.voy .wv{position:absolute;left:0;width:200%;height:60px;background-repeat:repeat-x;animation:wv 9s linear infinite}
-.voy .wv.a{bottom:calc(48% - 50px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60'%3E%3Cpath d='M0 20q30-14 60 0t60 0 60 0 60 0v40H0z' fill='%230b3f78'/%3E%3Cpath d='M0 20q30-14 60 0t60 0 60 0 60 0' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E");background-size:240px 60px}
-.voy .wv.b{bottom:calc(48% - 66px);animation-duration:6s;animation-direction:reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60'%3E%3Cpath d='M0 24q22-12 45 0t45 0 45 0 45 0v36H0z' fill='%23083467'/%3E%3C/svg%3E");background-size:180px 60px}
-@keyframes wv{to{transform:translateX(-50%)}}
-.voy .cap2{position:absolute;left:max(5vw,18px);bottom:9%;color:#fff;z-index:3}
-.voy .cap2 small{display:block;font:600 12px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.12em;text-transform:uppercase;color:#f7a21b;margin-bottom:6px}
-.voy .cap2 b{font:650 clamp(22px,3vw,38px)/1.05 Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}
-.voy .fm{animation:fm 1.6s ease-in-out infinite}@keyframes fm{50%{transform:scaleX(1.25);opacity:.5}}.voy .fm{transform-box:fill-box;transform-origin:center}.blink{animation:bl 1.2s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.voy .gull{position:absolute;width:26px;height:10px;opacity:.55;animation:gull 14s linear infinite}
-@keyframes gull{from{transform:translate(-40px,0)}50%{transform:translate(50vw,-30px)}to{transform:translate(105vw,10px)}}
+/* voyage: 3D ship at sea */
+.voy{position:relative;height:clamp(520px,82vh,820px);overflow:hidden;background:linear-gradient(180deg,#5f95cf 0%,#cfe0ef 55%,#14467e 56%,#0a2c56 100%)}
+.voy canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.voy:after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(180deg,rgba(3,18,45,0),rgba(3,18,45,.72));pointer-events:none}
+.voy .cap2{position:absolute;left:max(5vw,18px);bottom:clamp(28px,6vh,60px);color:#fff;z-index:3;max-width:640px}
+.voy .cap2 small{display:block;font:600 12px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.12em;text-transform:uppercase;color:#f7a21b;margin-bottom:8px}
+.voy .cap2 b{display:block;font:650 clamp(26px,3.6vw,48px)/1.02 Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.voy .cap2 span{display:block;margin-top:12px;color:#d6e2f2;font-size:16px;max-width:460px}
+@media(max-width:600px){.voy .cap2 b{font-size:24px}.voy .cap2 span{font-size:14.5px}}
+
+/* hero sky */
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .neb{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(60% 50% at 78% 42%,rgba(40,110,220,.38),transparent 70%),
+  radial-gradient(40% 36% at 92% 8%,rgba(242,101,34,.22),transparent 70%),
+  radial-gradient(50% 60% at 8% 100%,rgba(90,60,200,.20),transparent 70%),
+  radial-gradient(30% 30% at 30% 20%,rgba(30,140,200,.12),transparent 70%);animation:neb 24s ease-in-out infinite alternate}
+@keyframes neb{to{transform:scale(1.08) translate(-1.5%,1%);filter:hue-rotate(-12deg)}}
+.hero .band-light{position:absolute;left:-10%;right:-10%;top:58%;height:220px;transform:rotate(-14deg);background:radial-gradient(50% 50% at 50% 50%,rgba(170,200,255,.10),transparent 70%);filter:blur(8px);pointer-events:none}
 
 /* sub tabs */
 .tabs{position:sticky;top:68px;z-index:40;background:rgba(241,244,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -248,7 +246,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </nav>
 
 <header class="hero">
-  <div class="stars"></div><div class="glow"></div><div class="spot" id="spot"></div>
+  <canvas id="sky" aria-hidden="true"></canvas><div class="neb"></div><div class="band-light"></div><div class="glow"></div><div class="spot" id="spot"></div>
   <div class="wrap">
     <div>
       <div class="crumb"><a href="index.html">Home</a> › About Rapido</div>
@@ -376,43 +374,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </section>
 
 <section class="voy" id="voyage" aria-label="A Rapido container ship sailing out to sea">
-  <div class="sun"></div>
-  <div class="cl" style="width:120px;top:18%;animation-delay:-12s"></div>
-  <div class="cl" style="width:90px;top:30%;animation-duration:80s;animation-delay:-50s"></div>
-  <div class="cl" style="width:150px;top:10%;animation-duration:95s;animation-delay:-70s"></div>
-  <svg class="gull" style="top:20%" viewBox="0 0 26 10"><path d="M1 6q6-6 12 0q6-6 12 0" fill="none" stroke="#022856" stroke-width="1.6"/></svg>
-  <svg class="gull" style="top:26%;animation-delay:-5s;animation-duration:18s" viewBox="0 0 26 10"><path d="M1 6q6-6 12 0q6-6 12 0" fill="none" stroke="#022856" stroke-width="1.6"/></svg>
-  <div class="city"></div>
-  <svg class="crane" style="right:6%" viewBox="0 0 120 120"><g fill="none" stroke="#022856" stroke-width="3"><path d="M30 120V30h14v90M30 50h14M30 80h14M10 30h100M44 30l30-22v22M74 8L110 30"/><path d="M96 30v34"/></g><rect x="88" y="64" width="16" height="10" fill="#f26522"/></svg>
-  <svg class="crane" style="right:16%;transform:scale(.8);transform-origin:bottom" viewBox="0 0 120 120"><g fill="none" stroke="#022856" stroke-width="3"><path d="M30 120V30h14v90M30 50h14M30 80h14M10 30h100M44 30l30-22v22M74 8L110 30"/><path d="M80 30v24"/></g><rect x="72" y="54" width="16" height="10" fill="#8c97a8"/></svg>
-  <svg class="ship" id="ship" viewBox="0 0 760 200" aria-hidden="true">
-    <defs>
-      <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3a78"/><stop offset=".62" stop-color="#022856"/><stop offset=".63" stop-color="#b8321a"/><stop offset="1" stop-color="#7d2010"/></linearGradient>
-      <linearGradient id="cO" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7a21b"/><stop offset="1" stop-color="#e8431f"/></linearGradient>
-      <pattern id="rib" width="6" height="20" patternUnits="userSpaceOnUse"><rect width="6" height="20" fill="none"/><path d="M5.5 0v20" stroke="#000" stroke-opacity=".18"/></pattern>
-    </defs>
-    <!-- containers -->
-    <g id="stk">
-      <g transform="translate(120,64)"><rect width="440" height="22" fill="#022856"/><rect width="440" height="22" fill="url(#rib)"/></g>
-      <g transform="translate(120,86)"><rect width="440" height="22" fill="#8c97a8"/><rect width="440" height="22" fill="url(#rib)"/></g>
-      <g transform="translate(120,42)"><rect width="200" height="22" fill="url(#cO)"/><rect x="200" width="120" height="22" fill="#e9edf2"/><rect x="320" width="120" height="22" fill="#0a3a78"/><rect width="440" height="22" fill="url(#rib)"/></g>
-      <g transform="translate(160,20)"><rect width="120" height="22" fill="#0a3a78"/><rect x="120" width="160" height="22" fill="url(#cO)"/><rect x="280" width="80" height="22" fill="#5d6b80"/><rect width="360" height="22" fill="url(#rib)"/></g>
-      <text x="232" y="59" font-family="Saira,sans-serif" font-weight="700" font-size="14" fill="#fff" letter-spacing="2">RAPIDO</text>
-      <text x="300" y="37" font-family="Saira,sans-serif" font-weight="700" font-size="13" fill="#fff" letter-spacing="2">RAPIDO</text>
-      <g stroke="#000" stroke-opacity=".25"><path d="M160 42v66M200 42v66M240 42v66M280 20v88M320 20v88M360 20v88M400 20v88M440 20v88M480 42v66M520 42v66"/></g>
-    </g>
-    <!-- bridge -->
-    <g transform="translate(580,18)"><rect x="0" y="22" width="70" height="90" fill="#f4f6f9"/><rect x="-8" y="16" width="86" height="10" fill="#e3e8ef"/><rect x="4" y="34" width="62" height="7" fill="#1c3355"/><g fill="#1c3355" opacity=".55"><rect x="6" y="52" width="10" height="5"/><rect x="22" y="52" width="10" height="5"/><rect x="38" y="52" width="10" height="5"/><rect x="54" y="52" width="10" height="5"/><rect x="6" y="66" width="10" height="5"/><rect x="22" y="66" width="10" height="5"/><rect x="38" y="66" width="10" height="5"/><rect x="54" y="66" width="10" height="5"/></g><rect x="44" y="-6" width="16" height="24" fill="#022856"/><rect x="44" y="-6" width="16" height="6" fill="#f26522"/><path d="M20 16V-10M14 -6h12" stroke="#5d6b80" stroke-width="2"/><circle cx="20" cy="-10" r="2.5" fill="#f7a21b" class="blink"/></g>
-    <!-- hull -->
-    <path d="M40 108 H700 L690 160 Q600 176 120 176 L60 160 Q34 130 40 108z" fill="url(#hull)"/>
-    <path d="M40 108 H700" stroke="#e9edf2" stroke-width="3"/>
-    <text x="96" y="138" font-family="Saira,sans-serif" font-weight="700" font-size="18" fill="#fff" letter-spacing="4">RAPIDO LOGISTICS</text>
-    <g fill="#f7a21b"><path d="M618 124h8l8 11-8 11h-8l8-11z"/><path d="M632 124h8l8 11-8 11h-8l8-11z"/></g>
-    <!-- foam -->
-    <g fill="#fff" opacity=".85"><ellipse class="fm" cx="50" cy="166" rx="26" ry="6"/><ellipse class="fm" cx="700" cy="164" rx="18" ry="5" style="animation-delay:.4s"/></g>
-  </svg>
-  <div class="wv a"></div><div class="wv b"></div>
-  <div class="cap2"><small>Port office · Chattogram &amp; Mongla</small><b>From Bangladesh's seaports<br>to the world.</b></div>
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="cap2"><small>Port offices · Chattogram &amp; Mongla</small><b>From Bangladesh's seaports<br>to the world.</b><span>Full and shared container loads, booked, documented and tracked by one Rapido team.</span></div>
 </section>
 
 <section class="band" id="offices" style="padding-top:0">
@@ -578,12 +541,171 @@ const hero=document.querySelector('.hero'),spot=document.getElementById('spot');
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();spot.style.setProperty('--mx',e.clientX-r.left+'px');spot.style.setProperty('--my',e.clientY-r.top+'px')});
 if(matchMedia('(pointer:fine)').matches&&!RM)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 
-/* ---------- ship sails out with the scroll ---------- */
-const voy=document.getElementById('voyage'),ship=document.getElementById('ship');
-let cur=null;const sail=()=>{const r=voy.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)));
-  const W=voy.clientWidth,sw=ship.getBoundingClientRect().width;const tx=W-sw*.55-(W+sw*.2)*p;cur=cur==null?tx:cur+(tx-cur)*.12;
-  ship.style.transform=`translateX(${cur}px) translateY(${Math.sin(performance.now()/900)*3}px) rotate(${Math.sin(performance.now()/1300)*.6}deg)`;requestAnimationFrame(sail)};
-requestAnimationFrame(sail);
+/* ---------- hero: deep-space sky ---------- */
+(()=>{const c=document.getElementById('sky');if(!c)return;const g=c.getContext('2d'),hero=c.parentElement;let W,H,S=[],mx=0,my=0,shoot=null,next=performance.now()+2500;
+ const rs=()=>{const d=Math.min(devicePixelRatio,2);W=hero.clientWidth;H=hero.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+   const n=Math.round(W*H/2600);S=[];for(let i=0;i<n;i++){const z=Math.random();S.push({x:Math.random()*W,y:Math.random()*H,z,r:z<.92?.35+z*.7:1+Math.random()*.9,tw:Math.random()*6.3,sp:.6+Math.random()*2,
+     c:Math.random()<.12?'255,210,160':Math.random()<.25?'180,205,255':'255,255,255'})}};
+ new ResizeObserver(rs).observe(hero);rs();
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+ let ox=0,oy=0;const f=now=>{requestAnimationFrame(f);if(!vis)return;const t=now/1000;ox+=(mx-ox)*.04;oy+=(my-oy)*.04;g.clearRect(0,0,W,H);
+  for(const s of S){const a=RM?.8:.55+.45*Math.sin(t*s.sp+s.tw);const x=(s.x-ox*40*s.z+W)%W,y=(s.y-oy*30*s.z+H)%H;g.fillStyle=`rgba(${s.c},${(a*(.35+.65*s.z)).toFixed(3)})`;
+   if(s.r>1.2){g.beginPath();g.arc(x,y,s.r,0,6.283);g.fill();g.fillStyle=`rgba(${s.c},${(a*.12).toFixed(3)})`;g.beginPath();g.arc(x,y,s.r*3.2,0,6.283);g.fill()}else g.fillRect(x,y,s.r*1.6,s.r*1.6)}
+  if(!RM){if(!shoot&&now>next){const a=.35+Math.random()*.3;shoot={x:W*(.1+Math.random()*.6),y:H*Math.random()*.4,vx:Math.cos(a)*900,vy:Math.sin(a)*900,l:0}}
+   if(shoot){shoot.l+=1/60;const k=shoot.l/0.9,x=shoot.x+shoot.vx*shoot.l,y=shoot.y+shoot.vy*shoot.l,gr=g.createLinearGradient(x,y,x-shoot.vx*.14,y-shoot.vy*.14);
+    gr.addColorStop(0,`rgba(255,240,220,${(1-k)*.9})`);gr.addColorStop(1,'rgba(255,240,220,0)');g.strokeStyle=gr;g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x-shoot.vx*.14,y-shoot.vy*.14);g.stroke();
+    if(k>=1){shoot=null;next=now+4000+Math.random()*6000}}}
+ };requestAnimationFrame(f)})();
+
+/* ---------- 3D container ship at sea ---------- */
+(()=>{const cv=document.getElementById('sea'),sec=document.getElementById('voyage');if(!cv||!window.THREE)return;
+try{
+const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,9000);
+const SUN=new T.Vector3(-.5,.42,.76).normalize();
+const HZ=new T.Color('#cfdeec'),ZEN=new T.Color('#3f7fc4');
+S.fog=new T.Fog(HZ.clone().convertSRGBToLinear(),600,4200);
+/* sky dome */
+const skyU={uSun:{value:SUN},uZen:{value:ZEN},uHz:{value:HZ}};
+const sky=new T.Mesh(new T.SphereGeometry(8000,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+ vertexShader:`varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;}`,
+ fragmentShader:`uniform vec3 uSun,uZen,uHz;varying vec3 vD;void main(){float h=max(vD.y,0.);vec3 c=mix(uHz,uZen,pow(h,.55));float s=max(dot(vD,uSun),0.);c+=vec3(1.,.82,.6)*pow(s,8.)*.35+vec3(1.,.95,.85)*pow(s,900.)*4.;
+ c=mix(c,uHz*.92,smoothstep(.0,-.05,vD.y));
+ /* soft clouds */ vec2 p=vD.xz/(vD.y+.12)*1.4;float n=sin(p.x*1.7+sin(p.y*2.3))*sin(p.y*1.3+sin(p.x*1.1))*.5+.5;n*=sin(p.x*4.1+p.y*2.9)*.25+.75;
+ c=mix(c,vec3(1.,.99,.97),smoothstep(.62,.9,n)*smoothstep(.02,.18,h)*(1.-smoothstep(.45,.8,h))*.75);gl_FragColor=vec4(c,1.);}`}));
+S.add(sky);
+/* light */
+S.add(new T.HemisphereLight(0xcfe3ff,0x2a4058,.75));
+const sun=new T.DirectionalLight(0xfff1dc,2.1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;
+const sc=sun.shadow.camera;sc.left=sc.bottom=-120;sc.right=sc.top=120;sc.near=1;sc.far=600;S.add(sun,sun.target);
+{const pm=new T.PMREMGenerator(R),es=new T.Scene();es.background=new T.Color(.42,.55,.72);
+ const lp=(w,h,x,y,z,rx,ry,c)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);es.add(m)};
+ lp(30,30,0,12,0,Math.PI/2,0,new T.Color(2.2,2.3,2.5));lp(40,40,0,-4,0,Math.PI/2,0,new T.Color(.05,.12,.2));lp(14,6,-14,4,8,0,Math.PI/2,new T.Color(3,2.6,2.1));
+ S.environment=pm.fromScene(es,.04).texture}
+const std=(c,m=.1,r=.6,o={})=>new T.MeshStandardMaterial(Object.assign({color:new T.Color(c).convertSRGBToLinear(),metalness:m,roughness:r,envMapIntensity:.6},o));
+const B=(x,y,z)=>new T.BoxGeometry(x,y,z);
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const tex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
+
+/* waves: the same Gerstner sum drives the water and the ship's motion */
+const WV=[[.62,1.0,.20,150],[.35,.55,-.35,80],[.22,.3,.8,46],[.12,-.7,.5,24]];
+const gl=WV.map(([a,dx,dz,L])=>{const l=Math.hypot(dx,dz);return[a,dx/l,dz/l,2*Math.PI/L,Math.sqrt(9.8*2*Math.PI/L)]});
+const hAt=(x,z,t)=>{let y=0;for(const[a,dx,dz,k,w]of gl)y+=a*Math.sin(k*(dx*x+dz*z)-w*t);return y};
+const ship=new T.Group();S.add(ship);
+/* hull: stern (transom) at x=-95, bow at x=+95 */
+const L2=95,BM=15;
+const shp=new T.Shape();shp.moveTo(-L2,-BM+1);shp.quadraticCurveTo(-L2,-BM,-L2+4,-BM);shp.lineTo(42,-BM);shp.bezierCurveTo(70,-BM,88,-6,L2,0);shp.bezierCurveTo(88,6,70,BM,42,BM);shp.lineTo(-L2+4,BM);shp.quadraticCurveTo(-L2,BM,-L2,BM-1);shp.closePath();
+const layer=(y0,y1,mat,s=1)=>{const g=new T.ExtrudeGeometry(shp,{depth:y1-y0,bevelEnabled:false,curveSegments:24});g.rotateX(-Math.PI/2);g.scale(1,1,s);const m=add(ship,g,mat,0,y0,0);return m};
+layer(-8,.4,std('#8e2417',.1,.7),.97);layer(.4,1.3,std('#f1f2f2',.1,.5),.985);
+const hullTop=layer(1.3,12,std('#0f2747',.2,.5,{envMapIntensity:.35}));
+/* hull lettering */
+const ht=tex(2048,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.95)';g.font='700 150px Saira, Arial Black, sans-serif';g.textBaseline='middle';g.fillText('RAPIDO LOGISTICS',40,h/2+8);
+  g.fillStyle='#f7a21b';const cx=1880,cy=h/2;for(const o of[0,70]){g.beginPath();g.moveTo(cx-90+o,cy-70);g.lineTo(cx-40+o,cy-70);g.lineTo(cx+10+o,cy);g.lineTo(cx-40+o,cy+70);g.lineTo(cx-90+o,cy+70);g.lineTo(cx-40+o,cy);g.fill()}});
+for(const s of[1,-1]){const m=new T.Mesh(new T.PlaneGeometry(84,10.5),new T.MeshStandardMaterial({map:ht,transparent:true,roughness:.5,metalness:.2,polygonOffset:true,polygonOffsetFactor:-2}));m.position.set(-8,6.6,s*(BM+.06));if(s<0)m.rotation.y=Math.PI;ship.add(m)}
+/* deck and bow bulwark */
+{const g=new T.ShapeGeometry(shp);g.rotateX(-Math.PI/2);const d=new T.Mesh(g,std('#4a5562',.3,.8));d.position.y=12.01;d.receiveShadow=true;ship.add(d);
+ add(ship,B(14,3,BM*1.7),std('#0f2747',.2,.5,{envMapIntensity:.35}),76,13.4,0).scale.z=.9;}
+/* containers, instanced, with ribbed sides */
+const rib=tex(512,64,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=8){const gr=g.createLinearGradient(x,0,x+8,0);gr.addColorStop(0,'rgba(255,255,255,.0)');gr.addColorStop(.5,'rgba(0,0,0,.0)');gr.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=gr;g.fillRect(x,0,8,h)}
+  g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,w,3);g.fillRect(0,h-3,w,3);g.fillRect(0,0,3,h);g.fillRect(w-3,0,3,h)});
+const cg=B(12.19,2.59,2.44),cm=new T.MeshStandardMaterial({map:rib,roughness:.7,metalness:.15,envMapIntensity:.3});
+const pal=['#1f3f66','#24496f','#0b2f63','#8f2a22','#a8442a','#d9dcdf','#9aa3ab','#2f5d3a','#e06a2a','#e06a2a','#6b4a3a','#3a6d8f','#c7ccd1','#0b2f63'];
+const CL=[];
+for(let bx=-60;bx<=66;bx+=13){for(let r=-5;r<=5;r++){const z=r*2.5;const hw=bx>40?BM*(1-((bx-40)/62)**2)-1.4:BM-1.4;if(Math.abs(z)+1.22>hw)continue;
+  const tiers=bx>55?3:4+(Math.random()<.45?1:0);for(let k=0;k<tiers;k++)CL.push([bx,12+1.3+k*2.59,z,pal[Math.floor(Math.random()*pal.length)]])}}
+{const im=new T.InstancedMesh(cg,cm,CL.length),d=new T.Object3D(),c=new T.Color();CL.forEach(([x,y,z,k],i)=>{d.position.set(x,y,z);d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,c.set(k).convertSRGBToLinear())});im.castShadow=im.receiveShadow=true;ship.add(im)}
+for(let bx=-53.5;bx<=60;bx+=13)add(ship,B(.5,8,26),std('#b9c0c8',.6,.45),bx,16,0);
+/* superstructure at the stern */
+const win=tex(256,256,(g,w,h)=>{g.fillStyle='#f3f4f5';g.fillRect(0,0,w,h);g.fillStyle='#1d2a3a';for(let y=0;y<4;y++)for(let x=0;x<8;x++)g.fillRect(8+x*31,18+y*62,20,14);g.fillStyle='rgba(0,0,0,.06)';for(let y=0;y<4;y++)g.fillRect(0,y*64,w,2)});
+const wm=new T.MeshStandardMaterial({map:win,roughness:.45,metalness:.1});
+const ss=new T.Group();ss.position.set(-78,12,0);ship.add(ss);
+add(ss,B(14,20,24),[wm,wm,std('#f3f4f5',.1,.5),std('#f3f4f5',.1,.5),wm,wm],0,10,0);
+add(ss,B(16,4,34),std('#f3f4f5',.1,.45),1,22,0);
+add(ss,B(16.2,1.6,34.2),std('#16202c',.9,.08),1,21.8,0);
+add(ss,B(17,.6,35),std('#e6e9ec',.1,.5),1,24.2,0);
+const mast=add(ss,new T.CylinderGeometry(.25,.35,10,8),std('#e6e9ec',.4,.4),2,29,0);
+add(ss,B(.4,.4,6),std('#e6e9ec',.4,.4),2,31,0);
+const radar=add(ss,B(.6,.35,5),std('#20262e',.5,.4),2,34.3,0);
+const nav=new T.Mesh(new T.SphereGeometry(.35,8,8),new T.MeshBasicMaterial({color:0xffd27a}));nav.position.set(2,34.8,0);ss.add(nav);
+/* funnel with Rapido chevrons */
+const ft=tex(256,256,(g,w,h)=>{g.fillStyle='#0d2f5e';g.fillRect(0,0,w,h);g.fillStyle='#16191d';g.fillRect(0,0,w,30);const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#f7a21b');gr.addColorStop(1,'#e8431f');g.fillStyle=gr;
+  for(const o of[0,52]){g.beginPath();g.moveTo(60+o,80);g.lineTo(95+o,80);g.lineTo(130+o,140);g.lineTo(95+o,200);g.lineTo(60+o,200);g.lineTo(95+o,140);g.fill()}});
+const fm=new T.MeshStandardMaterial({map:ft,roughness:.4,metalness:.3});
+add(ss,B(8,10,9),[std('#0d2f5e',.3,.4),std('#0d2f5e',.3,.4),std('#16191d',.3,.6),std('#0d2f5e'),fm,fm],-4.5,29,0);
+/* smoke */
+const smT=tex(64,64,(g)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(120,125,130,.5)');r.addColorStop(1,'rgba(120,125,130,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+const puffs=[];for(let i=0;i<26;i++){const m=new T.Sprite(new T.SpriteMaterial({map:smT,transparent:true,depthWrite:false,opacity:0}));S.add(m);puffs.push({m,a:i/26})}
+
+/* ocean */
+const nrm=(()=>{const N=256,h=new Float32Array(N*N),W=[];for(let i=0;i<34;i++){const a=Math.random()*6.28,f=2+Math.floor(Math.random()*14);W.push([Math.round(Math.cos(a)*f),Math.round(Math.sin(a)*f),Math.random()*6.28,1/f])}
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;for(const[fx,fy,p,a]of W)v+=a*Math.sin(2*Math.PI*(fx*x+fy*y)/N+p);h[y*N+x]=v}
+ const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),H=(x,y)=>h[((y+N)%N)*N+(x+N)%N];
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const nx=(H(x-1,y)-H(x+1,y))*3,ny=(H(x,y-1)-H(x,y+1))*3,l=Math.hypot(nx,ny,1),o=(y*N+x)*4;im.data[o]=(nx/l*.5+.5)*255;im.data[o+1]=(ny/l*.5+.5)*255;im.data[o+2]=(1/l*.5+.5)*255;im.data[o+3]=255}
+ g.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t})();
+const sU={uT:{value:0},uN:{value:nrm},uSun:{value:SUN},uShip:{value:new T.Vector3()},uHz:{value:HZ},uZen:{value:ZEN},uFog:{value:new T.Vector2(600,4200)}};
+const glsl=gl.map(([a,dx,dz,k,w],i)=>`g(p,${a.toFixed(3)},vec2(${dx.toFixed(4)},${dz.toFixed(4)}),${k.toFixed(5)},${w.toFixed(5)},y,n);`).join('');
+const ocean=new T.Mesh(new T.PlaneGeometry(2400,2400,240,240),new T.ShaderMaterial({uniforms:sU,
+ vertexShader:`uniform float uT;varying vec3 vW;varying vec3 vNg;
+ void g(vec2 p,float a,vec2 d,float k,float w,inout float y,inout vec3 n){float f=k*dot(d,p)-w*uT;y+=a*sin(f);float c=a*k*cos(f);n.x-=d.x*c;n.z-=d.y*c;}
+ void main(){vec4 w=modelMatrix*vec4(position,1.);vec2 p=w.xz;float y=0.;vec3 n=vec3(0.,1.,0.);${glsl}w.y+=y;vW=w.xyz;vNg=normalize(n);gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float uT;uniform sampler2D uN;uniform vec3 uSun,uShip,uHz,uZen;uniform vec2 uFog;varying vec3 vW;varying vec3 vNg;
+ float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
+ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+ vec3 sky(vec3 d){float h=max(d.y,0.);return mix(uHz,uZen,pow(h,.55));}
+ void main(){vec3 V=cameraPosition-vW;float dist=length(V);V/=dist;
+  vec2 p=vW.xz;vec3 a=texture2D(uN,p/38.+vec2(uT*.012,uT*.018)).xyz*2.-1.,b=texture2D(uN,p/11.+vec2(-uT*.03,uT*.02)).xyz*2.-1.;
+  float fd=1.-smoothstep(200.,1500.,dist);
+  vec3 n=normalize(vNg+vec3(a.x+b.x*.6,0.,a.y+b.y*.6)*(.12+.2*fd));
+  /* ship-local foam: ship heads +x, rotated by uShip.z */
+  float cs=cos(uShip.z),sn=sin(uShip.z);vec2 r=p-uShip.xy;float lx=cs*r.x+sn*r.y,lz=-sn*r.x+cs*r.y,az=abs(lz),foam=0.,aer=0.;
+  float bw=lx>42.?15.*clamp(1.-pow((lx-42.)/53.,1.6),0.,1.):15.;
+  float sd=lx>95.?length(vec2(lx-95.,lz)):lx<-95.?length(vec2(lx+95.,max(az-15.,0.))):az-bw;
+  float nz=fbm(vec2(lx/3.-uT*.9,lz/2.));
+  foam+=exp(-max(sd,0.)/(2.2+2.8*smoothstep(40.,95.,lx)))*smoothstep(.3,.55,nz)*step(-97.,lx);
+  float db=95.-lx,arm=db*.34+3.;if(db>0.){float ad=abs(az-arm),lw=1.4+db*.012;foam+=exp(-ad*ad/(lw*lw))*smoothstep(.45,.7,fbm(vec2(db/14.+uT*.3,az/9.)))*exp(-db/420.)*.9;
+   aer+=exp(-ad*ad/(lw*lw*5.))*exp(-db/600.)*.3;}
+  float d=-95.-lx;if(d>-4.){float w=9.+sqrt(max(d,0.))*2.,m=1.-smoothstep(w*.4,w,az),core=exp(-max(d,0.)/160.);vec2 q=vec2(lz/5.,(d+uT*7.)/10.);float wn=fbm(q+fbm(q*1.7)*1.2);
+   foam+=m*(core*smoothstep(.32,.55,wn)+(1.-core)*smoothstep(.62,.8,wn)*.6)*exp(-max(d,0.)/900.);aer+=m*(.3+.6*core)*exp(-max(d,0.)/900.);}
+  float ao=exp(-max(sd,0.)/5.)*step(-97.,lx)*step(lx,97.);
+  float fr=.02+.98*pow(1.-max(dot(n,V),0.),5.);
+  vec3 R=reflect(-V,n);R.y=abs(R.y);vec3 rc=sky(R);
+  vec3 deep=vec3(.02,.15,.3),shal=vec3(.05,.3,.45);float sss=pow(max(dot(V,-uSun)*.5+.5,0.),3.)*max(vNg.y-.9,0.)*8.;
+  vec3 col=mix(deep,shal,clamp(vW.y*.4+.4+sss,0.,1.));col=mix(col,rc,fr*.9);
+  vec3 H=normalize(uSun+V);col+=vec3(1.,.93,.8)*(pow(max(dot(n,H),0.),600.)*2.5+pow(max(dot(n,H),0.),80.)*.06);
+  float cap=smoothstep(.72,.95,fbm(p/3.+uT*.05))*smoothstep(.35,.6,vW.y)*fd;
+  col*=1.-ao*.45;col=mix(col,vec3(.11,.45,.55),clamp(aer,0.,1.)*.5);
+  col=mix(col,vec3(.92,.95,.97),clamp(foam+cap*.5,0.,1.)*.92);
+  float fg=smoothstep(uFog.x,uFog.y,dist);col=mix(col,uHz,fg*.95);
+  gl_FragColor=vec4(col,1.);
+ }`}));
+ocean.geometry.rotateX(-Math.PI/2);S.add(ocean);
+/* distant coastline */
+{const g=new T.Group();for(let i=0;i<14;i++){const m=new T.Mesh(new T.SphereGeometry(1,16,8,0,Math.PI*2,0,Math.PI/2),new T.MeshBasicMaterial({color:new T.Color('#9fb3c7'),fog:true}));m.scale.set(180+Math.random()*260,22+Math.random()*40,90);m.position.set(-2400+i*360+Math.random()*120,-2,-3300-Math.random()*300);g.add(m)}S.add(g)}
+
+/* sizing, visibility, scroll */
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?44:30;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(cv);size();
+let vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting,{rootMargin:'200px'}).observe(sec);
+let sp=0,cur=0;const prog=()=>{const r=sec.getBoundingClientRect();sp=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)))};addEventListener('scroll',prog,{passive:true});prog();
+const tmp=new T.Vector3();let t0=performance.now();
+const loop=now=>{requestAnimationFrame(loop);if(!vis)return;const t=now/1000;cur+=(sp-cur)*.06;
+  const sx=t*5.5+cur*120;const sy=hAt(sx,0,t);const pitch=(hAt(sx+40,0,t)-hAt(sx-40,0,t))/80,roll=(hAt(sx,10,t)-hAt(sx,-10,t))/20;
+  ship.position.set(sx,sy*.55-.6,0);ship.rotation.set(roll*.35,0,pitch*.45);
+  sU.uT.value=t;sU.uShip.value.set(sx,0,0);
+  /* camera orbits from the bow quarter to the stern quarter as you scroll */
+  const a=.62-cur*1.1,dist=(innerWidth<700?380:300),hgt=34+Math.sin(cur*3.1)*8;
+  cam.position.set(sx+Math.sin(a)*dist,hgt,Math.cos(a)*dist);tmp.set(sx-4,innerWidth<700?-6:6,0);cam.lookAt(tmp);
+  ocean.position.set(Math.round(cam.position.x/10)*10,0,Math.round(cam.position.z/10)*10);sky.position.copy(cam.position);
+  sun.position.set(sx,0,0).addScaledVector(SUN,300);sun.target.position.set(sx,0,0);
+  radar.rotation.y=t*2.4;nav.visible=(t%1.4)<.7;
+  ss.updateMatrixWorld();
+  puffs.forEach(o=>{const k=(o.a+t*.08)%1;tmp.set(-82.5,12+34+k*20,0).applyMatrix4(ship.matrixWorld);o.m.position.set(tmp.x-k*60,tmp.y,tmp.z+k*8);const s=4+k*26;o.m.scale.set(s,s,1);o.m.material.opacity=(1-k)*.35*Math.min(1,k*8)});
+  R.render(S,cam)};
+requestAnimationFrame(loop);
+sec.classList.add('webgl');
+}catch(e){console.warn('sea off',e)}})();
 })();
 </script>
 </body>
