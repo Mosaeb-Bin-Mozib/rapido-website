@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us · Rapido Logistics Limited</title>
+<meta name="description" content="Rapido Logistics Limited: freight forwarding and supply chain solutions from Bangladesh to the world. Who we are, our mission and vision, and the Rapido Promise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f1f4f8;--card:#fff;--ink:#0a1f3f;--grey:#8c97a8;--mute:#4f5b6d;--line:#d8dee7;--or:#f26522;
+  --og:linear-gradient(100deg,#f7a21b 0%,#f26522 55%,#e8431f 100%);--nv:linear-gradient(160deg,#0a3a78 0%,#022856 45%,#03122d 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Saira,Inter,sans-serif;font-stretch:112.5%;font-weight:650;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:-.005em}
+h2 span,h1 span{color:var(--grey)}
+p{margin:0 0 1.1em}
+.band h2{font-size:clamp(36px,4.6vw,64px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,130px) max(5vw,18px)}
+.lbl{display:inline-flex;align-items:center;gap:10px;font:600 13px Saira,Inter,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.08em;color:var(--or);margin:0 0 18px}
+.lbl:before{content:"";width:26px;height:2px;background:var(--og)}
+.gr{background:var(--og);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;background:var(--og);color:#fff;box-shadow:0 10px 28px -10px rgba(242,101,34,.75);font:600 14px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(242,101,34,.9)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+a:focus-visible,.btn:focus-visible{outline:3px solid #f7a21b;outline-offset:3px}
+
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--og);z-index:60}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:24px;height:68px;padding:0 max(5vw,18px);transition:background .35s,border-color .35s}
+nav.solid{background:rgba(241,244,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo img{height:40px;display:block}.logo .ll{display:none}nav.solid .logo .ld{display:none}nav.solid .logo .ll{display:block}
+nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font:500 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;color:#fff}
+nav.solid ul{color:var(--ink)}
+nav ul a{text-decoration:none;position:relative}
+nav ul a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--og);transform:scaleX(0);transition:transform .3s}
+nav ul a:hover:after,nav ul a[aria-current]:after{transform:scaleX(1)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--nv);color:#fff;overflow:hidden;padding:120px max(5vw,18px) 90px}
+.hero:before{content:"";position:absolute;inset:-20%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cpath d='M10 10h18l22 30-22 30H10l22-30z' fill='%23ffffff' fill-opacity='.035'/%3E%3C/svg%3E");animation:drift 40s linear infinite}
+@keyframes drift{to{transform:translate(240px,0)}}
+.hero .glow{position:absolute;width:60vw;height:60vw;right:-18vw;top:-20vw;background:radial-gradient(closest-side,rgba(242,101,34,.28),transparent 70%);filter:blur(10px);animation:pulse 8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.75}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;width:100%}
+.crumb{font:500 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.06em;color:#9fb4d6;margin-bottom:22px}
+.crumb a{text-decoration:none;color:#fff}
+.hero h1{font-size:clamp(44px,6.6vw,96px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:block;color:inherit;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.7,.1,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+.hero h1 .ln>span{color:#fff}.hero h1 .ln>span.gr{color:transparent}.hero h1 .ln>span.soft{color:#8ea6c9}
+@keyframes rise{to{transform:none}}
+.hero .intro{max-width:560px;font-size:18px;color:#c9d6ea;margin-top:28px;opacity:0;animation:fade 1s .55s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;opacity:0;animation:fade 1s .75s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.net{width:100%;height:auto;opacity:0;animation:fade 1.2s .4s forwards}
+.net .rt{stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.net .arc{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s 1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.net .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(4.2);opacity:0}}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.4);border-radius:14px}
+.cue:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#f7a21b;animation:cue 1.8s infinite}
+@keyframes cue{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.net{max-width:520px}}
+
+/* sub tabs */
+.tabs{position:sticky;top:68px;z-index:40;background:rgba(241,244,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs ul{display:flex;gap:6px;list-style:none;margin:0 auto;padding:0 max(5vw,18px);max-width:1340px;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:block;padding:18px 16px;white-space:nowrap;text-decoration:none;font:600 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);position:relative;transition:color .25s}
+.tabs a:after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:3px;background:var(--og);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+.tabs a.on{color:var(--ink)}.tabs a.on:after{transform:scaleX(1)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+
+/* who we are */
+.who{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.who h2{font-size:clamp(36px,4.6vw,64px)}
+.who .txt{font-size:17px;color:var(--mute)}
+.who .txt p:first-child{font-size:20px;color:var(--ink);line-height:1.55}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(40px,6vw,72px)}
+.cap{position:relative;background:var(--card);border:1px solid var(--line);padding:28px 24px 26px;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.cap:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--og);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s}
+.cap:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(2,40,86,.45);border-color:transparent}
+.cap:hover:before{transform:scaleX(1)}
+.cap svg{width:46px;height:46px;margin-bottom:18px;transition:transform .45s}
+.cap:hover svg{transform:translateX(6px)}
+.cap h3{font-size:20px;margin-bottom:8px}
+.cap p{font-size:14.5px;color:var(--mute);margin:0}
+.flow{display:flex;align-items:center;gap:0;margin-top:40px;background:var(--card);border:1px solid var(--line);padding:22px 26px;flex-wrap:wrap}
+.flow b{font:600 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.flow i{flex:1 1 40px;height:2px;margin:0 14px;background:linear-gradient(90deg,var(--or) 50%,var(--line) 50%);background-size:200% 100%;background-position:100% 0;transition:background-position 1.2s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--i,0)*250ms)}
+.flow.in i{background-position:0 0}
+@media(max-width:980px){.who{grid-template-columns:1fr}.caps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.caps{grid-template-columns:1fr}.flow i{flex-basis:100%;height:0;margin:6px 0}}
+
+/* mission & vision */
+.mv{background:var(--nv);color:#fff;position:relative;overflow:hidden}
+.mv:after{content:"";position:absolute;right:-8vw;bottom:-14vw;width:42vw;height:42vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z' fill='%23f26522' fill-opacity='.08'/%3E%3C/svg%3E") no-repeat center/contain}
+.mv h2{font-size:clamp(36px,4.6vw,64px)}
+.mv h2 span{color:#8ea6c9}
+.mv .lbl{color:#f7a21b}
+.mvg{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px}
+.mcard{position:relative;padding:clamp(28px,4vw,48px);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(4px)}
+.mcard h3{font-size:15px;letter-spacing:.1em;color:#f7a21b;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.mcard h3 svg{width:28px;height:28px}
+.quote{font:600 clamp(22px,2.4vw,32px)/1.35 Saira,sans-serif;font-stretch:105%;margin:0}
+.quote .w{opacity:.18;transition:opacity .5s}
+.quote .w.on{opacity:1}
+.mcard p{color:#c9d6ea;font-size:16.5px}
+.qm{position:absolute;right:28px;top:14px;font:800 120px/1 Saira,serif;color:rgba(242,101,34,.18)}
+@media(max-width:860px){.mvg{grid-template-columns:1fr}}
+
+/* promise */
+.vals{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 48px}
+.val{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:var(--card);border:1px solid var(--line);font:600 15px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.03em;opacity:0;transform:scale(.8) translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.3,1.5,.5,1),border-color .3s,box-shadow .3s;transition-delay:calc(var(--i,0)*110ms)}
+.val:hover{border-color:var(--or);box-shadow:0 10px 24px -16px rgba(242,101,34,.8)}
+.vals.in .val{opacity:1;transform:none}
+.val svg{width:18px;height:18px}
+.prom{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);font-size:17px;color:var(--mute)}
+.prom p:first-child{color:var(--ink);font-size:19px}
+.pledge{margin-top:clamp(48px,7vw,90px);padding:clamp(32px,5vw,64px);background:var(--card);border-left:4px solid transparent;border-image:var(--og) 1;position:relative;overflow:hidden}
+.pledge small{display:block;font:600 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.1em;color:var(--or);margin-bottom:14px}
+.pledge p{font:600 clamp(24px,3vw,40px)/1.25 Saira,sans-serif;font-stretch:108%;color:var(--ink);margin:0}
+.pledge mark{background:linear-gradient(transparent 62%,rgba(247,162,27,.35) 62%) no-repeat 0 0/0% 100%;color:inherit;transition:background-size 1.4s cubic-bezier(.4,0,.2,1) .3s}
+.pledge.in mark{background-size:100% 100%}
+@media(max-width:860px){.prom{grid-template-columns:1fr}}
+
+/* marquee */
+.mq{background:#03122d;color:#fff;padding:26px 0;overflow:hidden;display:grid;gap:12px}
+.mq .row{display:flex;width:max-content;animation:mq 46s linear infinite}
+.mq .row.rev{animation-direction:reverse;animation-duration:54s}
+.mq span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;font:600 clamp(22px,3vw,38px) Saira,sans-serif;font-stretch:115%;text-transform:uppercase;white-space:nowrap}
+.mq .row.rev span{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.45)}
+.mq span:after{content:"";width:22px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z' fill='%23f26522'/%3E%3C/svg%3E") no-repeat center/contain}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* offices */
+.offs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;position:relative}
+.off{background:var(--card);border:1px solid var(--line);padding:30px 28px;position:relative;transition:transform .35s,box-shadow .35s}
+.off:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(2,40,86,.45)}
+.off .pin{width:44px;height:44px;display:grid;place-items:center;background:var(--nv);color:#fff;margin-bottom:18px;position:relative}
+.off .pin:after{content:"";position:absolute;inset:0;border:2px solid var(--or);animation:ping2 2.6s ease-out infinite;animation-delay:calc(var(--i,0)*.5s)}
+@keyframes ping2{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+.off small{font:600 12px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.1em;color:var(--or)}
+.off h3{font-size:24px;margin:6px 0 8px}
+.off p{color:var(--mute);font-size:15px;margin:0}
+.contact{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:30px;font:600 16px Inter,sans-serif}
+.contact a{text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.contact a:hover{color:var(--or)}
+.contact svg{width:20px;height:20px;color:var(--or)}
+@media(max-width:860px){.offs{grid-template-columns:1fr}}
+
+/* cta */
+.cta-band{background:var(--og);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-band:before{content:"";position:absolute;inset:-40%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='60'%3E%3Cpath d='M8 8h14l16 22-16 22H8l16-22z' fill='%23ffffff' fill-opacity='.08'/%3E%3C/svg%3E");animation:drift 30s linear infinite}
+.cta-band .wrap{position:relative}
+.cta-band h2{font-size:clamp(34px,5vw,72px)}
+.cta-band p{font-size:18px;margin:18px auto 30px;max-width:560px;color:#fff3ea}
+.cta-band .btn{background:#022856;box-shadow:0 12px 30px -12px rgba(2,40,86,.8)}
+.cta-band .btn.ghost{background:transparent;border-color:rgba(255,255,255,.7)}
+.cta-band .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+footer{background:#03122d;color:#a9b4c6;padding:44px max(5vw,18px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer ul{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0;padding:0;font:500 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.val{opacity:1;transform:none}.hero h1 .ln>span{transform:none}.hero .intro,.hero .cta,.net{opacity:1}.quote .w{opacity:1}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="nav">
+  <a class="logo" href="index.html" aria-label="Rapido Logistics home"><img class="ld" src="logo-dark.png" alt="Rapido Logistics Ltd"><img class="ll" src="logo-light.png" alt="Rapido Logistics Ltd"></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" aria-current="page">About</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#gateways">Gateways</a></li>
+    <li><a href="index.html#quote">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a> › About Rapido</div>
+      <h1><span class="ln"><span>About</span></span><span class="ln"><span class="gr">Rapido</span></span><span class="ln"><span class="soft">Logistics Limited</span></span></h1>
+      <p class="intro">At Rapido Logistics Limited, we believe logistics is more than moving goods: it's about building trust, enabling growth, and connecting businesses to the world.</p>
+      <div class="cta"><a class="btn" href="index.html#quote">Request a quote <svg width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="#fff"/></svg></a><a class="btn ghost" href="#who">Our story</a></div>
+    </div>
+    <svg class="net" viewBox="0 0 520 440" role="img" aria-label="Rapido's offices in Dhaka, Chattogram and Mongla, connected to the world by air, sea and land">
+      <defs>
+        <linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#f7a21b"/><stop offset=".55" stop-color="#f26522"/><stop offset="1" stop-color="#e8431f"/></linearGradient>
+        <radialGradient id="gl"><stop offset="0" stop-color="#1d5bb0" stop-opacity=".55"/><stop offset="1" stop-color="#1d5bb0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="250" cy="230" r="200" fill="url(#gl)"/>
+      <g fill="none" stroke="rgba(255,255,255,.1)"><circle cx="250" cy="230" r="190"/><ellipse cx="250" cy="230" rx="190" ry="70"/><ellipse cx="250" cy="230" rx="80" ry="190"/><line x1="60" y1="230" x2="440" y2="230"/></g>
+      <!-- world arcs -->
+      <path id="a1" class="arc" d="M228 214 C 160 60, 70 70, 40 120" fill="none" stroke="url(#og)" stroke-width="2"/>
+      <path id="a2" class="arc" d="M268 306 C 360 420, 470 360, 492 300" fill="none" stroke="url(#og)" stroke-width="2" style="animation-delay:1.3s"/>
+      <path id="a3" class="arc" d="M228 214 C 300 40, 430 50, 470 110" fill="none" stroke="url(#og)" stroke-width="2" style="animation-delay:1.6s"/>
+      <!-- domestic routes -->
+      <path id="r1" class="rt" d="M228 214 L 292 300" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+      <path id="r2" class="rt" d="M228 214 L 196 318" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+      <!-- moving cargo -->
+      <g fill="#f7a21b">
+        <circle r="5"><animateMotion dur="4.2s" repeatCount="indefinite" begin="2.4s"><mpath href="#a1"/></animateMotion></circle>
+        <circle r="5"><animateMotion dur="5s" repeatCount="indefinite" begin="2.9s"><mpath href="#a2"/></animateMotion></circle>
+        <circle r="5"><animateMotion dur="4.6s" repeatCount="indefinite" begin="3.2s"><mpath href="#a3"/></animateMotion></circle>
+        <rect x="-5" y="-3" width="10" height="6"><animateMotion dur="2.4s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion></rect>
+        <rect x="-5" y="-3" width="10" height="6"><animateMotion dur="2.8s" repeatCount="indefinite" rotate="auto"><mpath href="#r2"/></animateMotion></rect>
+      </g>
+      <!-- offices -->
+      <g font-family="Saira, sans-serif" font-size="13" font-weight="600" fill="#fff" letter-spacing=".06em">
+        <circle class="ping" cx="228" cy="214" r="7" fill="#f26522"/><circle cx="228" cy="214" r="7" fill="#f26522" stroke="#fff" stroke-width="2"/><text x="242" y="208">DHAKA · HEAD OFFICE</text>
+        <circle class="ping" cx="292" cy="300" r="6" fill="#f7a21b" style="animation-delay:.8s"/><circle cx="292" cy="300" r="6" fill="#f7a21b" stroke="#fff" stroke-width="2"/><text x="304" y="305">CHATTOGRAM</text>
+        <circle class="ping" cx="196" cy="318" r="6" fill="#f7a21b" style="animation-delay:1.6s"/><circle cx="196" cy="318" r="6" fill="#f7a21b" stroke="#fff" stroke-width="2"/><text x="96" y="342">MONGLA</text>
+        <g font-size="11" fill="#9fb4d6"><text x="30" y="108">AIR</text><text x="470" y="98">SEA</text><text x="476" y="290">LAND</text></g>
+      </g>
+    </svg>
+  </div>
+  <a class="cue" href="#who" aria-label="Scroll to who we are"></a>
+</header>
+
+<div class="tabs"><ul>
+  <li><a href="#who" class="on">Who we are</a></li>
+  <li><a href="#mission">Mission &amp; Vision</a></li>
+  <li><a href="#promise">Rapido Promise</a></li>
+  <li><a href="#offices">Our offices</a></li>
+</ul></div>
+
+<section class="band" id="who">
+  <div class="wrap">
+    <div class="who">
+      <div class="rv"><div class="lbl">Who we are</div><h2>Rapido<br><span>Logistics Limited</span></h2></div>
+      <div class="txt rv" style="--i:1">
+        <p>Founded with a vision to redefine freight forwarding and supply chain solutions in Bangladesh and beyond, Rapido has grown into a trusted partner for companies seeking efficiency, transparency and innovation.</p>
+        <p>We specialise in air, sea, land and contract logistics, offering end-to-end solutions tailored to the unique needs of each client. From customs documentation to shipment coordination, our expertise ensures smooth operations across borders and industries.</p>
+      </div>
+    </div>
+    <div class="caps">
+      <article class="cap rv" style="--i:0"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M6 27l14-2 9-16h5l-4 15 10-1 4-5h3l-2 9 2 9h-3l-4-5-10-1 4 15h-5l-9-16-14-2z"/></svg><h3>Air freight</h3><p>Fast, time-critical cargo to and from Bangladesh.</p></article>
+      <article class="cap rv" style="--i:1"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M5 30h38l-5 9H10z"/><path d="M12 30v-8h8v8M22 30V18h9v12M33 30v-6h5v6"/><path d="M4 43c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2"/></svg><h3>Sea freight</h3><p>Full and shared container shipping through the country's seaports.</p></article>
+      <article class="cap rv" style="--i:2"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M3 12h26v22H3zM29 20h9l7 8v6H29z"/><circle cx="11" cy="37" r="4"/><circle cx="36" cy="37" r="4"/></svg><h3>Land freight</h3><p>Road and cross-border transport across the region.</p></article>
+      <article class="cap rv" style="--i:3"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M4 18L24 7l20 11v23H4z"/><path d="M12 41V24h24v17M12 30h24M12 36h24"/></svg><h3>Contract logistics</h3><p>Warehousing and supply chain management, run for you.</p></article>
+    </div>
+    <div class="flow rv">
+      <b>Customs documentation</b><i style="--i:0"></i><b>Shipment coordination</b><i style="--i:1"></i><b>Across borders</b><i style="--i:2"></i><b>Delivered</b>
+    </div>
+  </div>
+</section>
+
+<section class="band mv" id="mission">
+  <div class="wrap">
+    <div class="rv"><div class="lbl">Purpose</div><h2>Mission <span>&amp; Vision</span></h2></div>
+    <div class="mvg">
+      <article class="mcard rv">
+        <span class="qm" aria-hidden="true">“</span>
+        <h3><svg viewBox="0 0 28 28" fill="none" stroke="#f7a21b" stroke-width="2"><circle cx="14" cy="14" r="11"/><circle cx="14" cy="14" r="6"/><circle cx="14" cy="14" r="1.5" fill="#f7a21b"/></svg>Mission</h3>
+        <p class="quote" id="mq">To simplify global logistics by delivering smart, responsive, and dependable freight solutions that move cargo efficiently and build lasting customer trust.</p>
+      </article>
+      <article class="mcard rv" style="--i:1">
+        <h3><svg viewBox="0 0 28 28" fill="none" stroke="#f7a21b" stroke-width="2"><path d="M2 14s4.5-8 12-8 12 8 12 8-4.5 8-12 8S2 14 2 14z"/><circle cx="14" cy="14" r="4"/></svg>Vision</h3>
+        <p>We envision a better, more connected and sustainable world, where global logistics plays a vital role in facilitating international trade, protecting the environment, improving quality of life and creating opportunities for all.</p>
+        <p>We aspire to build Rapido Logistics Limited into a globally recognised and trusted logistics brand that connects markets, empowers businesses, and makes the movement of goods across borders simpler, faster, smarter and more reliable.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true">
+  <div class="row"><span>Air Freight</span><span>Sea Freight</span><span>Land Freight</span><span>Customs Brokerage</span><span>Contract Logistics</span><span>Lead Logistics</span><span>Project Cargo</span><span>Cargo Insurance</span><span>Air Freight</span><span>Sea Freight</span><span>Land Freight</span><span>Customs Brokerage</span><span>Contract Logistics</span><span>Lead Logistics</span><span>Project Cargo</span><span>Cargo Insurance</span></div>
+  <div class="row rev"><span>Automotive &amp; Agricultural</span><span>FMCG &amp; Consumer Goods</span><span>Fashion &amp; Lifestyle</span><span>Healthcare</span><span>Industrial</span><span>Perishables</span><span>Renewables</span><span>Automotive &amp; Agricultural</span><span>FMCG &amp; Consumer Goods</span><span>Fashion &amp; Lifestyle</span><span>Healthcare</span><span>Industrial</span><span>Perishables</span><span>Renewables</span></div>
+</div>
+
+<section class="band" id="promise">
+  <div class="wrap">
+    <div class="rv"><div class="lbl">Our values</div><h2>The Rapido <span class="gr" style="display:inline">Promise</span></h2></div>
+    <div class="vals" id="vals">
+      <span class="val" style="--i:0"><svg viewBox="0 0 24 16"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="#f26522"/></svg>Integrity</span>
+      <span class="val" style="--i:1"><svg viewBox="0 0 24 16"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="#f26522"/></svg>Commitment</span>
+      <span class="val" style="--i:2"><svg viewBox="0 0 24 16"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="#f26522"/></svg>Reliability</span>
+      <span class="val" style="--i:3"><svg viewBox="0 0 24 16"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="#f26522"/></svg>Mutual respect</span>
+      <span class="val" style="--i:4"><svg viewBox="0 0 24 16"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="#f26522"/></svg>Teamwork</span>
+    </div>
+    <div class="prom">
+      <div class="rv">
+        <p>At Rapido Logistics Limited, we believe that trust is the foundation of every successful business relationship. Our corporate culture is built on integrity, commitment, reliability, mutual respect and teamwork. These values define who we are, guide everything we do, and shape the way we serve our customers and partners.</p>
+        <p>The Rapido Promise represents our shared commitment to delivering excellence in every aspect of our business. We strive not only to provide reliable, efficient and innovative logistics solutions, but also to build lasting relationships through transparency, accountability and a customer-first approach.</p>
+      </div>
+      <div class="rv" style="--i:1">
+        <p>In a rapidly changing world, we recognise that our responsibility extends beyond moving goods across borders. We are committed to embracing innovation, supporting sustainable business practices, empowering our people, and contributing positively to the communities and environment in which we operate.</p>
+        <p>As one united Rapido team, we work together with our customers, partners and global network to overcome challenges, create opportunities and deliver meaningful value.</p>
+      </div>
+    </div>
+    <div class="pledge rv">
+      <small>Our promise is simple</small>
+      <p>To move businesses forward through <mark>trust, commitment and excellence</mark>: connecting the world, creating opportunities and building a better future.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="offices" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv"><div class="lbl">Where to find us</div><h2>Our <span style="display:inline">offices</span></h2></div>
+    <div class="offs">
+      <article class="off rv" style="--i:0"><div class="pin" style="--i:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Head office</small><h3>Dhaka</h3><p>Management, sales and customer service for all of Rapido's routes.</p></article>
+      <article class="off rv" style="--i:1"><div class="pin" style="--i:1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Port office</small><h3>Chattogram</h3><p>On the ground at the country's main seaport.</p></article>
+      <article class="off rv" style="--i:2"><div class="pin" style="--i:2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Port office</small><h3>Mongla</h3><p>Serving shipments through the southwest seaport.</p></article>
+    </div>
+    <div class="contact rv">
+      <a href="mailto:info@rapido-logistics.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>info@rapido-logistics.com</a>
+      <a href="tel:+8801347581481"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>+880 1347-581481</a>
+      <a href="tel:+8801711744975"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>+880 1711-744975</a>
+    </div>
+  </div>
+</section>
+
+<section class="band cta-band">
+  <div class="wrap rv">
+    <h2>Let's move your<br>business forward.</h2>
+    <p>Get in touch today and discuss your next logistics requirement.</p>
+    <div class="row"><a class="btn" href="index.html#quote">Request a quote</a><a class="btn ghost" href="index.html#quote">Contact our team</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="logo-dark.png" alt="Rapido Logistics Ltd" style="height:54px"></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#gateways">Gateways</a></li>
+      <li><a href="index.html#quote">Contact</a></li>
+    </ul>
+    <span>© 2026 Rapido Logistics Limited. Motion without borders.</span>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const nav=document.getElementById('nav'),prog=document.getElementById('prog'),hero=document.querySelector('.hero');
+  const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    nav.classList.toggle('solid',hero.getBoundingClientRect().bottom<80)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* reveal on scroll */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.vals,.flow').forEach(el=>io.observe(el));
+
+  /* mission words light up as you scroll through it */
+  const mq=document.getElementById('mq');mq.innerHTML=mq.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');
+  const ws=[...mq.querySelectorAll('.w')];
+  const light=()=>{const r=mq.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.55)));const n=Math.round(t*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))};
+  addEventListener('scroll',light,{passive:true});light();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)ws.forEach(w=>w.classList.add('on'));
+
+  /* section tabs follow the reader */
+  const tabs=[...document.querySelectorAll('.tabs a')],secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));
+  const spy=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});tabs.forEach((a,i)=>a.classList.toggle('on',i===k))};
+  addEventListener('scroll',spy,{passive:true});spy();
+
+  /* gentle parallax on the hero network */
+  const net=document.querySelector('.net');addEventListener('scroll',()=>{if(scrollY<innerHeight)net.style.translate='0 '+(scrollY*.12)+'px'},{passive:true});
+})();
+</script>
+</body>
+</html>
