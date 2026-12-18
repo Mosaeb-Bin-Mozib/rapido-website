@@ -72,9 +72,64 @@ nav ul a:hover:after,nav ul a[aria-current]:after{transform:scaleX(1)}
 @keyframes cue{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.net{max-width:520px}}
 
+
+/* 3D globe */
+.globe{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:end}
+.globe canvas{position:absolute;inset:-8%;width:116%;height:116%;opacity:0;transition:opacity 1.6s;cursor:grab;touch-action:pan-y}
+.globe canvas:active{cursor:grabbing}
+html.gl .globe canvas{opacity:1}
+html.gl .globe .net{display:none}
+.globe .net{position:absolute;inset:0}
+#tags .tg{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;white-space:nowrap;font:600 11.5px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.08em;text-transform:uppercase;color:#fff;pointer-events:none;transition:opacity .4s;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#tags .tg i{display:block;width:16px;height:1px;background:#f7a21b}
+#tags .tg.hub{color:#c9d6ea;font-size:10.5px}
+#tags .tg.hub i{width:8px;background:#9fb4d6}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 86% 64%,#fff7,transparent),radial-gradient(1px 1px at 40% 80%,#fff6,transparent),radial-gradient(1px 1px at 58% 38%,#fff5,transparent),radial-gradient(1.5px 1.5px at 24% 58%,#fff6,transparent),radial-gradient(1px 1px at 92% 30%,#fff8,transparent),radial-gradient(1px 1px at 6% 90%,#fff6,transparent);animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.4}}
+.spot{position:absolute;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(247,162,27,.13),transparent);pointer-events:none;left:var(--mx,70%);top:var(--my,40%);transition:left .25s ease-out,top .25s ease-out}
+@media(max-width:600px){.voy .cap2 b{font-size:20px}.voy .cap2{bottom:6%}#tags .tg.hub{display:none}#tags .tg{font-size:10px}}
+@media(max-width:900px){.globe{justify-self:center;max-width:460px;margin-top:-10px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(40px,6vw,72px);border:1px solid var(--line);background:var(--card)}
+.stat{padding:30px 26px;border-left:1px solid var(--line);position:relative;overflow:hidden}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:700 clamp(44px,5vw,72px)/1 Saira,sans-serif;font-stretch:112.5%;background:var(--og);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:8px;font:600 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.stat:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--og);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--i,0)*150ms)}
+.stats.in .stat:after{transform:scaleX(1)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* tilt */
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),rgba(247,162,27,.14),transparent 45%);opacity:0;transition:opacity .3s}
+.tilt:hover .shine{opacity:1}
+
+/* voyage */
+.voy{position:relative;height:clamp(440px,34vw,460px);overflow:hidden;background:linear-gradient(180deg,#f1f4f8 0%,#dfe8f3 52%,#0b3f78 52.2%,#022856 100%)}
+.voy .sun{position:absolute;left:12%;top:14%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#ffd9a0 0%,#f7a21b 45%,rgba(247,162,27,0) 70%);opacity:.85}
+.voy .cl{position:absolute;height:22px;border-radius:22px;background:#fff;opacity:.9;filter:blur(1px);animation:cl 60s linear infinite}
+.voy .cl:before,.voy .cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.voy .cl:before{width:40px;height:40px;left:18px;top:-20px}.voy .cl:after{width:28px;height:28px;left:48px;top:-12px}
+@keyframes cl{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.voy .city{position:absolute;left:0;right:0;top:calc(52% - 46px);height:46px;opacity:.28;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='46'%3E%3Cpath d='M0 46V30h14V18h10v12h8V8h12v22h10V22h16v24zM70 46V26h18v-8h6v8h14v20zM110 46V14h16v32zM130 46V30h22V20h10v26zM170 46V24h8V10h12v14h10v22zM205 46V34h40v12zM250 46V20h14V4h4v16h12v26zM288 46V28h18v18zM312 46V16h20v30zM338 46V30h26v16zM368 46V22h12v-8h10v32z' fill='%23022856'/%3E%3C/svg%3E") repeat-x bottom/400px 46px}
+.voy .crane{position:absolute;bottom:48%;width:120px;height:120px;opacity:.5}
+.voy svg.ship{position:absolute;left:0;bottom:calc(48% - clamp(28px,3.6vw,52px));width:clamp(420px,52vw,760px);height:auto;will-change:transform;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.voy .wv{position:absolute;left:0;width:200%;height:60px;background-repeat:repeat-x;animation:wv 9s linear infinite}
+.voy .wv.a{bottom:calc(48% - 50px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60'%3E%3Cpath d='M0 20q30-14 60 0t60 0 60 0 60 0v40H0z' fill='%230b3f78'/%3E%3Cpath d='M0 20q30-14 60 0t60 0 60 0 60 0' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E");background-size:240px 60px}
+.voy .wv.b{bottom:calc(48% - 66px);animation-duration:6s;animation-direction:reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60'%3E%3Cpath d='M0 24q22-12 45 0t45 0 45 0 45 0v36H0z' fill='%23083467'/%3E%3C/svg%3E");background-size:180px 60px}
+@keyframes wv{to{transform:translateX(-50%)}}
+.voy .cap2{position:absolute;left:max(5vw,18px);bottom:9%;color:#fff;z-index:3}
+.voy .cap2 small{display:block;font:600 12px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.12em;text-transform:uppercase;color:#f7a21b;margin-bottom:6px}
+.voy .cap2 b{font:650 clamp(22px,3vw,38px)/1.05 Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}
+.voy .fm{animation:fm 1.6s ease-in-out infinite}@keyframes fm{50%{transform:scaleX(1.25);opacity:.5}}.voy .fm{transform-box:fill-box;transform-origin:center}.blink{animation:bl 1.2s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.voy .gull{position:absolute;width:26px;height:10px;opacity:.55;animation:gull 14s linear infinite}
+@keyframes gull{from{transform:translate(-40px,0)}50%{transform:translate(50vw,-30px)}to{transform:translate(105vw,10px)}}
+
 /* sub tabs */
 .tabs{position:sticky;top:68px;z-index:40;background:rgba(241,244,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .tabs ul{display:flex;gap:6px;list-style:none;margin:0 auto;padding:0 max(5vw,18px);max-width:1340px;overflow-x:auto;scrollbar-width:none}
+.tabs li{flex:none}
 .tabs a{display:block;padding:18px 16px;white-space:nowrap;text-decoration:none;font:600 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);position:relative;transition:color .25s}
 .tabs a:after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:3px;background:var(--og);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
 .tabs a.on{color:var(--ink)}.tabs a.on:after{transform:scaleX(1)}
@@ -193,7 +248,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </nav>
 
 <header class="hero">
-  <div class="glow"></div>
+  <div class="stars"></div><div class="glow"></div><div class="spot" id="spot"></div>
   <div class="wrap">
     <div>
       <div class="crumb"><a href="index.html">Home</a> › About Rapido</div>
@@ -201,6 +256,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <p class="intro">At Rapido Logistics Limited, we believe logistics is more than moving goods: it's about building trust, enabling growth, and connecting businesses to the world.</p>
       <div class="cta"><a class="btn" href="index.html#quote">Request a quote <svg width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="#fff"/></svg></a><a class="btn ghost" href="#who">Our story</a></div>
     </div>
+    <div class="globe" id="globe"><canvas id="gl" aria-hidden="true"></canvas><div id="tags"></div>
     <svg class="net" viewBox="0 0 520 440" role="img" aria-label="Rapido's offices in Dhaka, Chattogram and Mongla, connected to the world by air, sea and land">
       <defs>
         <linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#f7a21b"/><stop offset=".55" stop-color="#f26522"/><stop offset="1" stop-color="#e8431f"/></linearGradient>
@@ -230,7 +286,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         <circle class="ping" cx="196" cy="318" r="6" fill="#f7a21b" style="animation-delay:1.6s"/><circle cx="196" cy="318" r="6" fill="#f7a21b" stroke="#fff" stroke-width="2"/><text x="96" y="342">MONGLA</text>
         <g font-size="11" fill="#9fb4d6"><text x="30" y="108">AIR</text><text x="470" y="98">SEA</text><text x="476" y="290">LAND</text></g>
       </g>
-    </svg>
+    </svg></div>
   </div>
   <a class="cue" href="#who" aria-label="Scroll to who we are"></a>
 </header>
@@ -252,13 +308,19 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </div>
     </div>
     <div class="caps">
-      <article class="cap rv" style="--i:0"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M6 27l14-2 9-16h5l-4 15 10-1 4-5h3l-2 9 2 9h-3l-4-5-10-1 4 15h-5l-9-16-14-2z"/></svg><h3>Air freight</h3><p>Fast, time-critical cargo to and from Bangladesh.</p></article>
-      <article class="cap rv" style="--i:1"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M5 30h38l-5 9H10z"/><path d="M12 30v-8h8v8M22 30V18h9v12M33 30v-6h5v6"/><path d="M4 43c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2"/></svg><h3>Sea freight</h3><p>Full and shared container shipping through the country's seaports.</p></article>
-      <article class="cap rv" style="--i:2"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M3 12h26v22H3zM29 20h9l7 8v6H29z"/><circle cx="11" cy="37" r="4"/><circle cx="36" cy="37" r="4"/></svg><h3>Land freight</h3><p>Road and cross-border transport across the region.</p></article>
-      <article class="cap rv" style="--i:3"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M4 18L24 7l20 11v23H4z"/><path d="M12 41V24h24v17M12 30h24M12 36h24"/></svg><h3>Contract logistics</h3><p>Warehousing and supply chain management, run for you.</p></article>
+      <article class="cap rv tilt" style="--i:0"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M6 27l14-2 9-16h5l-4 15 10-1 4-5h3l-2 9 2 9h-3l-4-5-10-1 4 15h-5l-9-16-14-2z"/></svg><h3>Air freight</h3><p>Fast, time-critical cargo to and from Bangladesh.</p></article>
+      <article class="cap rv tilt" style="--i:1"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M5 30h38l-5 9H10z"/><path d="M12 30v-8h8v8M22 30V18h9v12M33 30v-6h5v6"/><path d="M4 43c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2"/></svg><h3>Sea freight</h3><p>Full and shared container shipping through the country's seaports.</p></article>
+      <article class="cap rv tilt" style="--i:2"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M3 12h26v22H3zM29 20h9l7 8v6H29z"/><circle cx="11" cy="37" r="4"/><circle cx="36" cy="37" r="4"/></svg><h3>Land freight</h3><p>Road and cross-border transport across the region.</p></article>
+      <article class="cap rv tilt" style="--i:3"><svg viewBox="0 0 48 48" fill="none" stroke="#f26522" stroke-width="2.4" stroke-linejoin="round"><path d="M4 18L24 7l20 11v23H4z"/><path d="M12 41V24h24v17M12 30h24M12 36h24"/></svg><h3>Contract logistics</h3><p>Warehousing and supply chain management, run for you.</p></article>
     </div>
     <div class="flow rv">
       <b>Customs documentation</b><i style="--i:0"></i><b>Shipment coordination</b><i style="--i:1"></i><b>Across borders</b><i style="--i:2"></i><b>Delivered</b>
+    </div>
+    <div class="stats rv" id="stats">
+      <div class="stat" style="--i:0"><b data-n="4">0</b><span>Freight modes: air, sea, land, contract</span></div>
+      <div class="stat" style="--i:1"><b data-n="8">0</b><span>Logistics services</span></div>
+      <div class="stat" style="--i:2"><b data-n="7">0</b><span>Industries served</span></div>
+      <div class="stat" style="--i:3"><b data-n="3">0</b><span>Offices: Dhaka, Chattogram, Mongla</span></div>
     </div>
   </div>
 </section>
@@ -313,13 +375,53 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
+<section class="voy" id="voyage" aria-label="A Rapido container ship sailing out to sea">
+  <div class="sun"></div>
+  <div class="cl" style="width:120px;top:18%;animation-delay:-12s"></div>
+  <div class="cl" style="width:90px;top:30%;animation-duration:80s;animation-delay:-50s"></div>
+  <div class="cl" style="width:150px;top:10%;animation-duration:95s;animation-delay:-70s"></div>
+  <svg class="gull" style="top:20%" viewBox="0 0 26 10"><path d="M1 6q6-6 12 0q6-6 12 0" fill="none" stroke="#022856" stroke-width="1.6"/></svg>
+  <svg class="gull" style="top:26%;animation-delay:-5s;animation-duration:18s" viewBox="0 0 26 10"><path d="M1 6q6-6 12 0q6-6 12 0" fill="none" stroke="#022856" stroke-width="1.6"/></svg>
+  <div class="city"></div>
+  <svg class="crane" style="right:6%" viewBox="0 0 120 120"><g fill="none" stroke="#022856" stroke-width="3"><path d="M30 120V30h14v90M30 50h14M30 80h14M10 30h100M44 30l30-22v22M74 8L110 30"/><path d="M96 30v34"/></g><rect x="88" y="64" width="16" height="10" fill="#f26522"/></svg>
+  <svg class="crane" style="right:16%;transform:scale(.8);transform-origin:bottom" viewBox="0 0 120 120"><g fill="none" stroke="#022856" stroke-width="3"><path d="M30 120V30h14v90M30 50h14M30 80h14M10 30h100M44 30l30-22v22M74 8L110 30"/><path d="M80 30v24"/></g><rect x="72" y="54" width="16" height="10" fill="#8c97a8"/></svg>
+  <svg class="ship" id="ship" viewBox="0 0 760 200" aria-hidden="true">
+    <defs>
+      <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3a78"/><stop offset=".62" stop-color="#022856"/><stop offset=".63" stop-color="#b8321a"/><stop offset="1" stop-color="#7d2010"/></linearGradient>
+      <linearGradient id="cO" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7a21b"/><stop offset="1" stop-color="#e8431f"/></linearGradient>
+      <pattern id="rib" width="6" height="20" patternUnits="userSpaceOnUse"><rect width="6" height="20" fill="none"/><path d="M5.5 0v20" stroke="#000" stroke-opacity=".18"/></pattern>
+    </defs>
+    <!-- containers -->
+    <g id="stk">
+      <g transform="translate(120,64)"><rect width="440" height="22" fill="#022856"/><rect width="440" height="22" fill="url(#rib)"/></g>
+      <g transform="translate(120,86)"><rect width="440" height="22" fill="#8c97a8"/><rect width="440" height="22" fill="url(#rib)"/></g>
+      <g transform="translate(120,42)"><rect width="200" height="22" fill="url(#cO)"/><rect x="200" width="120" height="22" fill="#e9edf2"/><rect x="320" width="120" height="22" fill="#0a3a78"/><rect width="440" height="22" fill="url(#rib)"/></g>
+      <g transform="translate(160,20)"><rect width="120" height="22" fill="#0a3a78"/><rect x="120" width="160" height="22" fill="url(#cO)"/><rect x="280" width="80" height="22" fill="#5d6b80"/><rect width="360" height="22" fill="url(#rib)"/></g>
+      <text x="232" y="59" font-family="Saira,sans-serif" font-weight="700" font-size="14" fill="#fff" letter-spacing="2">RAPIDO</text>
+      <text x="300" y="37" font-family="Saira,sans-serif" font-weight="700" font-size="13" fill="#fff" letter-spacing="2">RAPIDO</text>
+      <g stroke="#000" stroke-opacity=".25"><path d="M160 42v66M200 42v66M240 42v66M280 20v88M320 20v88M360 20v88M400 20v88M440 20v88M480 42v66M520 42v66"/></g>
+    </g>
+    <!-- bridge -->
+    <g transform="translate(580,18)"><rect x="0" y="22" width="70" height="90" fill="#f4f6f9"/><rect x="-8" y="16" width="86" height="10" fill="#e3e8ef"/><rect x="4" y="34" width="62" height="7" fill="#1c3355"/><g fill="#1c3355" opacity=".55"><rect x="6" y="52" width="10" height="5"/><rect x="22" y="52" width="10" height="5"/><rect x="38" y="52" width="10" height="5"/><rect x="54" y="52" width="10" height="5"/><rect x="6" y="66" width="10" height="5"/><rect x="22" y="66" width="10" height="5"/><rect x="38" y="66" width="10" height="5"/><rect x="54" y="66" width="10" height="5"/></g><rect x="44" y="-6" width="16" height="24" fill="#022856"/><rect x="44" y="-6" width="16" height="6" fill="#f26522"/><path d="M20 16V-10M14 -6h12" stroke="#5d6b80" stroke-width="2"/><circle cx="20" cy="-10" r="2.5" fill="#f7a21b" class="blink"/></g>
+    <!-- hull -->
+    <path d="M40 108 H700 L690 160 Q600 176 120 176 L60 160 Q34 130 40 108z" fill="url(#hull)"/>
+    <path d="M40 108 H700" stroke="#e9edf2" stroke-width="3"/>
+    <text x="96" y="138" font-family="Saira,sans-serif" font-weight="700" font-size="18" fill="#fff" letter-spacing="4">RAPIDO LOGISTICS</text>
+    <g fill="#f7a21b"><path d="M618 124h8l8 11-8 11h-8l8-11z"/><path d="M632 124h8l8 11-8 11h-8l8-11z"/></g>
+    <!-- foam -->
+    <g fill="#fff" opacity=".85"><ellipse class="fm" cx="50" cy="166" rx="26" ry="6"/><ellipse class="fm" cx="700" cy="164" rx="18" ry="5" style="animation-delay:.4s"/></g>
+  </svg>
+  <div class="wv a"></div><div class="wv b"></div>
+  <div class="cap2"><small>Port office · Chattogram &amp; Mongla</small><b>From Bangladesh's seaports<br>to the world.</b></div>
+</section>
+
 <section class="band" id="offices" style="padding-top:0">
   <div class="wrap">
     <div class="rv"><div class="lbl">Where to find us</div><h2>Our <span style="display:inline">offices</span></h2></div>
     <div class="offs">
-      <article class="off rv" style="--i:0"><div class="pin" style="--i:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Head office</small><h3>Dhaka</h3><p>Management, sales and customer service for all of Rapido's routes.</p></article>
-      <article class="off rv" style="--i:1"><div class="pin" style="--i:1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Port office</small><h3>Chattogram</h3><p>On the ground at the country's main seaport.</p></article>
-      <article class="off rv" style="--i:2"><div class="pin" style="--i:2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Port office</small><h3>Mongla</h3><p>Serving shipments through the southwest seaport.</p></article>
+      <article class="off rv tilt" style="--i:0"><div class="pin" style="--i:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Head office</small><h3>Dhaka</h3><p>Management, sales and customer service for all of Rapido's routes.</p></article>
+      <article class="off rv tilt" style="--i:1"><div class="pin" style="--i:1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Port office</small><h3>Chattogram</h3><p>On the ground at the country's main seaport.</p></article>
+      <article class="off rv tilt" style="--i:2"><div class="pin" style="--i:2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 10-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><small>Port office</small><h3>Mongla</h3><p>Serving shipments through the southwest seaport.</p></article>
     </div>
     <div class="contact rv">
       <a href="mailto:info@rapido-logistics.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>info@rapido-logistics.com</a>
@@ -376,6 +478,112 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
   /* gentle parallax on the hero network */
   const net=document.querySelector('.net');addEventListener('scroll',()=>{if(scrollY<innerHeight)net.style.translate='0 '+(scrollY*.12)+'px'},{passive:true});
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- 3D Earth ---------- */
+const box=document.getElementById('globe'),cv=document.getElementById('gl'),tagBox=document.getElementById('tags');
+try{
+  if(!window.THREE)throw 0;
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,7.2);
+  const world=new THREE.Group();scene.add(world);
+  const ld=new THREE.TextureLoader();
+  const dayT=ld.load('img/earth-day.jpg',()=>document.documentElement.classList.add('gl')),nightT=ld.load('img/earth-night.jpg');
+  [dayT,nightT].forEach(t=>{t.anisotropy=renderer.capabilities.getMaxAnisotropy()});
+  const sun=new THREE.Vector3(-.6,.35,.75).normalize();
+  const earth=new THREE.Mesh(new THREE.SphereGeometry(1.5,96,96),new THREE.ShaderMaterial({
+    uniforms:{dayT:{value:dayT},nightT:{value:nightT},sun:{value:sun}},
+    vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader:`uniform sampler2D dayT,nightT;uniform vec3 sun;varying vec2 vUv;varying vec3 vN;varying vec3 vV;
+    void main(){vec3 d=texture2D(dayT,vUv).rgb;vec3 n=texture2D(nightT,vUv).rgb;float l=dot(vN,sun);float m=smoothstep(-.15,.25,l);
+    float water=smoothstep(.02,.12,d.b-max(d.r,d.g)*.9);vec3 h=normalize(sun+vV);float sp=pow(max(dot(vN,h),0.),40.)*water*.8;
+    vec3 day=d*(.35+.85*max(l,0.))+sp*vec3(1.,.9,.75);vec3 night=n*vec3(1.,.78,.45)*1.6+d*.04;
+    vec3 c=mix(night,day,m);float f=pow(1.-max(dot(vN,vV),0.),3.);c+=vec3(.3,.55,1.)*f*.55*m;gl_FragColor=vec4(c,1.);}`
+  }));
+  world.add(earth);
+  const atm=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),r=g.createRadialGradient(256,256,0,256,256,256);
+    r.addColorStop(0,'rgba(80,150,255,0)');r.addColorStop(.74,'rgba(80,150,255,0)');r.addColorStop(.775,'rgba(120,180,255,.75)');r.addColorStop(.81,'rgba(70,140,255,.32)');r.addColorStop(.9,'rgba(40,100,230,.08)');r.addColorStop(1,'rgba(40,100,230,0)');g.fillStyle=r;g.fillRect(0,0,512,512);return new THREE.CanvasTexture(c)})(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+  const AS=1.5*2/.775;atm.scale.set(AS,AS,1);atm.renderOrder=-1;scene.add(atm);
+  const ll=(la,lo,r=1.5)=>{const p=(90-la)*Math.PI/180,t=(lo+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t))};
+  const home=[['Dhaka · Head office',23.81,90.41,1],['Chattogram',22.34,91.83,0],['Mongla',22.47,89.6,0]];
+  const hubs=[['Singapore',1.35,103.82],['Shanghai',31.23,121.47],['Dubai',25.2,55.27],['Rotterdam',51.92,4.48],['Colombo',6.93,79.85],['New York',40.71,-74.0]];
+  const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,230,180,1)');r.addColorStop(.25,'rgba(247,162,27,.9)');r.addColorStop(1,'rgba(242,101,34,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+  const spr=(s)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));m.scale.set(s,s,1);return m};
+  const tags=[];
+  const addTag=(name,v,cls)=>{const d=document.createElement('div');d.className='tg '+cls;d.innerHTML='<i></i>';d.appendChild(document.createTextNode(name));tagBox.appendChild(d);tags.push({d,v})};
+  const pulses=[];
+  home.forEach(([n,a,o,main])=>{const v=ll(a,o,1.505);const s=spr(main?.26:.16);s.position.copy(v);world.add(s);pulses.push(s);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(.02,.03,32),new THREE.MeshBasicMaterial({color:0xf7a21b,transparent:true,side:THREE.DoubleSide,depthWrite:false}));ring.position.copy(v);ring.lookAt(v.clone().multiplyScalar(2));ring.userData.d=main?0:.6;world.add(ring);pulses.push(ring);
+    if(main)addTag(n,v,'home')});
+  const D=ll(23.81,90.41);
+  const arcs=[];
+  hubs.forEach(([n,a,o],i)=>{const e=ll(a,o);const dist=D.distanceTo(e);
+    const mid=D.clone().add(e).multiplyScalar(.5).normalize().multiplyScalar(1.5+dist*.32);
+    const curve=new THREE.QuadraticBezierCurve3(D,mid,e);const pts=curve.getPoints(90);
+    const g=new THREE.BufferGeometry().setFromPoints(pts);
+    const col=new Float32Array(pts.length*3);
+    g.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const line=new THREE.Line(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));world.add(line);
+    const dot=spr(.13);world.add(dot);
+    const hs=spr(.09);hs.position.copy(ll(a,o,1.505));world.add(hs);
+    addTag(n,ll(a,o,1.505),'hub');
+    arcs.push({curve,col,g,dot,n:pts.length,off:i*.37,spd:.12+(i%3)*.03});});
+  /* stars of shipping lanes: faint dotted grid */
+  let rotY, rotX=.38, vY=0, drag=null;
+  // face Bangladesh to the camera
+  rotY=-(90.41+90)*Math.PI/180;
+  world.rotation.set(rotX,rotY,0);
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:rotY,rx:rotX};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const ny=drag.r+(e.clientX-drag.x)*.006;vY=ny-rotY;rotY=ny;rotX=Math.max(-.6,Math.min(.9,drag.rx+(e.clientY-drag.y)*.004))});
+  const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  new ResizeObserver(size).observe(cv);size();
+  const base=rotY;let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
+  const tmp=new THREE.Vector3(),camDir=new THREE.Vector3();
+  let t0=performance.now(),intro=0;
+  const loop=(now)=>{requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const t=now/1000;
+    intro=Math.min(1,intro+dt*.5);const ei=1-Math.pow(1-intro,3);
+    if(!drag){vY*=.94;rotY+=vY;if(!RM)rotY+=(base+Math.sin(t*.12)*.5-rotY)*.004*(1-Math.min(1,Math.abs(vY)*40))}
+    world.rotation.set(rotX,rotY+(1-ei)*1.6,0);
+    const sc=.82+.18*ei;world.scale.setScalar(sc);atm.scale.set(AS*sc,AS*sc,1);
+    pulses.forEach((p,i)=>{if(p.isSprite){const k=1+.25*Math.sin(t*3+i);p.scale.setScalar((i?.16:.26)*k)}else{const q=((t*.6+p.userData.d)%1);p.scale.setScalar(1+q*5);p.material.opacity=(1-q)*.9}});
+    arcs.forEach(a=>{const ph=((t*a.spd+a.off)%1.4);const head=Math.min(1,ph/1);const draw=Math.min(1,ph*1.6);
+      for(let k=0;k<a.n;k++){const u=k/(a.n-1);let v=u<=draw?(.25+.75*Math.max(0,1-Math.abs(u-head)*5)):0;if(ph>1)v*=Math.max(0,1-(ph-1)/.4);a.col[k*3]=.97*v;a.col[k*3+1]=.55*v;a.col[k*3+2]=.15*v}
+      a.g.attributes.color.needsUpdate=true;a.curve.getPoint(Math.min(1,head),tmp);a.dot.position.copy(tmp);a.dot.material.opacity=ph>1?Math.max(0,1-(ph-1)/.3):1});
+    renderer.render(scene,cam);
+    const rect=cv.getBoundingClientRect(),br=box.getBoundingClientRect();
+    camDir.copy(cam.position).normalize();
+    tags.forEach(o=>{tmp.copy(o.v).applyMatrix4(world.matrixWorld);const facing=tmp.clone().normalize().dot(camDir);tmp.project(cam);
+      const x=(tmp.x*.5+.5)*rect.width+rect.left-br.left,y=(-tmp.y*.5+.5)*rect.height+rect.top-br.top;
+      o.d.style.transform=`translate(${x+8}px,${y-8}px)`;o.d.style.opacity=facing>.25?Math.min(1,(facing-.25)*4)*ei:0});
+  };requestAnimationFrame(loop);
+}catch(e){console.warn('globe off',e)}
+
+/* ---------- count up ---------- */
+const st=document.getElementById('stats');
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();st.querySelectorAll('b[data-n]').forEach((b,i)=>{const n=+b.dataset.n,t0=performance.now()+i*150;const f=now=>{const k=Math.min(1,Math.max(0,(now-t0)/1400));b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.4}).observe(st);
+
+/* ---------- 3D tilt cards ---------- */
+if(matchMedia('(pointer:fine)').matches&&!RM)document.querySelectorAll('.tilt').forEach(c=>{const s=document.createElement('span');s.className='shine';c.appendChild(s);
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transition='transform .1s';c.style.transform=`perspective(800px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateY(-6px)`;c.style.setProperty('--sx',x*100+'%');c.style.setProperty('--sy',y*100+'%')});
+  c.addEventListener('pointerleave',()=>{c.style.transition='transform .6s cubic-bezier(.2,.7,.1,1)';c.style.transform=''})});
+
+/* ---------- hero light follows the cursor; magnetic buttons ---------- */
+const hero=document.querySelector('.hero'),spot=document.getElementById('spot');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();spot.style.setProperty('--mx',e.clientX-r.left+'px');spot.style.setProperty('--my',e.clientY-r.top+'px')});
+if(matchMedia('(pointer:fine)').matches&&!RM)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* ---------- ship sails out with the scroll ---------- */
+const voy=document.getElementById('voyage'),ship=document.getElementById('ship');
+let cur=null;const sail=()=>{const r=voy.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)));
+  const W=voy.clientWidth,sw=ship.getBoundingClientRect().width;const tx=W-sw*.55-(W+sw*.2)*p;cur=cur==null?tx:cur+(tx-cur)*.12;
+  ship.style.transform=`translateX(${cur}px) translateY(${Math.sin(performance.now()/900)*3}px) rotate(${Math.sin(performance.now()/1300)*.6}deg)`;requestAnimationFrame(sail)};
+requestAnimationFrame(sail);
 })();
 </script>
 </body>

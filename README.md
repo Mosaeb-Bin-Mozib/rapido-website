@@ -49,3 +49,6 @@ Upload the folder as a static site. Any of these work, and no build step is need
 ## Editing tips
 - Brand colours are CSS variables at the top of `index.html`: `--og` is the orange gradient and `--nv` is the navy gradient.
 - The scroll story timing lives in the script (look for `ss(p, ...)` ranges). `p` runs from 0 to 1 across the story section.
+
+## About page
+`about.html` is the About Us page. Its 3D Earth uses `img/earth-day.jpg` and `img/earth-night.jpg` (NASA Blue Marble and Earth at Night imagery, public domain). Keep the `img` folder next to the page.
