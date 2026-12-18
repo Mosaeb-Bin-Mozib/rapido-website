@@ -38,11 +38,11 @@ Upload the folder as a static site. Any of these work, and no build step is need
 
 ## Replace before going live
 - **Contact details** in the quote section and footer are samples. Search `index.html` for "sample" and put in your real phone, email and address.
-- **Quote form:** it already works. Each request is emailed to `mozib.mosaeb@gmail.com` through the free FormSubmit service (formsubmit.co).
-  - **One-time activation:** the first time someone submits the form on the live site, FormSubmit sends an "Activate Form" email to that address. Click **Activate Form** in it. From then on, every quote request arrives as an email, and hitting Reply goes straight to the customer.
-  - **To change the address,** edit `QUOTE_TO` in `index.html`.
-  - **To hide your email from the page source,** FormSubmit's activation email gives you a random code. Put that code in `QUOTE_TO` in place of the email address.
-  - The form needs to be on a real website, such as GitHub Pages or your own domain, to send. Opening `index.html` straight from your computer won't deliver emails.
+- **Quote form:** it already works. Requests are emailed instantly to `mozib.mosaeb@gmail.com` through EmailJS, in the branded design in `email/quote-request-email.html`, which the page builds and sends.
+  - The settings are in `index.html` under `const EMAILJS = {service, template, key}`. If you blank them, the form falls back to FormSubmit.
+  - The EmailJS template content must be exactly `{{{html}}}` (typed in its Code Editor), with Subject `{{subject}}` and Reply To `{{email}}`.
+  - Visitors get an instant thank-you. Each request waits in their browser and is retried until it's delivered.
+  - The free EmailJS plan allows 200 emails a month.
 - **Client quotes:** the "Trusted by exporters and importers" section has empty slots ready for real client testimonials.
 - **"4 Gateways" stat:** confirm the number is right for your business.
 
