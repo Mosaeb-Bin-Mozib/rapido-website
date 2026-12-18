@@ -334,11 +334,18 @@ document.getElementById('gl').innerHTML=gw.map(([m,t,d])=>`<li><em>${m}</em><div
 document.getElementById('ind').innerHTML=['Ready-made garments','Knitwear and textiles','Leather and footwear','Jute and jute goods','Frozen fish and food','Pharmaceuticals','Machinery imports','Raw materials and yarn','E-commerce parcels'].map(x=>`<span>${x}</span>`).join('');
 /* where quote requests are delivered */
 const QUOTE_TO='mozib.mosaeb@gmail.com';
+/* EmailJS (emailjs.com): instant delivery with Rapido's branded email design. Fill in all three; until then FormSubmit is used. */
+const EMAILJS={service:'',template:'',key:''};
+const USE_EJS=!!(EMAILJS.service&&EMAILJS.template&&EMAILJS.key);
 const qf=document.getElementById('qf'),ok=document.getElementById('ok');
 /* delivery queue: kept in localStorage until FormSubmit confirms, retried in the background and on the next visit, so no request is lost */
 const QK='rapido_quote_queue',qGet=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){return[]}},qSet=a=>{try{localStorage.setItem(QK,JSON.stringify(a))}catch(e){}};
 const qPush=b=>{const a=qGet();a.push(b);qSet(a);mem.push(b)},mem=[];let qBusy=false,qTry=0;
-function qSend(b){return fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(b)})
+function qSend(b){if(USE_EJS)return fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:{subject:b._subject,ref:b.Reference,submitted_at:b.Received,
+      name:b['Customer name'],company:b.Company,email:b.Email,phone:b.Phone,shipment:b['Shipment type'],mode:b['Transport mode'],from:b.Route.split(' \u2192 ')[0],to:b.Route.split(' \u2192 ')[1],details:b['Cargo details']}})})
+    .then(r=>{if(!r.ok)throw new Error('send failed')});
+  return fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(b)})
   .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'send failed')}))}
 function qFlush(){if(qBusy)return;const a=qGet().length?qGet():mem.slice();if(!a.length)return;qBusy=true;
   Promise.all(a.map(b=>qSend(b).then(()=>b.Reference,()=>null))).then(done=>{const left=qGet().filter(b=>!done.includes(b.Reference));qSet(left);
@@ -370,7 +377,7 @@ qf.addEventListener('submit',e=>{e.preventDefault();
     'Cargo details':g('msg')||'Not given'};
   if(location.protocol==='file:'||/claude|localhost|127\.0\.0\.1/.test(location.hostname)){ok.style.color='#ffd98a';ok.textContent='This is a preview, which cannot send email. Open the live website to send your request.';return}
   /* instant feedback: the request is queued safely and delivered in the background */
-  qPush(body);ok.style.color='#9fe3b4';ok.textContent='Thank you, '+g('name')+'. Your request '+ref+' has been received. A confirmation is on its way to '+g('email')+'.';qf.reset();
+  qPush(body);ok.style.color='#9fe3b4';ok.textContent='Thank you, '+g('name')+'. Your request '+ref+' has been received. '+(USE_EJS?'We will reply to '+g('email')+' within one working day.':'A confirmation is on its way to '+g('email')+'.');qf.reset();
   btn.textContent='Sent \u2713';setTimeout(()=>btn.textContent='Request quote',2500);qFlush()});
 const nav=document.getElementById('nav'),story=document.getElementById('story');
 const nf=()=>nav.classList.toggle('on',story.getBoundingClientRect().bottom<80);addEventListener('scroll',nf,{passive:true});nf();
