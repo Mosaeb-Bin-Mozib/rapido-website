@@ -431,7 +431,10 @@ try{await Promise.race([document.fonts.load('700 60px Saira'),new Promise(r=>set
 const T=THREE;
 const LOGO=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='logo-dark.png'});
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,logarithmicDepthBuffer:true,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setClearColor(0,0);
+const AQ=(R,max)=>{const top=Math.min(devicePixelRatio||1,max);let pr=top,acc=0,n=0,cool=0;R.setPixelRatio(pr);
+  return dt=>{if(dt<=0||dt>.25)return;acc+=dt;n++;if(n<40)return;const a=acc/n*1000;acc=n=0;if(cool>0){cool--;return}
+    let np=pr;if(a>22&&pr>.6)np=Math.max(.6,pr-.25);else if(a<13.5&&pr<top)np=Math.min(top,pr+.25);if(np!==pr){pr=np;R.setPixelRatio(pr);cool=2}}};
+const aq=AQ(R,1.75);R.setClearColor(0,0);
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.LinearToneMapping;R.toneMappingExposure=1.0;
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 const S=new T.Scene();
@@ -739,7 +742,7 @@ air.visible=false;
 /* ---------- animation ---------- */
 const C=new T.Vector3(),E=new T.Vector3(),tmp=new T.Vector3(),look=new T.Vector3(),ctr=new T.Vector3();
 const cub=(t,a,b,c,d)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
-let p=target(),W=0,H=0,last=0,wt=0;
+let p=target(),W=0,H=0,last=0,wt=0,lastP=-1,lastW=0,lastH=0;
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w!==W||h!==H){W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}}
 function yard(p){
   /* container path in stacker frame */
@@ -783,9 +786,11 @@ function portView(p,dt){
 function frame(now){
   requestAnimationFrame(frame);
   const r=story.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  const raw=(now-last)/1000||0,dt=Math.min(.1,raw);last=now;
   const tg=target();p=RM?tg:p+(tg-p)*(1-Math.exp(-dt*4.2));if(Math.abs(tg-p)<1e-5)p=tg;
   size();
+  /* the yard scene only moves with the scroll: skip drawing when nothing changed */
+  if(p<.425&&p===lastP&&W===lastW&&H===lastH)return;lastP=p;lastW=W;lastH=H;aq(raw);
   if(p<.425){port.visible=false;rs.visible=yt.visible=box40.visible=s1.visible=s2.visible=ground.visible=true;yard(p);panW=null}
   else{port.visible=true;rs.visible=yt.visible=box40.visible=s1.visible=s2.visible=ground.visible=false;portView(p,dt)}
   cam.updateProjectionMatrix();overlay(p);
