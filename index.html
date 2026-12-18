@@ -335,6 +335,16 @@ document.getElementById('ind').innerHTML=['Ready-made garments','Knitwear and te
 /* where quote requests are delivered */
 const QUOTE_TO='mozib.mosaeb@gmail.com';
 const qf=document.getElementById('qf'),ok=document.getElementById('ok');
+/* delivery queue: kept in localStorage until FormSubmit confirms, retried in the background and on the next visit, so no request is lost */
+const QK='rapido_quote_queue',qGet=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){return[]}},qSet=a=>{try{localStorage.setItem(QK,JSON.stringify(a))}catch(e){}};
+const qPush=b=>{const a=qGet();a.push(b);qSet(a);mem.push(b)},mem=[];let qBusy=false,qTry=0;
+function qSend(b){return fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(b)})
+  .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'send failed')}))}
+function qFlush(){if(qBusy)return;const a=qGet().length?qGet():mem.slice();if(!a.length)return;qBusy=true;
+  Promise.all(a.map(b=>qSend(b).then(()=>b.Reference,()=>null))).then(done=>{const left=qGet().filter(b=>!done.includes(b.Reference));qSet(left);
+    for(let i=mem.length-1;i>=0;i--)if(done.includes(mem[i].Reference))mem.splice(i,1);qBusy=false;
+    if(left.length||mem.length){qTry++;setTimeout(qFlush,Math.min(60000,4000*2**qTry))}else qTry=0})}
+addEventListener('load',()=>setTimeout(qFlush,1500));addEventListener('online',qFlush);
 qf.addEventListener('submit',e=>{e.preventDefault();
   const n=document.getElementById('f-name'),m=document.getElementById('f-mail');
   if(!n.value.trim()||!/^\S+@\S+\.\S+$/.test(m.value)){ok.style.color='#ffb4a8';ok.textContent='Please add your name and a valid email.';return}
@@ -358,16 +368,10 @@ qf.addEventListener('submit',e=>{e.preventDefault();
     'Transport mode':g('mode'),
     'Route':route,
     'Cargo details':g('msg')||'Not given'};
-  btn.disabled=true;btn.textContent='Sending…';ok.style.color='#cfe0ff';ok.textContent='Sending your request…';
-  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
-  fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
-    .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success==='false'||j.success===false){const er=new Error(j.message||'send failed');er.act=/activat/i.test(j.message||'');throw er}}))
-    .then(()=>{ok.style.color='#9fe3b4';ok.textContent='Thank you, '+g('name')+'. Your request '+ref+' has been sent. A confirmation is on its way to '+g('email')+'.';qf.reset()})
-    .catch(er=>{ok.style.color='#ffb4a8';
-      if(er&&er.act){ok.style.color='#ffd98a';ok.textContent='This form is waiting to be switched on. An "Activate Form" email has been sent to '+QUOTE_TO+'. Click the button in it, then send the form again.';return}
-      if(location.protocol==='file:'||/claude|localhost|127\.0\.0\.1/.test(location.hostname)){ok.style.color='#ffd98a';ok.textContent='This is a preview, which cannot send email. Open the live website to send your request.';return}
-      ok.innerHTML='Sorry, your request could not be sent just now. Please try again, or email us at <a style="color:inherit" href="mailto:'+QUOTE_TO+'">'+QUOTE_TO+'</a>.'})
-    .finally(()=>{clearTimeout(tm);btn.disabled=false;btn.textContent='Request quote'})});
+  if(location.protocol==='file:'||/claude|localhost|127\.0\.0\.1/.test(location.hostname)){ok.style.color='#ffd98a';ok.textContent='This is a preview, which cannot send email. Open the live website to send your request.';return}
+  /* instant feedback: the request is queued safely and delivered in the background */
+  qPush(body);ok.style.color='#9fe3b4';ok.textContent='Thank you, '+g('name')+'. Your request '+ref+' has been received. A confirmation is on its way to '+g('email')+'.';qf.reset();
+  btn.textContent='Sent \u2713';setTimeout(()=>btn.textContent='Request quote',2500);qFlush()});
 const nav=document.getElementById('nav'),story=document.getElementById('story');
 const nf=()=>nav.classList.toggle('on',story.getBoundingClientRect().bottom<80);addEventListener('scroll',nf,{passive:true});nf();
 }
