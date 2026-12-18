@@ -612,7 +612,6 @@ footer .wrap.fg h4:after{transition:width .7s cubic-bezier(.22,.61,.36,1)}
 @media(max-width:900px){.kofs{grid-template-columns:1fr}.kof p{min-height:0}}
 
 #enquiry{position:relative;overflow:hidden}
-#enquiry:before{content:"";position:absolute;right:-14vw;top:-18vw;width:52vw;height:52vw;background:radial-gradient(closest-side,rgba(242,101,34,.2),transparent 70%);animation:pulse 9s ease-in-out infinite}
 #enquiry .wrap{position:relative;align-items:start}
 #enquiry .ap{grid-template-columns:minmax(260px,.8fr) 1.5fr;gap:clamp(30px,4vw,64px)}
 .kfeat{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px}
@@ -661,6 +660,16 @@ footer .wrap.fg h4:after{transition:width .7s cubic-bezier(.22,.61,.36,1)}
 .hq .btn:disabled{opacity:.6;cursor:progress}
 #k-res{grid-column:1/-1;margin:0;font-size:15px;color:#9fe3b4;min-height:1.5em}
 @media(max-width:560px){.hq{grid-template-columns:minmax(0,1fr)}}
+
+/* enquiry section: same shape as the Home quote section */
+#enquiry{background:var(--nv);color:#fff}
+#enquiry h2 span{display:block;color:#8fa3c4}
+.eq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px}
+@media(max-width:900px){.eq{grid-template-columns:minmax(0,1fr)}}
+.eq h2{font-size:clamp(32px,4.4vw,64px)}
+.eq > div > p{color:#a3aab4;font-size:16px;margin:20px 0 0}
+.eq dl{margin:32px 0 0;display:grid;gap:14px}
+.eq dt{font:500 12px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;color:#7c838d}.eq dd{margin:0;font-weight:600}
 </style>
 <style>html:not(.lenis){scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html:not(.lenis){scroll-behavior:auto}}</style>
 <script>if(location.hash.length>1){document.documentElement.classList.add('arrive');try{history.scrollRestoration='manual'}catch(e){}}</script>
@@ -768,21 +777,18 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
   </div>
 </section>
 
-<section class="band dark" id="enquiry">
-  <div class="wrap g2 ap">
-    <div class="rv">
-      <div class="lbl">Start a conversation</div>
-      <h2>Have a shipment <span>to move?</span></h2>
-      <p class="lead">Tell us what your business needs. Our team can help you explore freight forwarding options, request a quotation and identify a logistics solution for your shipment.</p>
-      <ul class="kfeat">
-        <li style="--i:0"><span class="kic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L3 11l1.5-1.5 8 1 4-4.5c1-1 2.6-1.3 3.2-.7.6.6.3 2.2-.7 3.2l-4.5 4 1 8L14 22l-2.5-7.5"/><path d="M2 19c2 0 2-1 4-1s2 1 4 1"/></svg></span><div><b>Air &amp; Sea Freight</b><p>Discuss international air freight and ocean freight requirements.</p></div></li>
-        <li style="--i:1"><span class="kic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13M12 7l5 5-5 5"/><path d="M20 4v16"/></svg></span><div><b>Freight Forwarding</b><p>Explore import, export and cross-trade forwarding support.</p></div></li>
-        <li style="--i:2"><span class="kic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M17 4.5l1.5-1.5M19.5 8H21"/></svg></span><div><b>Personalised Assistance</b><p>Connect with our team about your shipment and service needs.</p></div></li>
-      </ul>
+<section class="band" id="enquiry">
+  <div class="wrap eq">
+    <div>
+      <h2><span>Have a shipment</span>to move?</h2>
+      <p>Tell us what your business needs. Our team can help you explore freight forwarding options, request a quotation and identify a logistics solution for your shipment.</p>
+      <dl>
+        <div><dt>Air &amp; Sea Freight</dt><dd>Discuss international air freight and ocean freight requirements.</dd></div>
+        <div><dt>Freight Forwarding</dt><dd>Explore import, export and cross-trade forwarding support.</dd></div>
+        <div><dt>Personalised Assistance</dt><dd>Connect with our team about your shipment and service needs.</dd></div>
+      </dl>
     </div>
-    <div class="rv" style="--i:1">
       <form class="hq" id="kf" novalidate>
-        <h3>Send us an enquiry</h3>
         <label>First name<input id="k-first" name="first_name" autocomplete="given-name" required></label>
         <label>Last name<input id="k-last" name="last_name" autocomplete="family-name" required></label>
         <label>Email<input id="k-mail" name="email" type="email" autocomplete="email" placeholder="name@company.com" required></label>
@@ -795,7 +801,6 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
         <button class="btn" type="submit" id="k-go">Send enquiry</button>
         <p id="k-res" role="status"></p>
       </form>
-    </div>
   </div>
 </section>
 
@@ -837,7 +842,7 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
 <script>
 (()=>{
   const nav=document.getElementById('nav'),prog=document.getElementById('prog'),hero=document.querySelector('.hero'),tbar=document.querySelector('.tabs'),mbar=nav.querySelector('.mb');
-  const dks=[...document.querySelectorAll('.hero,.dark,.cta-band,footer')];
+  const dks=[...document.querySelectorAll('.hero,.dark,#enquiry,.cta-band,footer')];
   const tabs=[...tbar.querySelectorAll('a')],secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));
   let solid=null,dk=null,tdk=null,tab=-1,queued=false;
   const over=y=>dks.some(d=>{const r=d.getBoundingClientRect();return r.top<=y&&r.bottom>y});
