@@ -151,6 +151,79 @@ form .btn:disabled{opacity:.6;cursor:progress}
 #ok{grid-column:1/-1;margin:0;font-size:15px;color:#9fe3b4;min-height:1.5em}
 .note{font-size:13px;color:#7c838d;margin-top:14px}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+/* ---- content from Rapido's own site ---- */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i,0)*80ms)}
+.rv.in{opacity:1;transform:none}
+.kick{display:inline-flex;align-items:center;gap:10px;font:600 13px Saira,Inter,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.08em;color:#f26522;margin:0 0 16px}
+.kick:before{content:"";width:26px;height:2px;background:var(--og)}
+.intro2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 72px;align-items:start}
+#brand .intro2{position:relative;z-index:1}#brand .intro2 .tx{color:#b9c6da}#brand .intro2 .tx p:first-child{color:#fff}#brand .intro2 h2{color:#fff}#brand .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45)}#brand .btn.ghost:hover{color:#f7a21b;border-color:#f7a21b}
+.intro2 h2{font-size:clamp(28px,3.4vw,52px)}
+.intro2 .tx{color:var(--mute);font-size:16.5px}
+.intro2 .tx p:first-child{color:var(--ink);font-size:19px}
+.intro2 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:#f26522;color:#f26522}
+.btn svg{margin-left:10px}
+.hero-tag{margin-top:clamp(40px,6vw,72px);padding:28px 32px;background:var(--card);border-left:4px solid transparent;border-image:var(--og) 1;font:600 clamp(19px,2vw,26px)/1.35 Saira,sans-serif;font-stretch:105%}
+.svc a{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font:600 12.5px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.04em;color:#f26522;text-decoration:none}
+.svc a:hover{gap:10px}
+.svc a{transition:gap .25s}
+.mv2{background:var(--nv,linear-gradient(160deg,#0a3a78 0%,#022856 45%,#03122d 100%));color:#fff}
+.mv2 .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mv2 article{padding:clamp(28px,4vw,52px);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+.mv2 h3{font-size:15px;letter-spacing:.1em;color:#f7a21b;margin-bottom:16px}
+.mv2 blockquote{margin:0;font:600 clamp(21px,2.3vw,30px)/1.35 Saira,sans-serif;font-stretch:105%}
+.mv2 p{margin:0;color:#c9d6ea;font-size:17px;line-height:1.7}
+.mv2 article:after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:94px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z' fill='%23f26522' fill-opacity='.14'/%3E%3C/svg%3E") no-repeat center/contain}
+@media(max-width:820px){.mv2 .wrap{grid-template-columns:1fr}}
+.inds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.inds a{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:24px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:inherit;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.inds a:hover{transform:translateY(-5px);border-color:transparent;box-shadow:0 20px 38px -24px rgba(2,40,86,.5)}
+.inds a:before{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--og);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s}
+.inds a:hover:before{transform:scaleX(1)}
+.inds svg{width:38px;height:38px;color:#f26522}
+.inds b{font:600 17px/1.2 Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;margin-top:18px}
+.inds small{margin-top:10px;font:600 12px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.prom2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 64px;align-items:center}
+.prom2 blockquote{margin:0;font:600 clamp(22px,2.6vw,36px)/1.3 Saira,sans-serif;font-stretch:108%}
+.prom2 blockquote mark{background:linear-gradient(transparent 62%,rgba(247,162,27,.35) 62%);color:inherit}
+.vals2{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.vals2 span{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:var(--card);border:1px solid var(--line);font:600 14px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}
+.vals2 span svg{color:#f26522}
+.offs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.offs2 article{background:var(--card);border:1px solid var(--line);padding:30px 26px;display:flex;flex-direction:column;gap:12px;transition:transform .35s,box-shadow .35s}
+.offs2 article:hover{transform:translateY(-5px);box-shadow:0 22px 40px -26px rgba(2,40,86,.5)}
+.offs2 small{font:600 12px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.1em;text-transform:uppercase;color:#f26522}
+.offs2 h3{font-size:22px}
+.offs2 address{font-style:normal;color:var(--mute);font-size:15px;line-height:1.6}
+.offs2 .ct{display:grid;gap:6px;font-size:14.5px;font-weight:600}
+.offs2 .ct a{text-decoration:none}.offs2 .ct a:hover{color:#f26522}
+.offs2 .dir{margin-top:auto;padding-top:8px;font:600 12.5px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.06em;text-transform:uppercase;color:#f26522;text-decoration:none}
+@media(max-width:900px){.offs2{grid-template-columns:1fr}}
+.trk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 56px;align-items:center}
+.trk form{display:flex;gap:10px;grid-template-columns:none}
+.trk input{flex:1;min-height:52px;padding:0 16px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:15.5px}
+.trk input:focus{border-color:#f26522;outline:none}
+.trk .btn{min-height:52px}
+@media(max-width:800px){.trk{grid-template-columns:1fr}.trk form{flex-direction:column}}
+.ctab{background:var(--og);color:#fff;text-align:center}
+.ctab h2{font-size:clamp(32px,4.8vw,70px)}
+.ctab p{font-size:18px;margin:16px auto 28px;max-width:560px;color:#fff3ea}
+.ctab .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ctab .btn{background:#022856;box-shadow:0 12px 30px -12px rgba(2,40,86,.8)}
+.ctab .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+footer .wrap.fg{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:32px 40px;align-items:start;justify-content:stretch}
+footer .wrap.fg h4{margin:0 0 14px;font:600 13px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+footer .wrap.fg ul{display:grid;gap:9px;font:400 14.5px Inter,sans-serif;text-transform:none}
+footer .wrap.fg a:hover{color:#fff}
+footer .wrap.fg p{margin:14px 0 0;font-size:14.5px;max-width:30ch}
+footer .tagl{display:block;margin-top:12px;font:600 12px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.14em;color:#f7a21b}
+footer .base{max-width:1240px;margin:36px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px}
+@media(max-width:1000px){footer .wrap.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .wrap.fg{grid-template-columns:1fr}}
+@media(max-width:860px){.prom2,.intro2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 footer{background:#03122d;color:#a9b4c6;padding:40px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer .logo{color:#fff}
@@ -163,8 +236,8 @@ footer a{text-decoration:none}
 <nav id="nav">
   <a class="logo" href="#top" aria-label="Rapido Logistics home"><img class="ll" width="166" height="40" src="logo-light.webp" alt="Rapido Logistics Ltd"><img class="ld" width="166" height="40" src="logo-dark.webp" alt="Rapido Logistics Ltd"></a>
   <ul>
-    <li><a href="about.html">About</a></li><li><a href="#services">Services</a></li>
-    <li><a href="#process">Process</a></li>
+    <li><a href="about.html">About</a></li><li><a href="#services">Products</a></li>
+    <li><a href="#industries">Industries</a></li><li><a href="#track">Track</a></li>
     <li><a href="#gateways">Gateways</a></li>
     <li><a href="#quote">Contact</a></li>
   </ul>
@@ -201,9 +274,19 @@ footer a{text-decoration:none}
 </section>
 
 <section class="band" id="brand">
-  <div class="wrap bb">
-    <img src="logo-dark.webp" alt="Rapido Logistics Ltd, motion without borders">
-    <p>Rapido Logistics Ltd moves import and export cargo for Bangladesh's manufacturers and traders, by sea, air and road, with one team responsible from booking to delivery.</p>
+  <div class="wrap">
+    <div class="bb rv">
+      <img src="logo-dark.webp" alt="Rapido Logistics Limited, motion without borders" width="620" height="150">
+      <p>Logistics is more than moving goods. It is about building trust, enabling growth, and connecting businesses to the world.</p>
+    </div>
+    <div class="intro2" style="margin-top:clamp(56px,8vw,110px)">
+      <div class="rv"><p class="kick">About Rapido</p><h2><span>Building trust.</span>Enabling growth.<br>Connecting businesses to the world.</h2></div>
+      <div class="tx rv" style="--i:1">
+        <p>At Rapido Logistics Limited, we believe logistics is more than moving goods: it's about building trust, enabling growth, and connecting businesses to the world. Founded with a vision to redefine freight forwarding and supply chain solutions in Bangladesh and beyond, Rapido has grown into a trusted partner for companies seeking efficiency, transparency, and innovation.</p>
+        <p>We specialise in air, sea, land and contract logistics, offering end-to-end solutions tailored to the unique needs of each client. From customs documentation to shipment coordination, our expertise ensures smooth operations across borders and industries.</p>
+        <div class="row"><a class="btn" href="#quote">Let's do business <svg viewBox="0 0 24 16" width="14" height="10" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg></a><a class="btn ghost" href="about.html">Learn more about us</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -220,10 +303,17 @@ footer a{text-decoration:none}
 <section class="band" id="services">
   <div class="wrap">
     <div class="head">
-      <h2><span>Everything between</span>factory and buyer</h2>
+      <div><p class="kick">Products</p><h2><span>End-to-end</span>logistics solutions</h2></div>
       <p>Book one service or hand us the whole shipment. Either way you get one contact and one clear price.</p>
     </div>
     <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band mv2" id="mission">
+  <div class="wrap">
+    <article class="rv"><h3>Our mission</h3><blockquote>“To simplify global logistics by delivering smart, responsive, and dependable freight solutions that move cargo efficiently and build lasting customer trust.”</blockquote></article>
+    <article class="rv" style="--i:1"><h3>Our vision</h3><p>We envision a better, more connected and sustainable world where global logistics plays a vital role in facilitating international trade, protecting the environment, improving quality of life and creating opportunities for all.</p></article>
   </div>
 </section>
 
@@ -263,10 +353,56 @@ footer a{text-decoration:none}
 <section class="band" id="industries" style="background:var(--card)">
   <div class="wrap">
     <div class="head">
-      <h2><span>Built around what</span>Bangladesh trades</h2>
-      <p>We know the paperwork, packing and timing each of these needs.</p>
+      <div><p class="kick">Industry solutions</p><h2><span>Tailored logistics</span>for every industry</h2></div>
+      <p>We know the paperwork, packing and timing each industry needs, from garments and food to machinery and medicine.</p>
     </div>
+    <div class="inds" id="inds"></div>
+    <p class="kick" style="margin:44px 0 14px">Goods we move every week</p>
     <div class="ind" id="ind"></div>
+  </div>
+</section>
+
+<section class="band" id="promise">
+  <div class="wrap prom2">
+    <div class="rv"><p class="kick">Our values</p><h2 style="font-size:clamp(30px,3.8vw,58px)"><span>The Rapido</span>promise</h2>
+      <div class="vals2" style="margin-top:28px"><span><svg viewBox="0 0 24 16" width="14" height="10" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg>Integrity</span><span><svg viewBox="0 0 24 16" width="14" height="10" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg>Commitment</span><span><svg viewBox="0 0 24 16" width="14" height="10" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg>Reliability</span><span><svg viewBox="0 0 24 16" width="14" height="10" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg>Mutual respect</span><span><svg viewBox="0 0 24 16" width="14" height="10" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg>Teamwork</span></div>
+      <a class="btn ghost" href="about.html#promise">Read our promise</a></div>
+    <blockquote class="rv" style="--i:1">“To move businesses forward through <mark>trust, commitment and excellence</mark>, connecting the world, creating opportunities and building a better future.”</blockquote>
+  </div>
+</section>
+
+<section class="band" id="offices" style="background:var(--card)">
+  <div class="wrap">
+    <div class="head"><div><p class="kick">Bangladesh network</p><h2><span>Our presence</span>in Bangladesh</h2></div><p>A head office in Dhaka and port offices at both of the country's seaports, so your cargo always has a Rapido team close by.</p></div>
+    <div class="offs2">
+      <article class="rv" style="--i:0"><small>Head office</small><h3>Head Office, Dhaka</h3><address>House # 05, Road # 01, Main Road, Pallabi, Mirpur-12, Dhaka-1216, Bangladesh.</address>
+        <div class="ct"><a href="mailto:info@rapido-logistics.com">info@rapido-logistics.com</a><a href="tel:+8801347581481">+880 1347-581481</a><a href="tel:+8801711744975">+880 1711-744975</a></div>
+        <a class="dir" href="https://www.google.com/maps/search/?api=1&query=House+%23+05%2C+Road+%23+01%2C+Main+Road%2C+Pallabi%2C+Mirpur-12%2C+Dhaka-1216%2C+Bangladesh." target="_blank" rel="noopener">Get directions ↗</a></article>
+      <article class="rv" style="--i:1"><small>Port office</small><h3>Chattogram Office</h3><address>Amin Bhaban, 1202, Gosaildanga, Bondor, Chattogram-4100, Bangladesh.</address>
+        <div class="ct"><a href="mailto:info@rapido-logistics.com">info@rapido-logistics.com</a><a href="tel:+8801347581481">+880 1347-581481</a><a href="tel:+8801711744975">+880 1711-744975</a></div>
+        <a class="dir" href="https://www.google.com/maps/search/?api=1&query=Amin+Bhaban%2C+1202%2C+Gosaildanga%2C+Bondor%2C+Chattogram-4100%2C+Bangladesh." target="_blank" rel="noopener">Get directions ↗</a></article>
+      <article class="rv" style="--i:2"><small>Port office</small><h3>Mongla Office</h3><address>House # 0, River Side Road, Mongla, Bagherhat, Bangladesh.</address>
+        <div class="ct"><a href="mailto:info@rapido-logistics.com">info@rapido-logistics.com</a><a href="tel:+8801347581481">+880 1347-581481</a><a href="tel:+8801711744975">+880 1711-744975</a></div>
+        <a class="dir" href="https://www.google.com/maps/search/?api=1&query=House+%23+0%2C+River+Side+Road%2C+Mongla%2C+Bagherhat%2C+Bangladesh." target="_blank" rel="noopener">Get directions ↗</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="track">
+  <div class="wrap trk">
+    <div class="rv"><p class="kick">Track your shipment</p><h2 style="font-size:clamp(28px,3.4vw,50px)"><span>Where is</span>my cargo?</h2></div>
+    <div class="rv" style="--i:1">
+      <form id="tf" novalidate><input id="t-ref" placeholder="B/L, AWB, container or Rapido reference" aria-label="Shipment reference" required><button class="btn" type="submit">Track shipment</button></form>
+      <p id="t-ok" style="margin:12px 0 0;color:var(--mute);font-size:14.5px">Send your reference and our operations team will reply with the latest status and position of your cargo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band ctab" id="cta">
+  <div class="wrap rv">
+    <h2>Let's move your<br>business forward.</h2>
+    <p>Get in touch today and discuss your next logistics requirement.</p>
+    <div class="row"><a class="btn" href="#quote">Request a quote</a><a class="btn ghost" href="#offices">Contact our team</a></div>
   </div>
 </section>
 
@@ -276,11 +412,10 @@ footer a{text-decoration:none}
       <h2><span>Get a</span>quote</h2>
       <p>Send the basics and a Rapido planner will reply with a route and price within one working day.</p>
       <dl>
-        <div><dt>Office</dt><dd>Agrabad Commercial Area, Chattogram</dd></div>
-        <div><dt>Phone</dt><dd>+880 1555-000000</dd></div>
-        <div><dt>Email</dt><dd>hello@rapido.example</dd></div>
+        <div><dt>Head office</dt><dd>House # 05, Road # 01, Main Road, Pallabi, Mirpur-12, Dhaka-1216</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+8801347581481" style="text-decoration:none">+880 1347-581481</a> · <a href="tel:+8801711744975" style="text-decoration:none">+880 1711-744975</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@rapido-logistics.com" style="text-decoration:none">info@rapido-logistics.com</a></dd></div>
       </dl>
-      <p class="note">Sample contact details. Replace them with Rapido's own before launch.</p>
     </div>
     <form id="qf" novalidate>
       <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
@@ -288,7 +423,7 @@ footer a{text-decoration:none}
       <label>Email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
       <label>Phone<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
       <label>Shipment<select id="f-dir" name="dir"><option>Export from Bangladesh</option><option>Import to Bangladesh</option></select></label>
-      <label>Mode<select id="f-mode" name="mode"><option>Sea freight</option><option>Air freight</option><option>Road / land port</option><option>Not sure yet</option></select></label>
+      <label>Mode<select id="f-mode" name="mode"><option>Sea freight</option><option>Air freight</option><option>Land freight</option><option>Customs brokerage</option><option>Contract logistics</option><option>Lead logistics</option><option>Project cargo</option><option>Cargo insurance</option><option>Not sure yet</option></select></label>
       <label>From<input id="f-from" name="from" placeholder="City or port"></label>
       <label>To<input id="f-to" name="to" placeholder="City or port"></label>
       <label class="w">What are you shipping?<textarea id="f-msg" name="msg" placeholder="Goods, weight or volume, number of containers, ready date"></textarea></label>
@@ -300,16 +435,16 @@ footer a{text-decoration:none}
 </section>
 
 <footer>
-  <div class="wrap">
-    <a class="logo" href="#top"><img src="logo-dark.webp" alt="Rapido Logistics Ltd" style="height:54px"></a>
-    <ul>
-      <li><a href="about.html">About</a></li><li><a href="#services">Services</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#gateways">Gateways</a></li>
-      <li><a href="#quote">Contact</a></li>
-    </ul>
-    <span>© 2026 Rapido. Import and export logistics, Bangladesh.</span>
+  <div class="wrap fg">
+    <div><a class="logo" href="#top"><img src="logo-dark.webp" alt="Rapido Logistics Limited" width="224" height="54" style="height:54px;width:auto"></a>
+      <p>Delivering reliable logistics solutions. Connecting businesses worldwide.</p><span class="tagl">MOTION WITHOUT BORDERS</span></div>
+    <div><h4>Products</h4><ul><li><a href="#services">Air Freight</a></li><li><a href="#services">Sea Freight</a></li><li><a href="#services">Land Freight</a></li><li><a href="#services">Customs Brokerage</a></li><li><a href="#services">Contract Logistics</a></li><li><a href="#services">Lead Logistics</a></li><li><a href="#services">Project Cargo</a></li><li><a href="#services">Cargo Insurance</a></li></ul></div>
+    <div><h4>Industry solutions</h4><ul><li><a href="#industries">Automotive &amp; Agricultural</a></li><li><a href="#industries">FMCG &amp; Consumer Goods</a></li><li><a href="#industries">Fashion &amp; Lifestyle</a></li><li><a href="#industries">Healthcare</a></li><li><a href="#industries">Industrial</a></li><li><a href="#industries">Perishables</a></li><li><a href="#industries">Renewables</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="mailto:info@rapido-logistics.com?subject=Career%20at%20Rapido">Career</a></li><li><a href="#offices">Contact</a></li><li><a href="#track">Track Your Shipment</a></li><li><a href="#quote">Get a Quote</a></li></ul></div>
+    <div><h4>Our offices</h4><ul><li><a href="#offices">Head Office – Dhaka</a></li><li><a href="#offices">Port Office – Chattogram</a></li><li><a href="#offices">Port Office – Mongla</a></li>
+      <li><a href="mailto:info@rapido-logistics.com">info@rapido-logistics.com</a></li><li><a href="tel:+8801347581481">+880 1347-581481</a></li><li><a href="tel:+8801711744975">+880 1711-744975</a></li></ul></div>
   </div>
+  <div class="base"><span>© 2026 Rapido Logistics Limited. All Rights Reserved.</span><span>Motion without borders.</span></div>
 </footer>
 
 <script>
@@ -322,20 +457,37 @@ const ic={
  wh:'<path d="M4 18L24 7l20 11v23H4z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="12" y="24" width="10" height="8" fill="currentColor"/><rect x="26" y="24" width="10" height="8" fill="currentColor" opacity=".5"/><rect x="19" y="33" width="10" height="8" fill="currentColor" opacity=".8"/>',
  d2d:'<rect x="4" y="19" width="10" height="10" fill="currentColor"/><rect x="34" y="19" width="10" height="10" fill="currentColor"/><path d="M15 24h17" stroke="currentColor" stroke-width="3" stroke-dasharray="4 3"/>'
 };
+ic.lead='<circle cx="24" cy="24" r="6" fill="currentColor"/><circle cx="8" cy="10" r="4" fill="currentColor" opacity=".55"/><circle cx="40" cy="10" r="4" fill="currentColor" opacity=".55"/><circle cx="8" cy="38" r="4" fill="currentColor" opacity=".55"/><circle cx="40" cy="38" r="4" fill="currentColor" opacity=".55"/><path d="M11 13l9 8M37 13l-9 8M11 35l9-8M37 35l-9-8" stroke="currentColor" stroke-width="2.5"/>';
+ic.proj='<path d="M8 42V8h4v34M12 10h28v4H12M34 14v10" stroke="currentColor" stroke-width="3" fill="none"/><rect x="28" y="24" width="12" height="9" fill="currentColor"/><rect x="4" y="40" width="40" height="4" fill="currentColor" opacity=".55"/>';
+ic.ins='<path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="currentColor" opacity=".25"/><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3"/>';
 const svc=[
- ['sea','Sea freight','Full and shared container loads from Chattogram and Mongla, with space booked on the carriers that suit your date and budget.'],
- ['air','Air freight','Urgent, sample and high-value cargo through Hazrat Shahjalal International Airport in Dhaka.'],
- ['doc','Customs clearance','Import and export documents, HS codes, duties and clearance with Bangladesh Customs, handled by our own team.'],
- ['truck','Inland haulage','Covered vans, trailers and container trucks between factories, depots, land ports and seaports.'],
- ['wh','Warehousing','Storage, consolidation, labelling and pick-and-pack near Dhaka and Chattogram.'],
- ['d2d','Door to door','One booking from the supplier\u2019s gate to the buyer\u2019s warehouse, with a single price and a single contact.']
+ ['air','Air Freight','Premium air freight solutions ensuring your cargo reaches its destination quickly, safely, and efficiently across continents.'],
+ ['sea','Sea Freight','Comprehensive sea freight solutions combining cost efficiency, reliability, and global connectivity from port to port.'],
+ ['truck','Land Freight','Comprehensive land freight solutions combining reliability, flexibility, and cost-effectiveness across borders and within countries.'],
+ ['doc','Customs Brokerage','Faster, efficient, and compliant import and export customs clearance through ports, airports, and land borders.'],
+ ['wh','Contract Logistics','End-to-end contract logistics services designed to integrate seamlessly with your business processes.'],
+ ['lead','Lead Logistics','Integrated lead logistics solutions simplifying complex supply chains through centralized coordination and visibility.'],
+ ['proj','Project Cargo','End-to-end project cargo solutions for large, heavy, high-value, or critical equipment requiring specialized handling.'],
+ ['ins','Cargo Insurance','Comprehensive cargo insurance services protecting your shipments against unforeseen risks across air, sea, and land.']
 ];
-document.getElementById('svc').innerHTML=svc.map(([i,t,d])=>`<div><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('svc').innerHTML=svc.map(([i,t,d],k)=>`<div class="rv" style="--i:${k%4}"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><a href="#quote" data-mode="${t}">Get a quote \u00bb</a></div>`).join('');
+const indI={auto:'<circle cx="14" cy="34" r="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="36" cy="34" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 32v-8l6-10h20l8 10h6v8" fill="none" stroke="currentColor" stroke-width="3"/>',fmcg:'<path d="M10 16h28l-3 26H13z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 16v-4a7 7 0 0114 0v4" fill="none" stroke="currentColor" stroke-width="3"/>',fash:'<path d="M24 8a4 4 0 114 4c-2 0-4 1-4 3v2L6 30v4h36v-4L24 17" fill="none" stroke="currentColor" stroke-width="3"/>',health:'<rect x="6" y="6" width="36" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14v20M14 24h20" stroke="currentColor" stroke-width="5"/>',ind:'<path d="M4 42V22l10 6v-6l10 6v-6l10 6V6h8v36z" fill="none" stroke="currentColor" stroke-width="3"/>',per:'<path d="M24 4v40M6 14l36 20M6 34l36-20" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="currentColor"/>',ren:'<circle cx="24" cy="18" r="3" fill="currentColor"/><path d="M24 21v23M24 18L13 6M24 18l15-4M24 18l-4 15" stroke="currentColor" stroke-width="3"/>'};
+document.getElementById('inds').innerHTML=[['auto','Automotive & Agricultural'],['fmcg','FMCG & Consumer Goods'],['fash','Fashion & Lifestyle'],['health','Healthcare'],['ind','Industrial'],['per','Perishables'],['ren','Renewables']].map(([k,t],i)=>`<a class="rv" style="--i:${i%4}" href="#quote"><svg viewBox="0 0 48 48" aria-hidden="true">${indI[k]}</svg><b>${t.replace('&','&amp;')}</b><small>Explore \u2192</small></a>`).join('');
 const steps=[['Booking','Route, price and space confirmed in writing.'],['Pickup','Collected from the factory or supplier on the agreed day.'],['Customs','Export or import documents filed and cleared.'],['Port and loading','Container stuffed, sealed and loaded, or cargo tendered to the airline.'],['In transit','Tracked to the destination port or airport.'],['Delivered','Cleared at destination and delivered to the door.']];
 document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
 const gw=[['Sea','Chattogram Port','The country\u2019s main seaport, handling most of its container trade.'],['Sea','Mongla Port','Seaport in the southwest, an alternative for Khulna and nearby districts.'],['Land','Benapole Land Port','The busiest road crossing for trade with India.'],['Air','Hazrat Shahjalal Airport','Air cargo hub in Dhaka for urgent and high-value shipments.'],['Rail','Kamalapur ICD, Dhaka','Inland container depot linked by rail to Chattogram.']];
 document.getElementById('gl').innerHTML=gw.map(([m,t,d])=>`<li><em>${m}</em><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 document.getElementById('ind').innerHTML=['Ready-made garments','Knitwear and textiles','Leather and footwear','Jute and jute goods','Frozen fish and food','Pharmaceuticals','Machinery imports','Raw materials and yarn','E-commerce parcels'].map(x=>`<span>${x}</span>`).join('');
+/* reveal sections as they scroll into view */
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
+/* product links pick the matching mode in the quote form */
+document.querySelectorAll('[data-mode]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('f-mode'),t=a.dataset.mode.toLowerCase();[...m.options].forEach((o,i)=>{if(o.text.toLowerCase()===t)m.selectedIndex=i})}));
+/* shipment tracking request: opens an email to the operations team with the reference filled in */
+document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();const r=document.getElementById('t-ref'),v=r.value.trim(),o=document.getElementById('t-ok');
+  if(!v){o.textContent='Please enter your B/L, AWB, container number or Rapido reference.';o.style.color='#e8431f';r.focus();return}
+  o.style.color='';o.textContent='Opening your email app with the tracking request for '+v+'. We reply with the latest status within working hours.';
+  location.href='mailto:info@rapido-logistics.com?subject='+encodeURIComponent('Track shipment '+v)+'&body='+encodeURIComponent('Hello Rapido team,\n\nPlease send me the latest status of shipment '+v+'.\n\nThank you.')});
 /* where quote requests are delivered */
 const QUOTE_TO='mozib.mosaeb@gmail.com';
 /* EmailJS (emailjs.com): instant delivery with Rapido's branded email design. Fill in all three; until then FormSubmit is used. */
