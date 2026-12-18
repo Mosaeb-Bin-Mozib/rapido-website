@@ -143,6 +143,7 @@ form .w{grid-column:1/-1}
 input,select,textarea{font:16px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:0;padding:12px 14px;min-height:48px;width:100%}
 textarea{min-height:110px;resize:vertical}
 form .btn{justify-self:start;min-height:50px;padding:0 30px}
+form .btn:disabled{opacity:.6;cursor:progress}
 #ok{grid-column:1/-1;margin:0;font-size:15px;color:#9fe3b4;min-height:1.5em}
 .note{font-size:13px;color:#7c838d;margin-top:14px}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
@@ -287,7 +288,8 @@ footer a{text-decoration:none}
       <label>From<input id="f-from" name="from" placeholder="City or port"></label>
       <label>To<input id="f-to" name="to" placeholder="City or port"></label>
       <label class="w">What are you shipping?<textarea id="f-msg" name="msg" placeholder="Goods, weight or volume, number of containers, ready date"></textarea></label>
-      <button class="btn" type="submit">Request quote</button>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn" type="submit" id="qbtn">Request quote</button>
       <p id="ok" role="status"></p>
     </form>
   </div>
@@ -330,11 +332,23 @@ document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><b>${t}</b><s
 const gw=[['Sea','Chattogram Port','The country\u2019s main seaport, handling most of its container trade.'],['Sea','Mongla Port','Seaport in the southwest, an alternative for Khulna and nearby districts.'],['Land','Benapole Land Port','The busiest road crossing for trade with India.'],['Air','Hazrat Shahjalal Airport','Air cargo hub in Dhaka for urgent and high-value shipments.'],['Rail','Kamalapur ICD, Dhaka','Inland container depot linked by rail to Chattogram.']];
 document.getElementById('gl').innerHTML=gw.map(([m,t,d])=>`<li><em>${m}</em><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 document.getElementById('ind').innerHTML=['Ready-made garments','Knitwear and textiles','Leather and footwear','Jute and jute goods','Frozen fish and food','Pharmaceuticals','Machinery imports','Raw materials and yarn','E-commerce parcels'].map(x=>`<span>${x}</span>`).join('');
+/* where quote requests are delivered */
+const QUOTE_TO='mozib.mosaeb@gmail.com';
 const qf=document.getElementById('qf'),ok=document.getElementById('ok');
 qf.addEventListener('submit',e=>{e.preventDefault();
   const n=document.getElementById('f-name'),m=document.getElementById('f-mail');
   if(!n.value.trim()||!/^\S+@\S+\.\S+$/.test(m.value)){ok.style.color='#ffb4a8';ok.textContent='Please add your name and a valid email.';return}
-  ok.style.color='#9fe3b4';ok.textContent='Thank you, '+n.value.trim()+'. This preview form is not connected yet, so nothing was sent.';qf.reset()});
+  /* quote requests are emailed to Rapido through FormSubmit (formsubmit.co) */
+  if(qf.elements._honey.value)return;
+  const btn=document.getElementById('qbtn'),fd=new FormData(qf),g=k=>(fd.get(k)||'').toString().trim();
+  const body={_subject:'New quote request from '+g('name')+(g('company')?' ('+g('company')+')':''),_template:'table',_captcha:'false',_replyto:g('email'),
+    Name:g('name'),Company:g('company')||'-',Email:g('email'),Phone:g('tel')||'-',Shipment:g('dir'),Mode:g('mode'),From:g('from')||'-',To:g('to')||'-',Details:g('msg')||'-'};
+  btn.disabled=true;btn.textContent='Sending…';ok.style.color='#cfe0ff';ok.textContent='Sending your request…';
+  fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+    .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'send failed')}))
+    .then(()=>{ok.style.color='#9fe3b4';ok.textContent='Thank you, '+g('name')+'. Your request has been sent. We will reply to '+g('email')+' soon.';qf.reset()})
+    .catch(()=>{ok.style.color='#ffb4a8';ok.innerHTML='Sorry, your request could not be sent just now. Please try again, or email us at <a style="color:inherit" href="mailto:'+QUOTE_TO+'">'+QUOTE_TO+'</a>.'})
+    .finally(()=>{btn.disabled=false;btn.textContent='Request quote'})});
 const nav=document.getElementById('nav'),story=document.getElementById('story');
 const nf=()=>nav.classList.toggle('on',story.getBoundingClientRect().bottom<80);addEventListener('scroll',nf,{passive:true});nf();
 }
