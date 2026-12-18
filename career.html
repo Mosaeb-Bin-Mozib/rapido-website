@@ -492,6 +492,56 @@ footer .wrap.fg h4:after{transition:width .7s cubic-bezier(.22,.61,.36,1)}
 @media(max-width:640px){.whys,.cults,.f2{grid-template-columns:1fr}.deps{grid-template-columns:1fr 1fr}.dep{min-height:150px;padding:20px 18px}.dep h3{font-size:16px}.dep .go{display:none}.empty{grid-template-columns:1fr;padding:30px 24px;text-align:center}.radar{margin:0 auto}.stack{transform:scale(.7);transform-origin:100% 0;right:24px;top:24px}.talent{padding:28px;min-height:380px}.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.chero *,.chero *:before,.chero *:after,.radar *,.stack i{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.path .trail{stroke-dashoffset:0}}
 
+/* CV form, polished */
+.cvf{position:relative;border-top:4px solid transparent;border-image:linear-gradient(90deg,#f7a21b,#f26522,#e8431f) 1;padding:clamp(24px,3vw,40px) clamp(20px,3vw,40px) clamp(26px,3vw,40px)}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.fh b{display:block;font:650 22px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;color:var(--ink)}
+.fh small{color:var(--mute);font-size:13.5px}.fh em{font-style:normal;color:#f26522;font-weight:700}
+.meter{display:flex;align-items:center;gap:10px;min-width:150px;font:700 13px Saira,sans-serif;font-stretch:112.5%;color:#f26522}
+.meter i{flex:1;height:6px;border-radius:6px;background:#edf1f6;overflow:hidden}.meter s{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#f7a21b,#f26522,#e8431f);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.fs{border:0;margin:0 0 22px;padding:0;min-width:0}
+.fs legend{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:0;font:650 14px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.fs legend span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff4ec;color:#f26522;font-size:12px;border:1px solid #ffd9c2;transition:background .4s,color .4s}
+.fs.ok legend span{background:var(--og);color:#fff;border-color:transparent}
+.fx{display:flex;flex-direction:column;gap:7px;min-width:0}.fx.full{grid-column:1/-1}
+.fxl{font:600 12px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.fxl b{color:#f26522}.fxl i{font-style:normal;text-transform:none;letter-spacing:0;font:400 12px Inter,sans-serif;color:#9aa4b2;margin-left:4px}
+.ip{position:relative;display:block}
+.ip>svg{position:absolute;left:14px;top:50%;width:19px;height:19px;margin-top:-9.5px;color:#9aa4b2;pointer-events:none;transition:color .25s,transform .3s}
+.ip.ta>svg{top:16px;margin-top:0}
+.ip input,.ip select,.ip textarea{width:100%;min-height:52px;padding:14px 14px 14px 44px;border:1.5px solid #e1e6ee;border-radius:10px;background:#f8fafc;color:var(--ink);font:400 15px Inter,sans-serif;transition:border-color .25s,box-shadow .25s,background .25s;appearance:none}
+.ip select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f26522' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:11px;padding-right:40px;cursor:pointer}
+.ip textarea{resize:vertical;min-height:120px;line-height:1.55}
+.ip input:hover,.ip select:hover,.ip textarea:hover{border-color:#cdd5e1}
+.ip input:focus,.ip select:focus,.ip textarea:focus{outline:none;border-color:#f26522;background:#fff;box-shadow:0 0 0 4px rgba(242,101,34,.13),0 10px 24px -14px rgba(242,101,34,.6)}
+.ip:focus-within>svg{color:#f26522;transform:scale(1.08)}
+.ip .bad{border-color:#d93025!important;box-shadow:0 0 0 4px rgba(217,48,37,.12)!important;animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.ip input.good,.ip select.good{border-color:#bfe3cd;background-image:none;padding-right:40px}
+.ip:has(.good)::after{content:"";position:absolute;right:16px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid #1e9e5a;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ip:has(select.good)::after{right:38px}
+.cnt{align-self:flex-end;font-size:12px;color:#9aa4b2}
+.drop .dz{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:30px 20px;border:2px dashed #d3dbe6;border-radius:12px;background:linear-gradient(180deg,#fbfcfe,#f4f7fb)}
+.drop .dz em{font-size:15.5px;color:var(--ink)}.drop .dz small{font-size:12.5px;color:#9aa4b2}
+.upi{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff4ec;color:#f26522;transition:transform .4s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s}
+.upi svg{width:26px;height:26px}
+.drop:hover .upi,.drop.over .upi{transform:translateY(-4px);background:var(--og);color:#fff}
+.drop:hover .upi svg,.drop.over .upi svg{animation:upb 1s ease-in-out infinite}
+@keyframes upb{50%{transform:translateY(-3px)}}
+.drop.over .dz{border-color:#f26522;background:#fff6f1;transform:scale(1.01)}
+.drop.has .dz{border-style:solid;border-color:#9fd8b6;background:#f1faf5}.drop.has .upi{background:#1e9e5a;color:#fff}
+.drop .dz{transition:border-color .25s,background .25s,transform .25s}
+.cb{position:relative;align-items:flex-start;padding:14px 16px;border-radius:10px;background:#f8fafc;border:1px solid #e9edf3}
+.cb input{position:absolute;opacity:0;width:20px;height:20px;margin:0}
+.cb .box{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:2px solid #c4cdda;background:#fff;color:#fff;transition:background .25s,border-color .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cb .box svg{width:14px;height:14px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cb input:checked+.box{background:var(--og);border-color:transparent;transform:scale(1.06)}.cb input:checked+.box svg{transform:scale(1)}
+.cb input:focus-visible+.box{outline:3px solid rgba(242,101,34,.4);outline-offset:2px}
+.sub{position:relative;overflow:hidden;min-height:58px!important;border-radius:10px;font-size:15px!important;letter-spacing:.06em}
+.sub:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-130%);animation:shine 4.5s ease-in-out 1.5s infinite}
+.sub svg{transition:transform .3s}.sub:hover svg{transform:translateX(5px)}
+.cvf .f2{gap:16px 18px;align-items:end}
+@media(max-width:640px){.fh{flex-direction:column;align-items:flex-start}.meter{width:100%}}
+
 </style>
 </head>
 <body>
@@ -638,22 +688,27 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
     </div>
     <div class="rv" style="--i:1">
       <form class="cvf" id="cvf" novalidate>
-        <div class="f2">
-          <label class="fl"><span>Full Name <b>*</b></span><input id="c-name" name="full_name" type="text" placeholder="Your full name" autocomplete="name" required></label>
-          <label class="fl"><span>Email Address <b>*</b></span><input id="c-mail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required></label>
-          <label class="fl"><span>Mobile Number <b>*</b></span><input id="c-phone" name="phone" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel" required></label>
-          <label class="fl"><span>Preferred Department <b>*</b></span><select id="c-dep" name="department" required><option value="">Select a department</option><option>Sea Freight</option><option>Air Freight</option><option>Sales &amp; Marketing</option><option>Commercial &amp; Pricing</option><option>Customer Service</option><option>Customs Brokerage</option><option>Transport &amp; Logistics</option><option>Accounts &amp; Finance</option><option>Human Resources</option><option>Administration</option><option>IT &amp; Digital Support</option><option>Other</option></select></label>
-          <label class="fl"><span>Work Experience</span><select id="c-exp" name="experience"><option value="">Select experience</option><option>Fresher</option><option>Less than 1 year</option><option>1-3 years</option><option>3-5 years</option><option>More than 5 years</option></select></label>
-          <label class="fl"><span>Educational Qualification</span><input id="c-edu" name="education" type="text" placeholder="e.g. BBA, MBA, Bachelor's degree"></label>
-        </div>
-        <label class="fl drop" id="drop"><span>Upload CV / Resume (PDF, DOC or DOCX, max 5 MB) <b>*</b></span>
-          <input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
-          <span class="dz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><em id="c-cvn">Drag your CV here or <u>browse</u></em></span></label>
-        <label class="fl"><span>Cover Note (Optional)</span><textarea id="c-note" name="cover_note" rows="4" placeholder="Briefly introduce yourself and your relevant experience."></textarea></label>
-        <label class="cb"><input id="c-ok" type="checkbox" required><span>I confirm that the information provided is accurate and acknowledge that my information will be handled in accordance with the company's recruitment privacy notice.</span></label>
+        <div class="fh"><div><b>Application form</b><small>Fields marked <em>*</em> are required</small></div><div class="meter" aria-hidden="true"><span id="c-pct">0%</span><i><s id="c-bar"></s></i></div></div>
+        <fieldset class="fs"><legend><span>01</span>Personal details</legend><div class="f2">
+          <label class="fx full"><span class="fxl">Full Name <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><input id="c-name" name="full_name" type="text" placeholder="Your full name" autocomplete="name" required></span></label>
+          <label class="fx"><span class="fxl">Email Address <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="c-mail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required></span></label>
+          <label class="fx"><span class="fxl">Mobile Number <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><input id="c-phone" name="phone" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel" required></span></label>
+        </div></fieldset>
+        <fieldset class="fs"><legend><span>02</span>Your profile</legend><div class="f2">
+          <label class="fx full"><span class="fxl">Preferred Department <b>*</b></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg><select id="c-dep" name="department" required><option value="">Select a department</option><option>Sea Freight</option><option>Air Freight</option><option>Sales &amp; Marketing</option><option>Commercial &amp; Pricing</option><option>Customer Service</option><option>Customs Brokerage</option><option>Transport &amp; Logistics</option><option>Accounts &amp; Finance</option><option>Human Resources</option><option>Administration</option><option>IT &amp; Digital Support</option><option>Other</option></select></span></label>
+          <label class="fx"><span class="fxl">Work Experience <i>Optional</i></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><select id="c-exp" name="experience"><option value="">Select experience</option><option>Fresher</option><option>Less than 1 year</option><option>1-3 years</option><option>3-5 years</option><option>More than 5 years</option></select></span></label>
+          <label class="fx"><span class="fxl">Educational Qualification <i>Optional</i></span><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg><input id="c-edu" name="education" type="text" placeholder="e.g. BBA, MBA, Bachelor&#39;s degree"></span></label>
+        </div></fieldset>
+        <fieldset class="fs"><legend><span>03</span>CV &amp; cover note</legend>
+          <label class="fl drop" id="drop"><span class="fxl">Upload CV / Resume (PDF, DOC or DOCX, max 5 MB) <b>*</b></span>
+            <input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+            <span class="dz"><span class="upi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></span><em id="c-cvn">Drag your CV here or <u>browse</u></em><small>PDF · DOC · DOCX — up to 5 MB</small></span></label>
+          <label class="fx full"><span class="fxl">Cover Note <i>Optional</i></span><span class="ip ta"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><textarea id="c-note" name="cover_note" rows="4" maxlength="1200" placeholder="Briefly introduce yourself and your relevant experience."></textarea></span><span class="cnt"><span id="c-cnt">0</span>/1200</span></label>
+        </fieldset>
+        <label class="cb"><input id="c-ok" type="checkbox" required><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>I confirm that the information provided is accurate and acknowledge that my information will be handled in accordance with the company's recruitment privacy notice.</span></label>
         <input class="hp" type="text" name="hp_check" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="err" id="c-err" role="alert"></p>
-        <button class="btn" type="submit" id="c-go"><span>Submit application</span> <svg width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg></button>
+        <button class="btn sub" type="submit" id="c-go"><span>Submit application</span> <svg width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg></button>
       </form>
       <div class="done" id="c-done" hidden tabindex="-1">
         <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -747,6 +802,15 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
    +'<tr><td style="padding:26px 32px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'+row('Full name',d.name)+row('Email',d.email)+row('Mobile',d.phone)+row('Preferred department',d.dep)+row('Work experience',d.exp)+row('Education',d.edu)+row('CV file',d.file)+row('Cover note',d.note)+row('Submitted',d.at)+'</table></td></tr>'
    +'<tr><td style="padding:18px 32px 30px"><a href="mailto:'+escH(d.email)+'?subject='+encodeURIComponent('Your application to Rapido Logistics ('+d.ref+')')+'" style="display:inline-block;background:#f26522;background-image:linear-gradient(100deg,#f7a21b,#f26522 55%,#e8431f);color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:14px 26px">Reply to '+escH(d.name.split(' ')[0])+'</a><p style="margin:18px 0 0;color:#6b7686;font-size:13px">The applicant was asked to email the CV file to '+TO+' with the reference '+escH(d.ref)+' in the subject.</p></td></tr>'
    +'<tr><td style="background:#03122d;padding:18px 32px;color:#8492a8;font-size:12px">Rapido Logistics Limited · Motion without borders · Sent from the Career page</td></tr></table></td></tr></table></div>';
+
+  /* form progress meter, ticks and counter */
+  const req=['c-name','c-mail','c-phone','c-dep'].map($),opt=['c-exp','c-edu'].map($),bar=$('c-bar'),pct=$('c-pct'),fsets=[...f.querySelectorAll('.fs')];
+  const valid=el=>el.id==='c-mail'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()):el.id==='c-phone'?/^\+?[0-9 ()-]{7,}$/.test(el.value.trim()):!!el.value.trim();
+  const meter=()=>{let n=0;req.forEach(el=>{const v=valid(el);el.classList.toggle('good',v);if(v)n++});opt.forEach(el=>el.classList.toggle('good',!!el.value.trim()));
+    const cvok=fileOk(),ck=$('c-ok').checked;n+=cvok?1:0;n+=ck?1:0;const p=Math.round(n/6*100);bar.style.width=p+'%';pct.textContent=p+'%';
+    fsets[0].classList.toggle('ok',valid(req[0])&&valid(req[1])&&valid(req[2]));fsets[1].classList.toggle('ok',valid(req[3]));fsets[2].classList.toggle('ok',cvok)};
+  f.addEventListener('input',meter);f.addEventListener('change',meter);meter();
+  $('c-note').addEventListener('input',e=>{$('c-cnt').textContent=e.target.value.length});
   f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
     if(f.hp_check.value)return;
     const need=[['c-name','your full name'],['c-mail','your email address'],['c-phone','your mobile number'],['c-dep','a preferred department']];
