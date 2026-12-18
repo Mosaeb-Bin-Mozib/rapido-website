@@ -641,8 +641,8 @@ try{
     r.addColorStop(0,'rgba(80,150,255,0)');r.addColorStop(.74,'rgba(80,150,255,0)');r.addColorStop(.775,'rgba(120,180,255,.75)');r.addColorStop(.81,'rgba(70,140,255,.32)');r.addColorStop(.9,'rgba(40,100,230,.08)');r.addColorStop(1,'rgba(40,100,230,0)');g.fillStyle=r;g.fillRect(0,0,512,512);return new THREE.CanvasTexture(c)})(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
   const AS=1.5*2/.775;atm.scale.set(AS,AS,1);atm.renderOrder=-1;scene.add(atm);
   const ll=(la,lo,r=1.5)=>{const p=(90-la)*Math.PI/180,t=(lo+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t))};
-  const home=[['Dhaka · Head office',23.81,90.41,1],['Chattogram',22.34,91.83,0],['Mongla',22.47,89.6,0]];
-  const hubs=[['Singapore',1.35,103.82],['Shanghai',31.23,121.47],['Dubai',25.2,55.27],['Rotterdam',51.92,4.48],['Colombo',6.93,79.85],['New York',40.71,-74.0]];
+  const home=[['Bangladesh · Head office',23.81,90.41,1],['Chattogram',22.34,91.83,0],['Mongla',22.47,89.6,0]];
+  const hubs=[['Singapore',1.35,103.82],['China',31.23,121.47],['UAE',25.2,55.27],['Netherlands',51.92,4.48],['Sri Lanka',6.93,79.85],['USA',40.71,-74.0]];
   const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,230,180,1)');r.addColorStop(.25,'rgba(247,162,27,.9)');r.addColorStop(1,'rgba(242,101,34,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
   const spr=(s)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));m.scale.set(s,s,1);return m};
   const tags=[];
