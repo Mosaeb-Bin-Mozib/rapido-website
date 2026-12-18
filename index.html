@@ -191,16 +191,68 @@ form .btn:disabled{opacity:.6;cursor:progress}
 .vals2{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
 .vals2 span{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:var(--card);border:1px solid var(--line);font:600 14px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}
 .vals2 span svg{color:#f26522}
-.offs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.offs2 article{background:var(--card);border:1px solid var(--line);padding:30px 26px;display:flex;flex-direction:column;gap:12px;transition:transform .35s,box-shadow .35s}
-.offs2 article:hover{transform:translateY(-5px);box-shadow:0 22px 40px -26px rgba(2,40,86,.5)}
-.offs2 small{font:600 12px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.1em;text-transform:uppercase;color:#f26522}
-.offs2 h3{font-size:22px}
-.offs2 address{font-style:normal;color:var(--mute);font-size:15px;line-height:1.6}
-.offs2 .ct{display:grid;gap:6px;font-size:14.5px;font-weight:600}
-.offs2 .ct a{text-decoration:none}.offs2 .ct a:hover{color:#f26522}
-.offs2 .dir{margin-top:auto;padding-top:8px;font:600 12.5px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.06em;text-transform:uppercase;color:#f26522;text-decoration:none}
-@media(max-width:900px){.offs2{grid-template-columns:1fr}}
+#offices{position:relative;overflow:hidden;color-scheme:dark;background:radial-gradient(80% 60% at 20% 30%,#12386e 0%,transparent 70%),radial-gradient(60% 50% at 90% 90%,rgba(242,101,34,.14),transparent 70%),linear-gradient(160deg,#0b2550,#061631 70%);color:#eef2f8}
+#offices .ofx-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(143,179,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,179,232,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 70% at 40% 50%,#000,transparent);-webkit-mask-image:radial-gradient(70% 70% at 40% 50%,#000,transparent);pointer-events:none}
+#offices .wrap{position:relative}
+#offices h2 span{color:#8fa3c4}#offices .head p{color:#a9b9d2}
+.ofx{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mapw{position:relative}
+.bdmap{width:100%;height:auto;max-height:640px;overflow:visible}
+.bdmap .land{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.bdmap .dots{filter:none}
+.bdmap .edge{stroke:#5e8fd6;stroke-width:1.6;stroke-opacity:.8;stroke-dasharray:2400;stroke-dashoffset:2400;transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1)}
+.mapw.in .edge{stroke-dashoffset:0}
+.bdmap .rivers path{fill:none;stroke:#4f86d9;stroke-opacity:.45;stroke-width:1.6;stroke-linecap:round}
+.bdmap .bay text{font:600 11px Saira,sans-serif;letter-spacing:.3em;fill:#6f8fbf}
+.bdmap .route{fill:none;stroke:rgba(247,162,27,.25);stroke-width:2}
+.bdmap .flow{fill:none;stroke:url(#bdo);stroke-width:2.6;stroke-dasharray:8 10;animation:bdflow 1.4s linear infinite}
+@keyframes bdflow{to{stroke-dashoffset:-36}}
+.bdmap .cargo{fill:#ffd28a;filter:drop-shadow(0 0 6px #f7a21b)}
+.pin{cursor:pointer}
+.pin .dot{fill:#f26522;stroke:#fff;stroke-width:2.5;transition:r .3s}
+.pin .halo{fill:#f26522;opacity:0;transition:opacity .4s}
+.pin .ring{fill:none;stroke:#f7a21b;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:bdring 2.4s ease-out infinite}
+.pin .ring.r2{animation-delay:1.2s}
+@keyframes bdring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.6)}}
+.pin text{font:700 14px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.08em;fill:#fff;paint-order:stroke;stroke:#061631;stroke-width:4px;transition:fill .3s}
+.pin text.sub{font:500 11.5px Inter,sans-serif;letter-spacing:.02em;fill:#a9b9d2}
+.pin.on .halo{opacity:.55}.pin.on .dot{fill:#f7a21b}.pin.on text:not(.sub){fill:#f7a21b}
+.mapleg{display:flex;gap:22px;margin-top:6px;font-size:13px;color:#a9b9d2}
+.mapleg span{display:inline-flex;align-items:center;gap:8px}
+.mapleg .lg1{width:10px;height:10px;border-radius:50%;background:#f26522;box-shadow:0 0 0 3px rgba(242,101,34,.25)}
+.mapleg .lg2{width:22px;height:2px;background:repeating-linear-gradient(90deg,#f7a21b 0 6px,transparent 6px 10px)}
+.ocs{display:grid;gap:14px}
+.oc{position:relative;padding:22px 24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px);cursor:pointer;outline:none;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.1,1),border-color .35s,background .35s,box-shadow .45s}
+.oc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--og);transform:scaleY(0);transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.oc:after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,80%) var(--my,0%),rgba(247,162,27,.12),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.oc:hover:after,.oc.on:after{opacity:1}
+.oc.on{border-color:rgba(247,162,27,.45);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));box-shadow:0 24px 50px -28px rgba(0,0,0,.8),0 0 0 1px rgba(247,162,27,.15) inset;transform:translateX(-6px)}
+.oc.on:before{transform:scaleY(1)}
+.oc:focus-visible{outline:2px solid #f7a21b;outline-offset:3px}
+.oh{display:flex;align-items:center;gap:14px}
+.oi{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--og);color:#fff;box-shadow:0 10px 22px -10px rgba(242,101,34,.9);transition:transform .45s}
+.oi svg{width:24px;height:24px}
+.oc.on .oi{transform:rotate(-6deg) scale(1.06)}
+.oh small{display:block;font:600 11.5px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.12em;text-transform:uppercase;color:#f7a21b}
+.oh h3{font-size:22px;color:#fff;margin-top:2px}
+.onum{margin-left:auto;font:700 30px Saira,sans-serif;font-stretch:112.5%;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)}
+.oc address{font-style:normal;color:#b9c6da;font-size:15px;line-height:1.6;margin:14px 0 0}
+.oct,.oa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.1,1),opacity .4s;opacity:0}
+.oct>*,.oa>*{min-height:0}
+.oc.on .oct,.oc.on .oa{grid-template-rows:1fr;opacity:1}
+.oct{display:flex;flex-wrap:wrap;gap:8px;max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.1,1),opacity .4s,margin .4s}
+.oa{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.1,1),opacity .4s,margin .4s}
+.oc.on .oct{max-height:200px;margin-top:16px}
+.oc.on .oa{max-height:80px;margin-top:16px}
+.oct a{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:600;color:#fff;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
+.oct a:hover{background:rgba(242,101,34,.18);border-color:rgba(247,162,27,.5);transform:translateY(-2px)}
+.oct svg{width:16px;height:16px;fill:none;stroke:#f7a21b;stroke-width:2}
+.odir{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:var(--og);color:#fff;text-decoration:none;font:600 13px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 24px -12px rgba(242,101,34,.9);transition:transform .25s}
+.odir:hover{transform:translateY(-2px)}.odir span{transition:transform .25s}.odir:hover span{transform:translate(3px,-3px)}
+.ocp{padding:10px 16px;background:transparent;border:1px solid rgba(255,255,255,.25);color:#dfe6f2;font:600 12.5px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:border-color .25s,color .25s}
+.ocp:hover{border-color:#f7a21b;color:#f7a21b}
+@media(max-width:900px){.ofx{grid-template-columns:minmax(0,1fr)}.mapw{max-width:440px;margin:0 auto;width:100%}.oc.on{transform:none}}
+@media(prefers-reduced-motion:reduce){.bdmap .flow,.pin .ring{animation:none}.bdmap .edge{stroke-dashoffset:0;transition:none}}
 .trk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 56px;align-items:center}
 .trk form{display:flex;gap:10px;grid-template-columns:none}
 .trk input{flex:1;min-height:52px;padding:0 16px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:15.5px}
@@ -371,19 +423,68 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="band" id="offices" style="background:var(--card)">
+<section class="band" id="offices">
+  <div class="ofx-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="head"><div><p class="kick">Bangladesh network</p><h2><span>Our presence</span>in Bangladesh</h2></div><p>A head office in Dhaka and port offices at both of the country's seaports, so your cargo always has a Rapido team close by.</p></div>
-    <div class="offs2">
-      <article class="rv" style="--i:0"><small>Head office</small><h3>Head Office, Dhaka</h3><address>House # 05, Road # 01, Main Road, Pallabi, Mirpur-12, Dhaka-1216, Bangladesh.</address>
-        <div class="ct"><a href="mailto:info@rapido-logistics.com">info@rapido-logistics.com</a><a href="tel:+8801347581481">+880 1347-581481</a><a href="tel:+8801711744975">+880 1711-744975</a></div>
-        <a class="dir" href="https://www.google.com/maps/search/?api=1&query=House+%23+05%2C+Road+%23+01%2C+Main+Road%2C+Pallabi%2C+Mirpur-12%2C+Dhaka-1216%2C+Bangladesh." target="_blank" rel="noopener">Get directions ↗</a></article>
-      <article class="rv" style="--i:1"><small>Port office</small><h3>Chattogram Office</h3><address>Amin Bhaban, 1202, Gosaildanga, Bondor, Chattogram-4100, Bangladesh.</address>
-        <div class="ct"><a href="mailto:info@rapido-logistics.com">info@rapido-logistics.com</a><a href="tel:+8801347581481">+880 1347-581481</a><a href="tel:+8801711744975">+880 1711-744975</a></div>
-        <a class="dir" href="https://www.google.com/maps/search/?api=1&query=Amin+Bhaban%2C+1202%2C+Gosaildanga%2C+Bondor%2C+Chattogram-4100%2C+Bangladesh." target="_blank" rel="noopener">Get directions ↗</a></article>
-      <article class="rv" style="--i:2"><small>Port office</small><h3>Mongla Office</h3><address>House # 0, River Side Road, Mongla, Bagherhat, Bangladesh.</address>
-        <div class="ct"><a href="mailto:info@rapido-logistics.com">info@rapido-logistics.com</a><a href="tel:+8801347581481">+880 1347-581481</a><a href="tel:+8801711744975">+880 1711-744975</a></div>
-        <a class="dir" href="https://www.google.com/maps/search/?api=1&query=House+%23+0%2C+River+Side+Road%2C+Mongla%2C+Bagherhat%2C+Bangladesh." target="_blank" rel="noopener">Get directions ↗</a></article>
+    <div class="head rv"><div><p class="kick">Bangladesh network</p><h2><span>Our presence</span>in Bangladesh</h2></div><p>A head office in Dhaka and port offices at both of the country's seaports, so your cargo always has a Rapido team close by.</p></div>
+    <div class="ofx">
+      <div class="mapw rv">
+      <svg class="bdmap" viewBox="0 0 520 620" role="img" aria-label="Map of Bangladesh showing Rapido's head office in Dhaka and port offices in Chattogram and Mongla">
+        <defs>
+          <linearGradient id="bdf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16407a"/><stop offset="1" stop-color="#0a2550"/></linearGradient>
+          <linearGradient id="bdo" x1="0" x2="1"><stop offset="0" stop-color="#f7a21b"/><stop offset=".55" stop-color="#f26522"/><stop offset="1" stop-color="#e8431f"/></linearGradient>
+          <pattern id="bdd" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#8fb3e8" fill-opacity=".22"/></pattern>
+          <filter id="bdg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <g class="bay"><path d="M60 520 Q260 600 520 560 L520 620 L0 620 L0 540Z" fill="#0b2a55" opacity=".5"/><text x="250" y="600" text-anchor="middle">BAY OF BENGAL</text></g>
+        <path class="land" d="M28.0 35.0 L70.0 20.0 L120.0 55.0 L200.0 80.0 L205.0 150.0 L280.0 160.0 L370.0 160.0 L460.0 175.0 L480.0 205.0 L440.0 240.0 L410.0 265.0 L380.0 270.0 L350.0 290.0 L335.0 340.0 L355.0 380.0 L380.0 385.0 L400.0 340.0 L420.0 320.0 L450.0 330.0 L480.0 430.0 L460.0 540.0 L450.0 605.0 L420.0 560.0 L400.0 470.0 L370.0 430.0 L320.0 405.0 L280.0 460.0 L250.0 490.0 L210.0 485.0 L170.0 500.0 L120.0 510.0 L110.0 480.0 L120.0 420.0 L105.0 360.0 L80.0 320.0 L90.0 260.0 L30.0 230.0 L40.0 160.0 L100.0 130.0 L70.0 90.0 L30.0 60.0 Z" fill="url(#bdf)"/>
+        <path class="land dots" d="M28.0 35.0 L70.0 20.0 L120.0 55.0 L200.0 80.0 L205.0 150.0 L280.0 160.0 L370.0 160.0 L460.0 175.0 L480.0 205.0 L440.0 240.0 L410.0 265.0 L380.0 270.0 L350.0 290.0 L335.0 340.0 L355.0 380.0 L380.0 385.0 L400.0 340.0 L420.0 320.0 L450.0 330.0 L480.0 430.0 L460.0 540.0 L450.0 605.0 L420.0 560.0 L400.0 470.0 L370.0 430.0 L320.0 405.0 L280.0 460.0 L250.0 490.0 L210.0 485.0 L170.0 500.0 L120.0 510.0 L110.0 480.0 L120.0 420.0 L105.0 360.0 L80.0 320.0 L90.0 260.0 L30.0 230.0 L40.0 160.0 L100.0 130.0 L70.0 90.0 L30.0 60.0 Z" fill="url(#bdd)"/>
+        <path class="edge" d="M28.0 35.0 L70.0 20.0 L120.0 55.0 L200.0 80.0 L205.0 150.0 L280.0 160.0 L370.0 160.0 L460.0 175.0 L480.0 205.0 L440.0 240.0 L410.0 265.0 L380.0 270.0 L350.0 290.0 L335.0 340.0 L355.0 380.0 L380.0 385.0 L400.0 340.0 L420.0 320.0 L450.0 330.0 L480.0 430.0 L460.0 540.0 L450.0 605.0 L420.0 560.0 L400.0 470.0 L370.0 430.0 L320.0 405.0 L280.0 460.0 L250.0 490.0 L210.0 485.0 L170.0 500.0 L120.0 510.0 L110.0 480.0 L120.0 420.0 L105.0 360.0 L80.0 320.0 L90.0 260.0 L30.0 230.0 L40.0 160.0 L100.0 130.0 L70.0 90.0 L30.0 60.0 Z" fill="none"/>
+        <g class="rivers"><path d="M120.0 80.0 L190.0 150.0 L195.0 240.0 L210.0 300.0 L250.0 340.0 L280.0 380.0 L300.0 420.0"/><path d="M30.0 200.0 L100.0 260.0 L180.0 290.0 L250.0 330.0"/><path d="M400.0 170.0 L340.0 220.0 L310.0 280.0 L280.0 350.0"/></g>
+        <path class="route" id="rt-c" d="M261.0 299.0 Q295.2 408.0 403.0 446.0"/><path class="route" id="rt-m" d="M261.0 299.0 Q254.0 386.2 180.0 433.0"/>
+        <path class="flow" d="M261.0 299.0 Q295.2 408.0 403.0 446.0"/><path class="flow" d="M261.0 299.0 Q254.0 386.2 180.0 433.0" style="animation-delay:-1.2s"/>
+        <circle r="4" class="cargo"><animateMotion dur="3.6s" repeatCount="indefinite" path="M261.0 299.0 Q295.2 408.0 403.0 446.0"/></circle>
+        <circle r="4" class="cargo"><animateMotion dur="3.1s" repeatCount="indefinite" begin="-1.4s" path="M261.0 299.0 Q254.0 386.2 180.0 433.0"/></circle>
+        <g class="pins">
+          <g class="pin" data-o="0" transform="translate(261.0 299.0)"><circle class="halo" r="26" filter="url(#bdg)"/><circle class="ring" r="9"/><circle class="ring r2" r="9"/><circle class="dot" r="9"/><text x="16" y="-12">DHAKA</text><text class="sub" x="16" y="3">Head office</text></g>
+          <g class="pin" data-o="1" transform="translate(403.0 446.0)"><circle class="halo" r="26" filter="url(#bdg)"/><circle class="ring" r="8"/><circle class="ring r2" r="8"/><circle class="dot" r="8"/><text x="16" y="-14">CHATTOGRAM</text><text class="sub" x="16" y="1">Port office</text></g>
+          <g class="pin" data-o="2" transform="translate(180.0 433.0)"><circle class="halo" r="26" filter="url(#bdg)"/><circle class="ring" r="8"/><circle class="ring r2" r="8"/><circle class="dot" r="8"/><text x="-14" y="22" text-anchor="end">MONGLA</text><text class="sub" x="-14" y="37" text-anchor="end">Port office</text></g>
+        </g>
+      </svg>
+        <div class="mapleg"><span><i class="lg1"></i>Office</span><span><i class="lg2"></i>Rapido route</span></div>
+      </div>
+      <div class="ocs">
+        <article class="oc rv on" data-o="0" tabindex="0" style="--i:0">
+          <div class="oh"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13h-6v-6h-4v6z"/></svg></span><div><small>Head office</small><h3>Dhaka</h3></div><span class="onum">01</span></div>
+          <address>House # 05, Road # 01, Main Road, Pallabi, Mirpur-12, Dhaka-1216, Bangladesh.</address>
+          <div class="oct">
+            <a href="mailto:info@rapido-logistics.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>info@rapido-logistics.com</a>
+            <a href="tel:+8801347581481"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>+880 1347-581481</a>
+            <a href="tel:+8801711744975"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>+880 1711-744975</a>
+          </div>
+          <div class="oa"><a class="odir" href="https://www.google.com/maps/search/?api=1&query=House+%23+05%2C+Road+%23+01%2C+Main+Road%2C+Pallabi%2C+Mirpur-12%2C+Dhaka-1216%2C+Bangladesh." target="_blank" rel="noopener">Get directions <span>↗</span></a><button type="button" class="ocp" data-copy="House # 05, Road # 01, Main Road, Pallabi, Mirpur-12, Dhaka-1216, Bangladesh.">Copy address</button></div>
+        </article>
+        <article class="oc rv" data-o="1" tabindex="0" style="--i:1">
+          <div class="oh"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 16h20l-3 5H5zM6 16V9h5v7M13 16V6h5v10"/></svg></span><div><small>Port office</small><h3>Chattogram</h3></div><span class="onum">02</span></div>
+          <address>Amin Bhaban, 1202, Gosaildanga, Bondor, Chattogram-4100, Bangladesh.</address>
+          <div class="oct">
+            <a href="mailto:info@rapido-logistics.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>info@rapido-logistics.com</a>
+            <a href="tel:+8801347581481"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>+880 1347-581481</a>
+            <a href="tel:+8801711744975"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>+880 1711-744975</a>
+          </div>
+          <div class="oa"><a class="odir" href="https://www.google.com/maps/search/?api=1&query=Amin+Bhaban%2C+1202%2C+Gosaildanga%2C+Bondor%2C+Chattogram-4100%2C+Bangladesh." target="_blank" rel="noopener">Get directions <span>↗</span></a><button type="button" class="ocp" data-copy="Amin Bhaban, 1202, Gosaildanga, Bondor, Chattogram-4100, Bangladesh.">Copy address</button></div>
+        </article>
+        <article class="oc rv" data-o="2" tabindex="0" style="--i:2">
+          <div class="oh"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0014 0M8 10h8"/></svg></span><div><small>Port office</small><h3>Mongla</h3></div><span class="onum">03</span></div>
+          <address>House # 0, River Side Road, Mongla, Bagherhat, Bangladesh.</address>
+          <div class="oct">
+            <a href="mailto:info@rapido-logistics.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>info@rapido-logistics.com</a>
+            <a href="tel:+8801347581481"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>+880 1347-581481</a>
+            <a href="tel:+8801711744975"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>+880 1711-744975</a>
+          </div>
+          <div class="oa"><a class="odir" href="https://www.google.com/maps/search/?api=1&query=House+%23+0%2C+River+Side+Road%2C+Mongla%2C+Bagherhat%2C+Bangladesh." target="_blank" rel="noopener">Get directions <span>↗</span></a><button type="button" class="ocp" data-copy="House # 0, River Side Road, Mongla, Bagherhat, Bangladesh.">Copy address</button></div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -478,6 +579,16 @@ document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><b>${t}</b><s
 const gw=[['Sea','Chattogram Port','The country\u2019s main seaport, handling most of its container trade.'],['Sea','Mongla Port','Seaport in the southwest, an alternative for Khulna and nearby districts.'],['Land','Benapole Land Port','The busiest road crossing for trade with India.'],['Air','Hazrat Shahjalal Airport','Air cargo hub in Dhaka for urgent and high-value shipments.'],['Rail','Kamalapur ICD, Dhaka','Inland container depot linked by rail to Chattogram.']];
 document.getElementById('gl').innerHTML=gw.map(([m,t,d])=>`<li><em>${m}</em><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 document.getElementById('ind').innerHTML=['Ready-made garments','Knitwear and textiles','Leather and footwear','Jute and jute goods','Frozen fish and food','Pharmaceuticals','Machinery imports','Raw materials and yarn','E-commerce parcels'].map(x=>`<span>${x}</span>`).join('');
+/* offices: map pins and cards highlight each other; cycles gently until the visitor takes over */
+{const cards=[...document.querySelectorAll('.oc')],pins=[...document.querySelectorAll('.pin')];let cur=0,auto=true,tm=null;
+ const set=k=>{cur=k;cards.forEach((c,i)=>c.classList.toggle('on',i===k));pins.forEach((p,i)=>p.classList.toggle('on',i===k))};
+ const stop=()=>{auto=false;clearInterval(tm)};
+ cards.forEach((c,i)=>{c.addEventListener('mouseenter',()=>{stop();set(i)});c.addEventListener('click',e=>{if(!e.target.closest('a,button')){stop();set(i)}});c.addEventListener('focus',()=>{stop();set(i)});
+   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')})});
+ pins.forEach((p,i)=>{p.addEventListener('mouseenter',()=>{stop();set(i)});p.addEventListener('click',()=>{stop();set(i);if(innerWidth<900)cards[i].scrollIntoView({behavior:'smooth',block:'center'})})});
+ document.querySelectorAll('.ocp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied ✓'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy address',1800)}));
+ const sec=document.getElementById('offices');set(0);
+ new IntersectionObserver(es=>{const v=es[0].isIntersecting;clearInterval(tm);if(v&&auto&&!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>set((cur+1)%cards.length),4200)},{threshold:.3}).observe(sec)}
 /* reveal sections as they scroll into view */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
