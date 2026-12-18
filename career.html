@@ -857,5 +857,7 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
 
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<style>html.leave body{opacity:0;transform:translateY(-14px);transition:opacity .4s ease,transform .4s ease}</style>
+<script>document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="index.html#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();document.documentElement.classList.add('leave');setTimeout(()=>{location.href=a.href},380)});addEventListener('pageshow',()=>document.documentElement.classList.remove('leave'))</script>
 </body>
 </html>

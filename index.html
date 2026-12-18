@@ -332,6 +332,8 @@ footer ul{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0;padding:
 footer a{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.hint b::after{animation:none}nav{transition:none}}
 </style>
+<script>if(location.hash.length>1){document.documentElement.classList.add('arrive');try{history.scrollRestoration='manual'}catch(e){}}</script>
+<style>html.arrive body{opacity:0}html.arrive.arrived body{opacity:1;transition:opacity .7s cubic-bezier(.2,.7,.2,1)}</style>
 </head>
 <body>
 <nav id="nav" aria-label="Main">
@@ -668,7 +670,8 @@ const nf=()=>nav.classList.toggle('on',story.getBoundingClientRect().bottom<80);
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" crossorigin></script>
-<script>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{const l=new Lenis({lerp:.085,wheelMultiplier:.9,smoothWheel:true});const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const el=id.length>1&&document.querySelector(id);if(el){e.preventDefault();l.scrollTo(el,{offset:id==="#top"?0:-64,duration:1.6})}}))}catch(e){}}}</script>
+<script>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{const l=new Lenis({lerp:.085,wheelMultiplier:.9,smoothWheel:true});window.__lenis=l;const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const el=id.length>1&&document.querySelector(id);if(el){e.preventDefault();l.scrollTo(el,{offset:id==="#top"?0:-64,duration:1.6})}}))}catch(e){}}}</script>
+<script>{const H=document.documentElement;if(H.classList.contains('arrive')){let done=0;const go=()=>{if(done)return;done=1;const el=document.querySelector(decodeURIComponent(location.hash));if(el){const y=Math.max(0,el.getBoundingClientRect().top+scrollY-64),l=window.__lenis,from=Math.max(0,y-260);if(l){l.scrollTo(from,{immediate:true,force:true});requestAnimationFrame(()=>l.scrollTo(y,{duration:1.2,force:true}))}else{scrollTo(0,from);requestAnimationFrame(()=>scrollTo({top:y,behavior:'smooth'}))}}requestAnimationFrame(()=>H.classList.add('arrived'))};addEventListener('load',()=>setTimeout(go,60));setTimeout(go,2200)}}</script>
 <script>
 {
 /* Scroll story. p runs 0..1 over the #story section.
