@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f1f4f8,#071226);--card:light-dark(#ffffff,#0c1a33);--ink:light-dark(#0a1f3f,#eef2f8);--grey:light-dark(#8c97a8,#8492a8);--mute:light-dark(#4f5b6d,#a9b4c6);--line:light-dark(#d8dee7,#1d2c48);--blue:#f26522;--red:#f26522;--dark:#022856;--og:linear-gradient(100deg,#f7a21b 0%,#f26522 55%,#e8431f 100%);--nv:linear-gradient(160deg,#0a3a78 0%,#022856 45%,#03122d 100%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:116px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Saira,Inter,sans-serif;font-stretch:112.5%;font-weight:600;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:-.005em}
 h1 span,h2 span{color:var(--grey);display:block}
@@ -28,13 +28,55 @@ a{color:inherit}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 /* header shows once the story is over */
-nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:24px;height:64px;padding:0 max(5vw,16px);background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s}
+nav{position:fixed;inset:0 0 auto 0;z-index:30;--hdp:var(--card);transform:translateY(-100%);transition:transform .35s}
 nav.on{transform:none}
+nav .mb{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--ink)}
 .logo{display:flex;align-items:center;text-decoration:none}.logo img{height:38px;width:auto;display:block}.logo .ld{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .logo .ll{display:none}:root:not([data-theme=light]) nav .logo .ld{display:block}}:root[data-theme=dark] nav .logo .ll{display:none}:root[data-theme=dark] nav .logo .ld{display:block}
-nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font:500 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}
-nav ul a{text-decoration:none}
-@media(max-width:720px){nav ul{display:none}.tab{width:34px;font-size:11px}}
+@media(max-width:720px){.tab{width:34px;font-size:11px}}
+
+/* header: top bar + main bar + mega menus (follows the draft site's navbar) */
+.tb{display:flex;align-items:center;gap:24px;height:36px;padding:0 max(5vw,16px);background:#022856;color:rgba(255,255,255,.82);font:500 12.5px Inter,system-ui,sans-serif}
+.tb .tg{font:600 12px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.1em;color:#f7a21b}
+.tb ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+.tb a,.mpc a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:inherit;transition:color .2s}
+.tb a:hover{color:#fff}.tb svg,.mpc svg{width:13px;height:13px;color:#f7a21b;flex:none}
+.tb .tr{font:600 12px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.mb{display:flex;align-items:center;gap:18px;height:68px;padding:0 max(5vw,16px)}
+.mn{display:flex;align-items:center;list-style:none;margin:0 0 0 auto;padding:0;font:500 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}
+.mn>li{position:relative}
+.mn>li>a{display:inline-flex;align-items:center;gap:7px;height:68px;padding:0 13px;text-decoration:none;position:relative;white-space:nowrap}
+.mn>li>a:after{content:"";position:absolute;left:13px;right:13px;bottom:20px;height:2px;background:var(--og);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+.mn>li:hover>a:after,.mn>li:focus-within>a:after,.mn>li>a[aria-current]:after{transform:scaleX(1)}
+.cv{width:10px;height:6px;transition:transform .25s;flex:none}
+.dd:hover .cv,.dd:focus-within .cv{transform:rotate(180deg)}
+.mm{position:absolute;top:100%;left:0;width:600px;display:grid;grid-template-columns:1fr 200px;background:var(--hdp);color:var(--ink);border-top:3px solid #f26522;box-shadow:0 28px 60px -24px rgba(2,20,50,.5);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s;text-transform:none}
+.dd:hover .mm,.dd:focus-within .mm{opacity:1;visibility:visible;transform:none}
+.mm ul{list-style:none;margin:0;padding:16px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px 8px;font:500 14px Inter,system-ui,sans-serif}
+.mm ul a,.mp details a{display:flex;align-items:center;gap:11px;padding:10px 12px;text-decoration:none;transition:background .2s,color .2s}
+.mm ul a:before,.mp details a:before{content:"";width:6px;height:6px;border-top:2px solid #f26522;border-right:2px solid #f26522;transform:rotate(45deg);flex:none;transition:transform .2s}
+.mm ul a:hover{background:color-mix(in srgb,#f26522 10%,transparent);color:#f26522}.mm ul a:hover:before{transform:translateX(3px) rotate(45deg)}
+.mm aside{background:var(--nv);color:rgba(255,255,255,.8);padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;font:400 13px/1.5 Inter,system-ui,sans-serif}
+.mm aside b{display:block;margin-bottom:8px;color:#fff;font:600 15px/1.15 Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}.mm aside p{margin:0}
+.mm .go{color:#f7a21b;text-decoration:none;font:600 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase}.mm .go:hover{color:#fff}
+.hb,.mpb{display:flex;gap:10px}
+.hb a,.mpb a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;font:600 12.5px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform .25s,box-shadow .25s,background .25s}
+.hb .o,.mpb .o{border:1.5px solid color-mix(in srgb,currentColor 45%,transparent)}.hb .o:hover{border-color:#f26522;color:#f26522}
+.hb .q,.mpb .q{background:var(--og);color:#fff;box-shadow:0 8px 22px -10px rgba(242,101,34,.8)}.hb .q:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(242,101,34,.95)}
+.mt{display:none;align-items:center;gap:9px;margin-left:auto;min-height:40px;padding:0 16px;border:0;background:var(--og);color:#fff;font:600 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;cursor:pointer}
+.bars,.bars:before,.bars:after{display:block;width:16px;height:2px;background:#fff;transition:transform .25s,background .25s}
+.bars{position:relative}.bars:before,.bars:after{content:"";position:absolute;left:0}.bars:before{top:-5px}.bars:after{top:5px}
+nav.open .bars{background:transparent}nav.open .bars:before{transform:translateY(5px) rotate(45deg)}nav.open .bars:after{transform:translateY(-5px) rotate(-45deg)}
+.mp{display:none;max-height:calc(100dvh - 68px);overflow:auto;padding:8px max(5vw,16px) 24px;background:var(--hdp);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(2,20,50,.6)}
+nav.open .mp{display:block}
+.mp summary,.mp .ml{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line);font:600 15px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;text-decoration:none;cursor:pointer;list-style:none}
+.mp summary::-webkit-details-marker{display:none}.mp details[open] .cv{transform:rotate(180deg)}
+.mp details ul{list-style:none;margin:6px 0 10px;padding:0;font:500 15px Inter,system-ui,sans-serif}
+.mpb{margin:20px 0 16px}.mpb a{flex:1}
+.mpc{display:flex;flex-direction:column;gap:10px;margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:1180px){.mn,.hb{display:none}.mt{display:inline-flex}}
+@media(max-width:900px){.tb{display:none}}
+@media(prefers-reduced-motion:reduce){.mm,.cv,.mn>li>a:after,.bars,.bars:before,.bars:after{transition:none}}
 
 /* right-edge tab */
 .tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;width:44px;padding:14px 0 16px;background:linear-gradient(180deg,#f7a21b,#f26522 55%,#e8431f);box-shadow:-6px 0 24px -8px rgba(242,101,34,.6);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;font:600 12px Saira,sans-serif;font-stretch:112.5%}
@@ -233,15 +275,32 @@ footer a{text-decoration:none}
 </style>
 </head>
 <body>
-<nav id="nav">
+<nav id="nav" aria-label="Main">
+  <div class="tb"><span class="tg">Motion Without Borders</span>
+    <ul><li><a href="mailto:info@rapido-logistics.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>info@rapido-logistics.com</a></li><li><a href="tel:+8801347581481"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>+880 1347-581481</a></li><li><a class="tr" href="#track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" fill="currentColor"/></svg>Track your shipment</a></li></ul></div>
+  <div class="mb">
   <a class="logo" href="#top" aria-label="Rapido Logistics home"><img class="ll" width="166" height="40" src="logo-light.webp" alt="Rapido Logistics Ltd"><img class="ld" width="166" height="40" src="logo-dark.webp" alt="Rapido Logistics Ltd"></a>
-  <ul>
-    <li><a href="about.html">About</a></li><li><a href="#services">Products</a></li>
-    <li><a href="#industries">Industries</a></li><li><a href="#track">Track</a></li>
-    <li><a href="#gateways">Gateways</a></li>
-    <li><a href="#quote">Contact</a></li>
+  <ul class="mn">
+    <li class="dd"><a href="#services">Products<svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <div class="mm"><ul><li><a href="#services">Air Freight</a></li><li><a href="#services">Sea Freight</a></li><li><a href="#services">Land Freight</a></li><li><a href="#services">Customs Brokerage</a></li><li><a href="#services">Contract Logistics</a></li><li><a href="#services">Lead Logistics</a></li><li><a href="#services">Project Cargo</a></li><li><a href="#services">Cargo Insurance</a></li></ul><aside><div><b>End-to-end logistics</b><p>Book one service or hand us the whole shipment.</p></div><a class="go" href="#quote">Let's do business &raquo;</a></aside></div></li>
+    <li class="dd"><a href="#industries">Industry Solutions<svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <div class="mm"><ul><li><a href="#industries">Automotive &amp; Agricultural</a></li><li><a href="#industries">FMCG &amp; Consumer Goods</a></li><li><a href="#industries">Fashion &amp; Lifestyle</a></li><li><a href="#industries">Healthcare</a></li><li><a href="#industries">Industrial</a></li><li><a href="#industries">Perishables</a></li><li><a href="#industries">Renewables</a></li></ul><aside><div><b>Tailored for every industry</b><p>We know the paperwork, packing and timing each industry needs.</p></div><a class="go" href="#quote">Let's do business &raquo;</a></aside></div></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="mailto:info@rapido-logistics.com?subject=Career%20at%20Rapido">Career</a></li>
+    <li><a href="#offices">Contact</a></li>
   </ul>
+  <div class="hb"><a class="o" href="#track">Track shipment</a><a class="q" href="#quote">Get a quote</a></div>
+  <button class="mt" type="button" aria-expanded="false" aria-controls="mp"><span class="bars" aria-hidden="true"></span>Menu</button>
+  </div>
+  <div class="mp" id="mp">
+    <details><summary>Products<svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><ul><li><a href="#services">Air Freight</a></li><li><a href="#services">Sea Freight</a></li><li><a href="#services">Land Freight</a></li><li><a href="#services">Customs Brokerage</a></li><li><a href="#services">Contract Logistics</a></li><li><a href="#services">Lead Logistics</a></li><li><a href="#services">Project Cargo</a></li><li><a href="#services">Cargo Insurance</a></li></ul></details>
+    <details><summary>Industry Solutions<svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><ul><li><a href="#industries">Automotive &amp; Agricultural</a></li><li><a href="#industries">FMCG &amp; Consumer Goods</a></li><li><a href="#industries">Fashion &amp; Lifestyle</a></li><li><a href="#industries">Healthcare</a></li><li><a href="#industries">Industrial</a></li><li><a href="#industries">Perishables</a></li><li><a href="#industries">Renewables</a></li></ul></details>
+    <a class="ml" href="about.html">About Us</a><a class="ml" href="mailto:info@rapido-logistics.com?subject=Career%20at%20Rapido">Career</a><a class="ml" href="#offices">Contact</a>
+    <div class="mpb"><a class="o" href="#track">Track shipment</a><a class="q" href="#quote">Get a quote</a></div>
+    <p class="mpc"><a href="mailto:info@rapido-logistics.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>info@rapido-logistics.com</a><a href="tel:+8801347581481"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>+880 1347-581481</a></p>
+  </div>
 </nav>
+<script>(()=>{const n=document.getElementById('nav'),b=n.querySelector('.mt'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.mp a').forEach(a=>a.addEventListener('click',()=>set(false)));n.querySelectorAll('.mm a').forEach(a=>a.addEventListener('click',()=>a.blur()));addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);if(n.contains(document.activeElement))document.activeElement.blur()}})})();</script>
 <a class="tab" href="#quote"><svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="#fff"/></svg><span>Get a quote</span></a>
 
 <section id="story" aria-label="Rapido story">
