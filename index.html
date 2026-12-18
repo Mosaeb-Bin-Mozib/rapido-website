@@ -344,14 +344,15 @@ qf.addEventListener('submit',e=>{e.preventDefault();
   const body={_subject:'New quote request from '+g('name')+(g('company')?' ('+g('company')+')':''),_template:'table',_captcha:'false',_replyto:g('email'),
     Name:g('name'),Company:g('company')||'-',Email:g('email'),Phone:g('tel')||'-',Shipment:g('dir'),Mode:g('mode'),From:g('from')||'-',To:g('to')||'-',Details:g('msg')||'-'};
   btn.disabled=true;btn.textContent='Sending…';ok.style.color='#cfe0ff';ok.textContent='Sending your request…';
-  fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+  fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
     .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success==='false'||j.success===false){const er=new Error(j.message||'send failed');er.act=/activat/i.test(j.message||'');throw er}}))
     .then(()=>{ok.style.color='#9fe3b4';ok.textContent='Thank you, '+g('name')+'. Your request has been sent. We will reply to '+g('email')+' soon.';qf.reset()})
     .catch(er=>{ok.style.color='#ffb4a8';
       if(er&&er.act){ok.style.color='#ffd98a';ok.textContent='This form is waiting to be switched on. An "Activate Form" email has been sent to '+QUOTE_TO+'. Click the button in it, then send the form again.';return}
       if(location.protocol==='file:'||/claude|localhost|127\.0\.0\.1/.test(location.hostname)){ok.style.color='#ffd98a';ok.textContent='This is a preview, which cannot send email. Open the live website to send your request.';return}
       ok.innerHTML='Sorry, your request could not be sent just now. Please try again, or email us at <a style="color:inherit" href="mailto:'+QUOTE_TO+'">'+QUOTE_TO+'</a>.'})
-    .finally(()=>{btn.disabled=false;btn.textContent='Request quote'})});
+    .finally(()=>{clearTimeout(tm);btn.disabled=false;btn.textContent='Request quote'})});
 const nav=document.getElementById('nav'),story=document.getElementById('story');
 const nf=()=>nav.classList.toggle('on',story.getBoundingClientRect().bottom<80);addEventListener('scroll',nf,{passive:true});nf();
 }
