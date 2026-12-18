@@ -41,7 +41,7 @@ nav .mb{color:#fff;border-bottom:1px solid transparent;transition:background .35
 nav.solid .mb,nav.open .mb{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--line);color:var(--ink)}
 nav.solid.dk:not(.open) .mb{background:rgba(3,18,45,.92);border-bottom-color:rgba(255,255,255,.1);color:#fff}
 nav.solid.dk:not(.open) .logo .ll{display:none}nav.solid.dk:not(.open) .logo .ld{display:block}
-.tabs{top:104px!important;transition:top .45s cubic-bezier(.2,.7,.2,1)}nav.sm~.tabs{top:58px!important}
+.tabs{top:104px!important}nav.sm~.tabs{top:58px!important}
 @media(max-width:900px){.tabs{top:68px!important}}
 .logo{display:flex;align-items:center}.logo img{height:40px;display:block}.logo .ll{display:none}nav.solid .logo .ld,nav.open .logo .ld{display:none}nav.solid .logo .ll,nav.open .logo .ll{display:block}
 
@@ -210,6 +210,9 @@ html.gl .globe .net{display:none}
 .tabs a{display:block;padding:18px 16px;white-space:nowrap;text-decoration:none;font:600 13px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);position:relative;transition:color .25s}
 .tabs a:after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:3px;background:var(--og);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
 .tabs a.on{color:var(--ink)}.tabs a.on:after{transform:scaleX(1)}
+.tabs{transition:top .45s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s}.tabs.dk{background:rgba(3,18,45,.92);border-bottom-color:rgba(255,255,255,.1)}
+.tabs.dk a{color:rgba(255,255,255,.62)}.tabs.dk a.on,.tabs.dk a:hover{color:#fff}.tabs:not(.dk){background:rgba(255,255,255,.96)}
+nav.solid.dk:not(.open) .mm{--hdp:#071a38;--ink:#eef2f8}nav.solid.dk:not(.open) .mm ul a:hover{background:rgba(242,101,34,.14)}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i,0)*90ms)}
@@ -528,14 +531,14 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
   const mq=document.getElementById('mq');mq.innerHTML=mq.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');
   const ws=[...mq.querySelectorAll('.w')];let lit=-1;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)ws.forEach(w=>w.classList.add('on'));
-  const tabs=[...document.querySelectorAll('.tabs a')],secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));let tab=-1,solid=null,dk=null;const dks=[...document.querySelectorAll('.hero,.mv,.mq,.voy,.cta-band,footer')],mbar=nav.querySelector('.mb');
+  const tabs=[...document.querySelectorAll('.tabs a')],secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));let tab=-1,solid=null,dk=null;const dks=[...document.querySelectorAll('.hero,.mv,.mq,.voy,.cta-band,footer')],mbar=nav.querySelector('.mb'),tbar=document.querySelector('.tabs');let tdk=null;
   const net=document.querySelector('.net');
   /* everything that follows the scroll runs once per frame, reading layout first and writing after */
   let queued=false;
   const update=()=>{queued=false;const y=scrollY,vh=innerHeight,h=document.documentElement.scrollHeight-vh;
-    const mbr=mbar.getBoundingClientRect(),py=mbr.top+mbr.height/2,od=dks.some(d=>{const r=d.getBoundingClientRect();return r.top<=py&&r.bottom>py});const hb=hero.getBoundingClientRect().bottom,mr=mq.getBoundingClientRect().top,tops=secs.map(s=>s.getBoundingClientRect().top);
+    const mbr=mbar.getBoundingClientRect(),py=mbr.top+mbr.height/2,od=dks.some(d=>{const r=d.getBoundingClientRect();return r.top<=py&&r.bottom>py});const tbr=tbar.getBoundingClientRect(),ty=tbr.top+tbr.height/2,td=tbr.top<innerHeight&&dks.some(d=>{const r=d.getBoundingClientRect();return r.top<=ty&&r.bottom>ty});const hb=hero.getBoundingClientRect().bottom,mr=mq.getBoundingClientRect().top,tops=secs.map(s=>s.getBoundingClientRect().top);
     prog.style.transform='scaleX('+(h>0?y/h:0).toFixed(4)+')';
-    const so=hb<80;if(so!==solid){solid=so;nav.classList.toggle('solid',so)}if(od!==dk){dk=od;nav.classList.toggle('dk',od)}
+    const so=hb<80;if(so!==solid){solid=so;nav.classList.toggle('solid',so)}if(od!==dk){dk=od;nav.classList.toggle('dk',od)}if(td!==tdk){tdk=td;tbar.classList.toggle('dk',td)}
     const n=Math.round(Math.min(1,Math.max(0,(vh*.85-mr)/(vh*.55)))*ws.length);if(n!==lit){lit=n;ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
     let k=0;tops.forEach((t,i)=>{if(t<vh*.4)k=i});if(k!==tab){tab=k;tabs.forEach((a,i)=>a.classList.toggle('on',i===k))}
     if(y<vh)net.style.transform='translate3d(0,'+(y*.12).toFixed(1)+'px,0)';
