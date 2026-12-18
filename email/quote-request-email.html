@@ -1,0 +1,76 @@
+<!-- Rapido quote request email: paste into EmailJS template (Edit Content → Code Editor) -->
+<div style="margin:0;padding:0;background:#eef1f6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef1f6;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(2,40,86,.10);">
+
+  <!-- header -->
+  <tr><td style="background:#022856;background-image:linear-gradient(135deg,#0a3a78 0%,#022856 55%,#03122d 100%);padding:28px 32px 24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td><img src="https://mosaeb-bin-mozib.github.io/rapido-website/logo-dark.png" width="170" alt="Rapido Logistics Ltd" style="display:block;width:170px;height:auto;border:0;"></td>
+      <td align="right" style="font-size:12px;color:#9fb4d6;letter-spacing:.08em;text-transform:uppercase;">Quote request<br><span style="color:#ffffff;font-weight:600;letter-spacing:.02em;">{{ref}}</span></td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="height:4px;line-height:4px;font-size:0;background:#f26522;background-image:linear-gradient(90deg,#f7a21b,#f26522,#e8431f);">&nbsp;</td></tr>
+
+  <!-- intro -->
+  <tr><td style="padding:30px 32px 6px;">
+    <div style="font-size:12px;color:#f26522;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">New lead from your website</div>
+    <h1 style="margin:8px 0 6px;font-size:24px;line-height:1.25;color:#0a1f3f;font-weight:700;">{{name}} wants a quote</h1>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#55627a;">{{company}} sent a shipping enquiry on {{submitted_at}}. Reply within one working day to keep the promise on the website.</p>
+  </td></tr>
+
+  <!-- route card -->
+  <tr><td style="padding:22px 32px 4px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f7fb;border:1px solid #e3e8f0;border-radius:12px;">
+      <tr>
+        <td width="42%" style="padding:18px 20px;">
+          <div style="font-size:11px;color:#8a96ab;letter-spacing:.1em;text-transform:uppercase;">From</div>
+          <div style="font-size:18px;color:#0a1f3f;font-weight:700;margin-top:4px;">{{from}}</div>
+        </td>
+        <td width="16%" align="center" style="font-size:22px;color:#f26522;font-weight:700;">&#8594;</td>
+        <td width="42%" align="right" style="padding:18px 20px;">
+          <div style="font-size:11px;color:#8a96ab;letter-spacing:.1em;text-transform:uppercase;">To</div>
+          <div style="font-size:18px;color:#0a1f3f;font-weight:700;margin-top:4px;">{{to}}</div>
+        </td>
+      </tr>
+      <tr><td colspan="3" style="padding:0 20px 16px;">
+        <span style="display:inline-block;background:#022856;color:#ffffff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;margin:0 6px 6px 0;">{{shipment}}</span>
+        <span style="display:inline-block;background:#fff1e8;color:#d9521c;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;margin:0 6px 6px 0;border:1px solid #fbd3bd;">{{mode}}</span>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <!-- cargo -->
+  <tr><td style="padding:22px 32px 4px;">
+    <div style="font-size:11px;color:#8a96ab;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Cargo details</div>
+    <div style="font-size:15px;line-height:1.65;color:#0a1f3f;background:#ffffff;border-left:3px solid #f26522;padding:4px 0 4px 14px;white-space:pre-line;">{{details}}</div>
+  </td></tr>
+
+  <!-- contact -->
+  <tr><td style="padding:24px 32px 6px;">
+    <div style="font-size:11px;color:#8a96ab;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Contact</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px;color:#0a1f3f;">
+      <tr><td width="110" style="padding:9px 0;border-bottom:1px solid #edf0f5;color:#8a96ab;">Name</td><td style="padding:9px 0;border-bottom:1px solid #edf0f5;font-weight:600;">{{name}}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #edf0f5;color:#8a96ab;">Company</td><td style="padding:9px 0;border-bottom:1px solid #edf0f5;font-weight:600;">{{company}}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #edf0f5;color:#8a96ab;">Email</td><td style="padding:9px 0;border-bottom:1px solid #edf0f5;font-weight:600;"><a href="mailto:{{email}}" style="color:#0a3a78;text-decoration:none;">{{email}}</a></td></tr>
+      <tr><td style="padding:9px 0;color:#8a96ab;">Phone</td><td style="padding:9px 0;font-weight:600;"><a href="tel:{{phone}}" style="color:#0a3a78;text-decoration:none;">{{phone}}</a></td></tr>
+    </table>
+  </td></tr>
+
+  <!-- actions -->
+  <tr><td style="padding:24px 32px 32px;">
+    <a href="mailto:{{email}}?subject=Your%20Rapido%20quote%20{{ref}}" style="display:inline-block;background:#f26522;background-image:linear-gradient(90deg,#f7a21b,#f26522,#e8431f);color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:8px;margin:0 8px 8px 0;">Reply to {{name}}</a>
+    <a href="tel:{{phone}}" style="display:inline-block;background:#ffffff;color:#022856;font-size:14px;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px;border:1px solid #c9d3e2;margin:0 8px 8px 0;">Call now</a>
+  </td></tr>
+
+  <!-- footer -->
+  <tr><td style="background:#f5f7fb;border-top:1px solid #e3e8f0;padding:18px 32px;font-size:12px;line-height:1.6;color:#8a96ab;">
+    Sent from the quote form on the Rapido Logistics Ltd website. Hitting Reply in your email app answers the customer directly.<br>
+    <span style="color:#0a1f3f;font-weight:600;">Rapido Logistics Ltd</span> · Motion without borders
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</div>
