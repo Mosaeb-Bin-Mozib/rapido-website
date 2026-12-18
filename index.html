@@ -334,9 +334,6 @@ document.getElementById('gl').innerHTML=gw.map(([m,t,d])=>`<li><em>${m}</em><div
 document.getElementById('ind').innerHTML=['Ready-made garments','Knitwear and textiles','Leather and footwear','Jute and jute goods','Frozen fish and food','Pharmaceuticals','Machinery imports','Raw materials and yarn','E-commerce parcels'].map(x=>`<span>${x}</span>`).join('');
 /* where quote requests are delivered */
 const QUOTE_TO='mozib.mosaeb@gmail.com';
-/* EmailJS (emailjs.com): instant delivery with Rapido's branded email layout. Fill in all three to switch it on; until then FormSubmit is used. */
-const EMAILJS={service:'',template:'',key:''};
-const USE_EJS=!!(EMAILJS.service&&EMAILJS.template&&EMAILJS.key);
 const qf=document.getElementById('qf'),ok=document.getElementById('ok');
 qf.addEventListener('submit',e=>{e.preventDefault();
   const n=document.getElementById('f-name'),m=document.getElementById('f-mail');
@@ -344,19 +341,28 @@ qf.addEventListener('submit',e=>{e.preventDefault();
   /* quote requests are emailed to Rapido through FormSubmit (formsubmit.co) */
   if(qf.elements._honey.value)return;
   const btn=document.getElementById('qbtn'),fd=new FormData(qf),g=k=>(fd.get(k)||'').toString().trim();
-  const body={_subject:'New quote request from '+g('name')+(g('company')?' ('+g('company')+')':''),_template:'table',_captcha:'false',_replyto:g('email'),
-    Name:g('name'),Company:g('company')||'-',Email:g('email'),Phone:g('tel')||'-',Shipment:g('dir'),Mode:g('mode'),From:g('from')||'-',To:g('to')||'-',Details:g('msg')||'-'};
+  const ref='RPD-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(1000+Math.random()*9000));
+  const route=(g('from')||'Not given')+' \u2192 '+(g('to')||'Not given');
+  const when=new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Dhaka'})+' (Dhaka)';
+  const body={
+    _subject:'Quote request '+ref+' \u00b7 '+route+' \u00b7 '+(g('company')||g('name')),
+    _template:'box',_captcha:'false',_replyto:g('email'),
+    _autoresponse:'Dear '+g('name')+',\n\nThank you for contacting Rapido Logistics Ltd. We have received your quote request '+ref+' for '+route+' ('+g('mode')+').\n\nA Rapido planner will reply with a route and price within one working day. If you need to add anything, simply reply to this email.\n\nKind regards,\nRapido Logistics Ltd\nMotion without borders',
+    'Reference':ref,
+    'Received':when,
+    'Customer name':g('name'),
+    'Company':g('company')||'Not given',
+    'Email':g('email'),
+    'Phone':g('tel')||'Not given',
+    'Shipment type':g('dir'),
+    'Transport mode':g('mode'),
+    'Route':route,
+    'Cargo details':g('msg')||'Not given'};
   btn.disabled=true;btn.textContent='Sending…';ok.style.color='#cfe0ff';ok.textContent='Sending your request…';
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
-  (USE_EJS
-    ?fetch('https://api.emailjs.com/api/v1.0/email/send',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json'},
-       body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,template_params:{
-         ref:'RPD-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(1000+Math.random()*9000)),
-         submitted_at:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Dhaka'})+' (Dhaka time)',
-         name:body.Name,company:g('company')||'A new customer',email:body.Email,phone:body.Phone,shipment:body.Shipment,mode:body.Mode,from:body.From,to:body.To,details:body.Details,subject:body._subject}})})
-    :fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}))
-    .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success==='false'||j.success===false){const er=new Error(j.message||'send failed');er.act=!USE_EJS&&/activat/i.test(j.message||'');throw er}}))
-    .then(()=>{ok.style.color='#9fe3b4';ok.textContent='Thank you, '+g('name')+'. Your request has been sent. We will reply to '+g('email')+' soon.';qf.reset()})
+  fetch('https://formsubmit.co/ajax/'+QUOTE_TO,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+    .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success==='false'||j.success===false){const er=new Error(j.message||'send failed');er.act=/activat/i.test(j.message||'');throw er}}))
+    .then(()=>{ok.style.color='#9fe3b4';ok.textContent='Thank you, '+g('name')+'. Your request '+ref+' has been sent. A confirmation is on its way to '+g('email')+'.';qf.reset()})
     .catch(er=>{ok.style.color='#ffb4a8';
       if(er&&er.act){ok.style.color='#ffd98a';ok.textContent='This form is waiting to be switched on. An "Activate Form" email has been sent to '+QUOTE_TO+'. Click the button in it, then send the form again.';return}
       if(location.protocol==='file:'||/claude|localhost|127\.0\.0\.1/.test(location.hostname)){ok.style.color='#ffd98a';ok.textContent='This is a preview, which cannot send email. Open the live website to send your request.';return}
