@@ -83,6 +83,38 @@ nav.open .mp{display:block}
 @media(max-width:1180px){.mn,.hb{display:none}.mt{display:inline-flex}}
 @media(max-width:900px){.tb{display:none}}
 @media(prefers-reduced-motion:reduce){.mm,.cv,.mn>li>a:after,.bars,.bars:before,.bars:after{transition:none}}
+/* navbar motion */
+.tb{overflow:hidden;transition:height .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.mb{transition:height .45s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s,color .35s}
+nav.sm .tb{height:0;opacity:0}nav.sm .mb,nav.sm .mn>li>a{height:58px}
+.logo img{transition:transform .45s cubic-bezier(.2,.7,.2,1);transform-origin:0 50%}nav.sm .logo img{transform:scale(.88)}
+.logo:hover img{transform:scale(1.04)}nav.sm .logo:hover img{transform:scale(.92)}
+.mn>li>a{transition:color .25s,height .45s cubic-bezier(.2,.7,.2,1)}
+.mn>li>a:after{transform-origin:50% 50%;background:linear-gradient(90deg,#f7a21b,#f26522,#e8431f);border-radius:2px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+nav.sm .mn>li>a:after{bottom:16px}
+.mn>li:hover>a,.mn>li:focus-within>a,.mn>li>a.act{color:#f26522}.mn>li>a.act:after{transform:scaleX(1)}
+@keyframes hdIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+nav:is(.on,.ready) :is(.logo,.mn>li,.hb a,.mt){animation:hdIn .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0)*70ms + 120ms)}
+.mm{transform:translateY(12px);clip-path:inset(0 0 100% 0);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1),clip-path .5s cubic-bezier(.2,.7,.2,1),visibility .35s}
+.dd:hover .mm,.dd:focus-within .mm{clip-path:inset(0 -60px -90px -60px)}
+.mm ul li{opacity:0;transform:translateX(-12px);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.dd:hover .mm li,.dd:focus-within .mm li{opacity:1;transform:none;transition-delay:calc(var(--d,0)*40ms + 120ms)}
+.mm aside{opacity:0;transform:translateX(18px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.dd:hover .mm aside,.dd:focus-within .mm aside{opacity:1;transform:none;transition-delay:.18s}
+.mm .go{display:inline-flex;gap:6px;transition:color .2s,gap .25s}.mm .go:hover{gap:12px}
+.hb .q,.mpb .q,.mt{position:relative;overflow:hidden;isolation:isolate}
+.hb .q:before,.mpb .q:before,.mt:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);animation:shine 5s ease-in-out 2.5s infinite}
+@keyframes shine{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.hb .o{position:relative;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s}
+.hb .o:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#f7a21b,#f26522 55%,#e8431f);transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.hb .o:hover{color:#fff;border-color:transparent}.hb .o:hover:after{transform:scaleX(1);transform-origin:0 50%}
+@keyframes pin{0%,100%{transform:none}50%{transform:translateY(-3px)}}.tb .tr svg{animation:pin 2.2s ease-in-out infinite}
+.tb a:hover svg{transform:scale(1.15)}.tb svg{transition:transform .2s}
+@keyframes mpIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -120px 0)}}
+nav.open .mp{animation:mpIn .5s cubic-bezier(.2,.7,.2,1)}
+nav.open .mp>*{animation:hdIn .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0)*55ms + 100ms)}
+.mp details ul li{animation:hdIn .4s backwards;animation-delay:calc(var(--d,0)*35ms)}
+@media(prefers-reduced-motion:reduce){nav *,nav *:before,nav *:after{animation:none!important;transition:none!important}}
 
 
 /* hero */
@@ -302,7 +334,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <p class="mpc"><a href="mailto:info@rapido-logistics.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>info@rapido-logistics.com</a><a href="tel:+8801347581481"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>+880 1347-581481</a></p>
   </div>
 </nav>
-<script>(()=>{const n=document.getElementById('nav'),b=n.querySelector('.mt'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.mp a').forEach(a=>a.addEventListener('click',()=>set(false)));n.querySelectorAll('.mm a').forEach(a=>a.addEventListener('click',()=>a.blur()));addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);if(n.contains(document.activeElement))document.activeElement.blur()}})})();</script>
+<script>(()=>{const n=document.getElementById('nav'),b=n.querySelector('.mt'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.mp a').forEach(a=>a.addEventListener('click',()=>set(false)));n.querySelectorAll('.mm a').forEach(a=>a.addEventListener('click',()=>a.blur()));addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);if(n.contains(document.activeElement))document.activeElement.blur()}});
+const D=(q,s)=>n.querySelectorAll(q).forEach((e,i)=>e.style.setProperty('--d',i+(s||0)));D('.logo,.mn>li,.hb a,.mt');D('.mp>*');n.querySelectorAll('.mm ul,.mp details ul').forEach(u=>[...u.children].forEach((e,i)=>e.style.setProperty('--d',i)));
+addEventListener('DOMContentLoaded',()=>{if(!document.getElementById('story'))n.classList.add('ready');
+let ly=scrollY,tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,d=y-ly;if(Math.abs(d)>6){n.classList.toggle('sm',d>0&&y>260&&!n.classList.contains('open'));ly=y}})},{passive:true});
+const map={services:'#services',industries:'#industries',offices:'#offices'},tops=[...n.querySelectorAll('.mn>li>a')];
+if(document.getElementById('services')&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const h=map[e.target.id];tops.forEach(a=>{if(a.getAttribute('href')===h)a.classList.toggle('act',e.isIntersecting)})}),{rootMargin:'-45% 0px -50% 0px'});Object.keys(map).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)})}})
+})();</script>
 
 <header class="hero">
   <canvas id="sky" aria-hidden="true"></canvas><div class="neb"></div><div class="band-light"></div><div class="glow"></div><div class="spot" id="spot"></div>
