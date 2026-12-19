@@ -937,18 +937,18 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
     {n:'Chattogram Office',t:'Port office',k:'CHATTOGRAM',ll:[22.3237417,91.8134967],a:'Amin Bhaban, 1202, Gosaildanga, Bondor, Chattogram-4100, Bangladesh.',q:'Amin Bhaban, 1202, Gosaildanga, Bondor, Chattogram-4100, Bangladesh'},
     {n:'Mongla Office',t:'Port office',k:'MONGLA',ll:[22.4766262,89.6076719],a:'House # 0, River Side Road, Mongla, Bagherhat, Bangladesh.',q:'River Side Road, Mongla, Bagherhat, Bangladesh'}];
   const gm=ll=>'https://www.google.com/maps/dir/?api=1&destination='+ll.join(',');
-  const ATTR='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+  const ATTR='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
   const pin=hq=>LF.divIcon({className:'',html:'<div class="lpin'+(hq?' hq':'')+'"><b></b></div>',iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20],tooltipAnchor:[12,-12]});
   const pop=o=>'<b>'+o.n+'</b>'+o.a+'<br><a class="pg" href="'+gm(o.ll)+'" target="_blank" rel="noopener">Get directions \u2197</a>';
   let fm=null,fmk=[],LF=null;
   const initHero=()=>{const m=LF.map('hmap',{zoomControl:true,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
-    LF.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:ATTR,subdomains:'abcd',maxZoom:19}).addTo(m);
+    LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:ATTR,maxZoom:19}).addTo(m);
     m.attributionControl.setPrefix(false);m.fitBounds(LF.latLngBounds(OFF.map(o=>o.ll)).pad(.4));
     [1,2].forEach(i=>LF.polyline([OFF[0].ll,OFF[i].ll],{color:'#f7a21b',weight:2.5,opacity:.9,className:'lroute'}).addTo(m));
     OFF.forEach((o,i)=>LF.marker(o.ll,{icon:pin(i===0),title:o.n}).addTo(m).bindPopup(pop(o)).bindTooltip(o.k+'<small>'+o.t+'</small>',{permanent:true,direction:i===1?'bottom':'right',className:'ltip',offset:i===1?[-11,8]:[0,0]}));
     m.on('click',()=>m.scrollWheelZoom.enable());};
   const initFind=()=>{fm=LF.map('fmap',{scrollWheelZoom:false,zoomSnap:.25});fm.attributionControl.setPrefix(false);
-    const lay={map:LF.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:ATTR,subdomains:'abcd',maxZoom:19}),
+    const lay={map:LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:ATTR,maxZoom:19}),
       sat:LF.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics',maxZoom:19})};
     lay.map.addTo(fm);let cur='map';
     document.querySelectorAll('.lsw button').forEach(bt=>bt.addEventListener('click',()=>{const l=bt.dataset.l;if(l===cur)return;fm.removeLayer(lay[cur]);lay[l].addTo(fm);cur=l;document.querySelectorAll('.lsw button').forEach(x=>x.classList.toggle('on',x===bt))}));
