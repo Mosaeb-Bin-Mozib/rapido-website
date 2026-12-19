@@ -589,8 +589,9 @@ footer .wrap.fg h4:after{transition:width .7s cubic-bezier(.22,.61,.36,1)}
 .ki em{font-style:normal;color:#e6edf7;font-size:15px}.ki em a{text-decoration:none}.ki em a:hover{color:#f7a21b}
 .kic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--og);color:#fff;box-shadow:0 10px 24px -10px rgba(242,101,34,.9);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .kic svg{width:22px;height:22px}.ki:hover .kic{transform:rotate(-10deg) scale(1.08)}
+.kmap svg{width:100%;max-width:520px;height:auto;display:block;margin-left:auto;overflow:visible;opacity:0;animation:fade 1.2s .35s forwards}
 .kohero .wrap.kinfo{grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:900px){.kohero .wrap,.kohero .wrap.kinfo{grid-template-columns:1fr}.kinfo{grid-template-columns:1fr}}
+@media(max-width:900px){.kohero .wrap,.kohero .wrap.kinfo{grid-template-columns:1fr}.kmap svg{margin:0 auto;max-width:420px}.kinfo{grid-template-columns:1fr}}
 
 .kofs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
 .kof{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:34px 30px 30px;background:var(--card);border:1px solid var(--line);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
@@ -672,10 +673,8 @@ footer .wrap.fg h4:after{transition:width .7s cubic-bezier(.22,.61,.36,1)}
 .eq dt{font:500 12px Saira,sans-serif;font-stretch:112.5%;text-transform:uppercase;color:#7c838d}.eq dd{margin:0;font-weight:600}
 
 /* live maps (Leaflet + OpenStreetMap data) */
-.kmap{position:relative;opacity:0;animation:fade 1.2s .35s forwards}
 .lmap{width:100%;height:100%;background:#0b1e3d}
 .kmap .lmap{height:clamp(340px,40vw,470px);border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.03)}
-.kmap:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(2,18,45,.65)}
 .lbadge{position:absolute;right:14px;top:14px;z-index:500;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:rgba(3,18,45,.85);border:1px solid rgba(255,255,255,.15);font:600 11px Saira,sans-serif;font-stretch:112.5%;letter-spacing:.12em;text-transform:uppercase;color:#fff}
 .lbadge i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:lv 1.8s infinite}
 @keyframes lv{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
@@ -753,7 +752,30 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
       <p class="intro">Every great logistics partnership starts with a requirement. Whether you are launching a new business, seeking a reliable freight forwarding partner, exploring better logistics solutions, or requesting competitive freight rates, Rapido Logistics Limited is ready to deliver the right solutions.</p>
       <div class="cta"><a class="btn" href="index.html#quote">Request a quote <svg width="16" height="11" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 0h6l6 8-6 8H2l6-8z M11 0h6l6 8-6 8h-6l6-8z" fill="currentColor"/></svg></a><a class="btn ghost" href="mailto:info@rapido-logistics.com">Email our team</a></div>
     </div>
-    <div class="kmap"><div class="lmap" id="hmap" role="region" aria-label="Live map of Rapido offices in Bangladesh"></div><span class="lbadge"><i></i>Live map</span></div>
+    <div class="kmap" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <defs>
+          <linearGradient id="kog" x1="0" x2="1"><stop offset="0" stop-color="#f7a21b"/><stop offset=".55" stop-color="#f26522"/><stop offset="1" stop-color="#e8431f"/></linearGradient>
+          <radialGradient id="kgl"><stop offset="0" stop-color="#1d5bb0" stop-opacity=".55"/><stop offset="1" stop-color="#1d5bb0" stop-opacity="0"/></radialGradient>
+          <pattern id="kdots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="#9fb4d6" fill-opacity=".45"/></pattern>
+          <clipPath id="kbd"><path d="M196 58l40 10 22-14 26 20 10 32 34 6 18 30-12 26 30 18 46-8 22 24-8 34-34 10-8 40 22 30-4 44-26 34 6 46-22 22-30-14-12-40-22 8-6 42-30 20-36-12-24 18-30-22 2-38-28-22 6-36-24-26 14-34-18-30 22-28 0-38 26-20-6-34 30-22z"/></clipPath>
+        </defs>
+        <circle cx="260" cy="260" r="250" fill="url(#kgl)"/>
+        <g class="kland"><rect width="520" height="520" fill="url(#kdots)" clip-path="url(#kbd)"/>
+        <path d="M196 58l40 10 22-14 26 20 10 32 34 6 18 30-12 26 30 18 46-8 22 24-8 34-34 10-8 40 22 30-4 44-26 34 6 46-22 22-30-14-12-40-22 8-6 42-30 20-36-12-24 18-30-22 2-38-28-22 6-36-24-26 14-34-18-30 22-28 0-38 26-20-6-34 30-22z" fill="rgba(255,255,255,.04)" stroke="rgba(159,180,214,.5)" stroke-width="1.5" stroke-dasharray="4 5"/></g>
+        <path d="M0 470 C 120 440, 200 500, 300 470 S 460 450, 520 480" fill="none" stroke="rgba(120,170,255,.25)" stroke-width="2" class="kwave"/>
+        <path d="M0 496 C 140 470, 220 520, 320 492 S 470 476, 520 502" fill="none" stroke="rgba(120,170,255,.16)" stroke-width="2" class="kwave k2"/>
+        <path id="kr1" d="M236 220 C 300 250, 350 300, 372 372" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-dasharray="6 8" class="kroute"/>
+        <path id="kr2" d="M236 220 C 210 300, 200 360, 214 420" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-dasharray="6 8" class="kroute"/>
+        <path d="M236 220 C 300 250, 350 300, 372 372" fill="none" stroke="url(#kog)" stroke-width="3" stroke-linecap="round" class="kdraw"/>
+        <path d="M236 220 C 210 300, 200 360, 214 420" fill="none" stroke="url(#kog)" stroke-width="3" stroke-linecap="round" class="kdraw" style="animation-delay:1.5s"/>
+        <circle r="5" fill="#fff" class="kdot"><animateMotion dur="4.5s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .55 1"><mpath href="#kr1"/></animateMotion></circle>
+        <circle r="5" fill="#fff" class="kdot"><animateMotion dur="5.2s" begin="1s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .55 1"><mpath href="#kr2"/></animateMotion></circle>
+        <g class="kpin" style="--i:0"><circle cx="236" cy="220" r="26" class="kping"/><circle cx="236" cy="220" r="12" fill="url(#kog)" stroke="#fff" stroke-width="3"/><text x="260" y="206">DHAKA</text><text x="260" y="224" class="ks">HEAD OFFICE</text></g>
+        <g class="kpin" style="--i:1"><circle cx="372" cy="372" r="22" class="kping"/><circle cx="372" cy="372" r="9" fill="#022856" stroke="#f7a21b" stroke-width="3"/><text x="300" y="410">CHATTOGRAM</text><text x="300" y="428" class="ks">PORT OFFICE</text></g>
+        <g class="kpin" style="--i:2"><circle cx="214" cy="420" r="22" class="kping"/><circle cx="214" cy="420" r="9" fill="#022856" stroke="#f7a21b" stroke-width="3"/><text x="96" y="420">MONGLA</text><text x="96" y="438" class="ks">PORT OFFICE</text></g>
+      </svg>
+    </div>
   </div>
   <div class="wrap kinfo">
     <a class="ki" style="--i:0" href="mailto:info@rapido-logistics.com"><span class="kic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>Email us</b><em>info@rapido-logistics.com</em></span></a>
@@ -907,7 +929,7 @@ if(document.getElementById('services')&&'IntersectionObserver'in window){const i
     fm.setView(OFF[0].ll,15);fmk[0].openPopup();fm.on('click',()=>fm.scrollWheelZoom.enable())};
   const kls=[...document.querySelectorAll('.kl')];
   kls.forEach((b,i)=>b.addEventListener('click',()=>{kls.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});if(fm){fm.closePopup();fm.flyTo(OFF[i].ll,15,{duration:1.8,easeLinearity:.2});fm.once('moveend',()=>fmk[i].openPopup())}}));
-  const lmaps=()=>{if(!window.L)return;LF=window.L;try{initHero()}catch(e){console.warn("map",e)}
+  const lmaps=()=>{if(!window.L)return;LF=window.L;try{if(document.getElementById('hmap'))initHero()}catch(e){console.warn("map",e)}
     const box=document.getElementById('fmap'),mio=new IntersectionObserver(es=>{if(es[0].isIntersecting){mio.disconnect();try{initFind()}catch(e){}}},{rootMargin:'300px'});mio.observe(box)};
   if(window.L)lmaps();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.crossOrigin='anonymous';sc.onload=lmaps;document.head.appendChild(sc)}
 
